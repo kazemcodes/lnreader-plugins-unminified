@@ -9417,7 +9417,7 @@ var LNReaderPlugin = (() => {
   });
 
   // src/types/constants.ts
-  var NovelStatus;
+  var NovelStatus, PluginError;
   var init_constants = __esm({
     "src/types/constants.ts"() {
       "use strict";
@@ -9434,6 +9434,18 @@ var LNReaderPlugin = (() => {
         OnHiatus: "On Hiatus",
         STUB: "STUB",
         Inactive: "Inactive"
+      };
+      PluginError = {
+        Captcha: "Captcha error, please open in webview",
+        Cloudflare: "Cloudflare is blocking requests. Try again later.",
+        RateLimited: "Too many requests (429). Please try again later.",
+        NotFound: "Content not found (404), it may have been removed from this source.",
+        NovelNotFound: "Novel not found (404), it may have been removed from this source.",
+        ChapterNotFound: "Chapter not found (404), it may have been removed from this source.",
+        AuthRequired: "Authentication required. Please log in via WebView.",
+        EmptyContent: "No readable content was found.",
+        InvalidResponse: "Invalid response from source.",
+        NetworkError: "Could not reach site, please try to open in webview."
       };
     }
   });
@@ -9467,6 +9479,7 @@ var LNReaderPlugin = (() => {
         FilterTypes2["CheckboxGroup"] = "Checkbox";
         FilterTypes2["Switch"] = "Switch";
         FilterTypes2["ExcludableCheckboxGroup"] = "XCheckbox";
+        FilterTypes2["MultiText"] = "MultiText";
         return FilterTypes2;
       })(FilterTypes || {});
     }
@@ -9611,26 +9624,26 @@ var LNReaderPlugin = (() => {
   }
   __name(s, "s");
   function i(e2) {
-    var t2, a2 = e2;
-    if (!Array.isArray(a2.results)) throw new Error("Novel list response had an unexpected shape");
-    for (var r2 = [], n2 = 0, l2 = a2.results; n2 < l2.length; n2++) {
-      var o2 = l2[n2];
-      if (o2 && "string" == typeof o2.slug && o2.slug) {
-        var s2 = null === (t2 = o2.prefered_source) || void 0 === t2 ? void 0 : t2.cover_min_url;
-        r2.push({ name: String(o2.title || o2.slug), path: o2.slug, cover: "string" == typeof s2 && s2 ? s2 : void 0 });
+    var t2, a2, r2, n2 = e2;
+    if (!Array.isArray(n2.results)) throw new Error("Novel list response had an unexpected shape");
+    for (var l2 = [], o2 = 0, s2 = n2.results; o2 < s2.length; o2++) {
+      var i2 = s2[o2];
+      if (i2 && "string" == typeof i2.slug && i2.slug) {
+        var u2 = (null === (t2 = i2.suggested_source) || void 0 === t2 ? void 0 : t2.cover_min_url) || (null === (a2 = i2.prefered_source) || void 0 === a2 ? void 0 : a2.cover_min_url);
+        l2.push({ name: String(i2.title || (null === (r2 = i2.suggested_source) || void 0 === r2 ? void 0 : r2.title) || i2.slug), path: i2.slug, cover: "string" == typeof u2 && u2 ? u2 : void 0 });
       }
     }
-    return { cards: r2, totalPages: "number" == typeof a2.total_pages ? a2.total_pages : 1 };
+    return { cards: l2, totalPages: "number" == typeof n2.total_pages ? n2.total_pages : 1 };
   }
   __name(i, "i");
   function u(e2) {
-    var t2, a2 = e2;
-    if (!Array.isArray(a2.sources)) throw new Error("Novel response had an unexpected shape");
-    for (var r2 = [], n2 = 0, l2 = a2.sources; n2 < l2.length; n2++) {
-      var o2 = l2[n2];
-      o2 && "string" == typeof o2.source_slug && o2.source_slug && r2.push({ slug: o2.source_slug, language: "string" == typeof o2.language ? o2.language : "", available: "number" == typeof o2.available_chapters_count ? o2.available_chapters_count : 0 });
+    var t2, a2, r2, n2 = e2;
+    if (!Array.isArray(n2.sources)) throw new Error("Novel response had an unexpected shape");
+    for (var l2 = [], o2 = 0, s2 = n2.sources; o2 < s2.length; o2++) {
+      var i2 = s2[o2];
+      i2 && "string" == typeof i2.source_slug && i2.source_slug && l2.push({ slug: i2.source_slug, language: "string" == typeof i2.language ? i2.language : "", available: "number" == typeof i2.available_chapters_count ? i2.available_chapters_count : 0 });
     }
-    return { name: String(a2.title || ""), sources: r2, preferredSlug: null === (t2 = a2.prefered_source) || void 0 === t2 ? void 0 : t2.source_slug };
+    return { name: String(n2.title || (null === (t2 = n2.suggested_source) || void 0 === t2 ? void 0 : t2.title) || ""), sources: l2, preferredSlug: (null === (a2 = n2.suggested_source) || void 0 === a2 ? void 0 : a2.source_slug) || (null === (r2 = n2.prefered_source) || void 0 === r2 ? void 0 : r2.source_slug) };
   }
   __name(u, "u");
   function c(e2) {
@@ -9658,10 +9671,10 @@ var LNReaderPlugin = (() => {
     return t2.body.trim().replace(/<(script|style|iframe|object|embed|form)\b[\s\S]*?<\/\1\s*>/gi, "").replace(/<(script|style|iframe|object|embed|form|link|meta|base)\b[^>]*>/gi, "").replace(/\son\w+\s*=\s*"[^"]*"/gi, "").replace(/\son\w+\s*=\s*'[^']*'/gi, "").replace(/\son\w+\s*=\s*[^\s>]+/gi, "").replace(/\s(?:href|src)\s*=\s*"\s*(?:javascript|vbscript)\s*:[^"]*"/gi, "").replace(/\s(?:href|src)\s*=\s*'\s*(?:javascript|vbscript)\s*:[^']*'/gi, "").replace(/\s(?:href|src)\s*=\s*"\s*data\s*:\s*text\/html[^"]*"/gi, "").replace(/\s(?:href|src)\s*=\s*'\s*data\s*:\s*text\/html[^']*'/gi, "");
   }
   __name(v, "v");
-  var h = [{ label: "English", value: "en" }, { label: "French", value: "fr" }, { label: "Spanish", value: "es" }, { label: "German", value: "de" }, { label: "Italian", value: "it" }, { label: "Japanese", value: "ja" }, { label: "Korean", value: "ko" }, { label: "Chinese", value: "zh" }, { label: "Portuguese", value: "pt" }, { label: "Russian", value: "ru" }, { label: "Arabic", value: "ar" }, { label: "Hindi", value: "hi" }, { label: "Thai", value: "th" }, { label: "Vietnamese", value: "vi" }, { label: "Indonesian", value: "id" }, { label: "Turkish", value: "tr" }, { label: "Polish", value: "pl" }, { label: "Dutch", value: "nl" }, { label: "Swedish", value: "sv" }, { label: "Danish", value: "da" }], d = [{ label: "Default", value: "" }, { label: "Title", value: "title" }, { label: "Rating", value: "rating" }, { label: "Date added", value: "date_added" }, { label: "All-time views", value: "popularity" }, { label: "Trending", value: "trending" }, { label: "Last updated", value: "last_updated" }], g = [{ label: "All", value: "" }, { label: "Ongoing", value: "Ongoing" }, { label: "Completed", value: "Completed" }, { label: "On Hiatus", value: "On Hiatus" }, { label: "Cancelled", value: "Cancelled" }, { label: "Unknown", value: "Unknown" }], f = [{ label: "Default", value: "" }, { label: "Hide adult content", value: "hide" }, { label: "Show everything", value: "show" }, { label: "Adult content only", value: "only" }], b = function() {
+  var d = [{ label: "English", value: "en" }, { label: "French", value: "fr" }, { label: "Spanish", value: "es" }, { label: "German", value: "de" }, { label: "Italian", value: "it" }, { label: "Japanese", value: "ja" }, { label: "Korean", value: "ko" }, { label: "Chinese", value: "zh" }, { label: "Portuguese", value: "pt" }, { label: "Russian", value: "ru" }, { label: "Arabic", value: "ar" }, { label: "Hindi", value: "hi" }, { label: "Thai", value: "th" }, { label: "Vietnamese", value: "vi" }, { label: "Indonesian", value: "id" }, { label: "Turkish", value: "tr" }, { label: "Polish", value: "pl" }, { label: "Dutch", value: "nl" }, { label: "Swedish", value: "sv" }, { label: "Danish", value: "da" }], h = [{ label: "Default", value: "" }, { label: "Title", value: "title" }, { label: "Rating", value: "rating" }, { label: "Date added", value: "date_added" }, { label: "All-time views", value: "popularity" }, { label: "Trending", value: "trending" }, { label: "Last updated", value: "last_updated" }], g = [{ label: "All", value: "" }, { label: "Ongoing", value: "Ongoing" }, { label: "Completed", value: "Completed" }, { label: "On Hiatus", value: "On Hiatus" }, { label: "Cancelled", value: "Cancelled" }, { label: "Unknown", value: "Unknown" }], f = [{ label: "Default", value: "" }, { label: "Hide adult content", value: "hide" }, { label: "Show everything", value: "show" }, { label: "Adult content only", value: "only" }], b = function() {
     function r2() {
       var e2 = this;
-      this.id = "lncrawler", this.name = "LNCrawler", this.icon = "src/en/lncrawler/icon.png", this.site = "https://lncrawler.monster", this.version = "1.1.1", this.filters = { languages: { type: l.FilterTypes.CheckboxGroup, label: "Languages", value: ["en"], options: h }, status: { type: l.FilterTypes.Picker, label: "Status", value: "", options: g }, sort_by: { type: l.FilterTypes.Picker, label: "Sort by", value: "", options: d }, sort_order: { type: l.FilterTypes.Picker, label: "Order", value: "", options: [{ label: "Default", value: "" }, { label: "Ascending", value: "asc" }, { label: "Descending", value: "desc" }] }, adult: { type: l.FilterTypes.Picker, label: "Adult content", value: "", options: f } }, this.resolveUrl = function(t2) {
+      this.id = "lncrawler", this.name = "LNCrawler", this.icon = "src/en/lncrawler/icon.png", this.site = "https://lncrawler.monster", this.version = "1.1.2", this.filters = { languages: { type: l.FilterTypes.CheckboxGroup, label: "Languages", value: ["en"], options: d }, status: { type: l.FilterTypes.Picker, label: "Status", value: "", options: g }, sort_by: { type: l.FilterTypes.Picker, label: "Sort by", value: "", options: h }, sort_order: { type: l.FilterTypes.Picker, label: "Order", value: "", options: [{ label: "Default", value: "" }, { label: "Ascending", value: "asc" }, { label: "Descending", value: "desc" }] }, adult: { type: l.FilterTypes.Picker, label: "Adult content", value: "", options: f } }, this.resolveUrl = function(t2) {
         return /^https?:\/\//i.test(t2) ? t2 : 0 === t2.indexOf("//") ? "https:" + t2 : "".concat(e2.site, "/novels/").concat(t2);
       };
     }
@@ -9671,8 +9684,8 @@ var LNReaderPlugin = (() => {
       a2 && i2.set("query", a2);
       var u2 = e2 || { showLatestNovels: false, filters: void 0 }, c2 = u2.filters;
       if (c2 || e2) for (var p2 = 0, v2 = (null === (r3 = null == c2 ? void 0 : c2.languages) || void 0 === r3 ? void 0 : r3.value) || []; p2 < v2.length; p2++) {
-        var h2 = v2[p2];
-        h2 && i2.append("languages", h2);
+        var d2 = v2[p2];
+        d2 && i2.append("languages", d2);
       }
       else i2.append("languages", "en");
       return (null === (n2 = null == c2 ? void 0 : c2.status) || void 0 === n2 ? void 0 : n2.value) && i2.set("status", c2.status.value), (null === (l2 = null == c2 ? void 0 : c2.sort_by) || void 0 === l2 ? void 0 : l2.value) ? i2.set("sort_by", c2.sort_by.value) : i2.set("sort_by", u2.showLatestNovels ? "last_updated" : "popularity"), (null === (o2 = null == c2 ? void 0 : c2.sort_order) || void 0 === o2 ? void 0 : o2.value) ? i2.set("sort_order", c2.sort_order.value) : i2.set("sort_order", "desc"), (null === (s2 = null == c2 ? void 0 : c2.adult) || void 0 === s2 ? void 0 : s2.value) && i2.set("adult", c2.adult.value), i2;
@@ -9692,7 +9705,7 @@ var LNReaderPlugin = (() => {
       return (new URL(e2, this.site).searchParams.get("lang") || "").split(",").filter(Boolean);
     }, r2.prototype.parseNovel = function(e2) {
       return t(this, void 0, void 0, function() {
-        var t2, r3, l2, i2, v2, h2, d2, g2, f2, b2, y, w, m, _, S, C, x, O, P;
+        var t2, r3, l2, i2, v2, d2, h2, g2, f2, b2, y, w, m, _, S, C, x, O, P;
         return a(this, function(a2) {
           switch (a2.label) {
             case 0:
@@ -9703,19 +9716,25 @@ var LNReaderPlugin = (() => {
                 var a3, r4;
                 void 0 === t3 && (t3 = []);
                 for (var n2 = 0, l3 = t3; n2 < l3.length; n2++) {
-                  for (var o2 = l3[n2], s2 = void 0, i3 = 0, u2 = e3.sources; i3 < u2.length; i3++) (v3 = u2[i3]).available <= 0 || v3.language !== o2 || (!s2 || v3.available > s2.available || v3.available === s2.available && v3.slug === e3.preferredSlug) && (s2 = v3);
+                  for (var o2 = l3[n2], s2 = void 0, i3 = 0, u2 = e3.sources; i3 < u2.length; i3++) if (!((v3 = u2[i3]).available <= 0 || v3.language !== o2)) {
+                    if (v3.slug === e3.preferredSlug) return v3;
+                    (!s2 || v3.available > s2.available) && (s2 = v3);
+                  }
                   if (s2) return s2;
                 }
                 for (var c2 = 0, p2 = e3.sources; c2 < p2.length; c2++) {
                   var v3;
-                  (v3 = p2[c2]).available <= 0 || ((!r4 || v3.available > r4.available) && (r4 = v3), "en" === v3.language && (!a3 || v3.available > a3.available || v3.available === a3.available && v3.slug === e3.preferredSlug) && (a3 = v3));
+                  if (!((v3 = p2[c2]).available <= 0) && ((!r4 || v3.available > r4.available) && (r4 = v3), "en" === v3.language)) {
+                    if (v3.slug === e3.preferredSlug) return v3;
+                    (!a3 || v3.available > a3.available) && (a3 = v3);
+                  }
                 }
-                var h3 = a3 || r4;
-                if (!h3) throw new Error("This novel has no readable source on LNCrawler");
-                return h3;
-              }(r3, this.langsFromPath(e2)), v2 = "".concat(o, "/novels/").concat(encodeURIComponent(t2)) + "/".concat(encodeURIComponent(i2.slug)), d2 = c, [4, s(v2 + "/", "Failed to load novel details")];
+                var d3 = a3 || r4;
+                if (!d3) throw new Error("This novel has no readable source on LNCrawler");
+                return d3;
+              }(r3, this.langsFromPath(e2)), v2 = "".concat(o, "/novels/").concat(encodeURIComponent(t2)) + "/".concat(encodeURIComponent(i2.slug)), h2 = c, [4, s(v2 + "/", "Failed to load novel details")];
             case 2:
-              return h2 = d2.apply(void 0, [a2.sent()]), f2 = p, [4, s(v2 + "/chapters/", "Failed to load chapter list")];
+              return d2 = h2.apply(void 0, [a2.sent()]), f2 = p, [4, s(v2 + "/chapters/", "Failed to load chapter list")];
             case 3:
               g2 = f2.apply(void 0, [a2.sent()]), b2 = g2.entries.slice(), y = Math.min(g2.totalPages, 500), w = 2, a2.label = 4;
             case 4:
@@ -9730,7 +9749,7 @@ var LNReaderPlugin = (() => {
                 return e3.id - t3.id;
               }), O = b2.map(function(e3) {
                 return { name: e3.title, path: "".concat(t2, "/").concat(i2.slug, "/").concat(e3.id), chapterNumber: e3.id };
-              }), P = "Completed" === h2.statusRaw ? n.NovelStatus.Completed : "Ongoing" === h2.statusRaw ? n.NovelStatus.Ongoing : "On Hiatus" === h2.statusRaw ? n.NovelStatus.OnHiatus : "Cancelled" === h2.statusRaw ? n.NovelStatus.Cancelled : n.NovelStatus.Unknown, [2, { path: e2, name: r3.name, cover: h2.cover, summary: h2.summary, author: h2.author, genres: h2.genres, status: P, chapters: O }];
+              }), P = "Completed" === d2.statusRaw ? n.NovelStatus.Completed : "Ongoing" === d2.statusRaw ? n.NovelStatus.Ongoing : "On Hiatus" === d2.statusRaw ? n.NovelStatus.OnHiatus : "Cancelled" === d2.statusRaw ? n.NovelStatus.Cancelled : n.NovelStatus.Unknown, [2, { path: e2, name: r3.name, cover: d2.cover, summary: d2.summary, author: d2.author, genres: d2.genres, status: P, chapters: O }];
           }
         });
       });

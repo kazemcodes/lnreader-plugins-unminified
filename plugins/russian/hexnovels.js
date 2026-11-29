@@ -25366,7 +25366,7 @@ var LNReaderPlugin = (() => {
   });
 
   // src/types/constants.ts
-  var NovelStatus;
+  var NovelStatus, PluginError;
   var init_constants = __esm({
     "src/types/constants.ts"() {
       "use strict";
@@ -25383,6 +25383,18 @@ var LNReaderPlugin = (() => {
         OnHiatus: "On Hiatus",
         STUB: "STUB",
         Inactive: "Inactive"
+      };
+      PluginError = {
+        Captcha: "Captcha error, please open in webview",
+        Cloudflare: "Cloudflare is blocking requests. Try again later.",
+        RateLimited: "Too many requests (429). Please try again later.",
+        NotFound: "Content not found (404), it may have been removed from this source.",
+        NovelNotFound: "Novel not found (404), it may have been removed from this source.",
+        ChapterNotFound: "Chapter not found (404), it may have been removed from this source.",
+        AuthRequired: "Authentication required. Please log in via WebView.",
+        EmptyContent: "No readable content was found.",
+        InvalidResponse: "Invalid response from source.",
+        NetworkError: "Could not reach site, please try to open in webview."
       };
     }
   });
@@ -25497,7 +25509,7 @@ var LNReaderPlugin = (() => {
   var r = (init_browser(), __toCommonJS(browser_exports)), n = (init_fetch2(), __toCommonJS(fetch_exports)), o = (init_novelStatus(), __toCommonJS(novelStatus_exports)), a = function() {
     function a2() {
       var t2 = this;
-      this.id = "hexnovels", this.name = "HexNovels", this.icon = "src/ru/hexnovels/icon.png", this.site = "https://hexnovels.me", this.version = "1.0.2", this.resolveUrl = function(e2) {
+      this.id = "hexnovels", this.name = "HexNovels", this.icon = "src/ru/hexnovels/icon.png", this.site = "https://hexnovels.me", this.version = "1.0.3", this.resolveUrl = function(e2) {
         return t2.site + t2.normalizePath(e2);
       };
     }
@@ -25576,7 +25588,7 @@ var LNReaderPlugin = (() => {
             case 2:
               for (h = e2.sent(), p = /* @__PURE__ */ __name(function(t3) {
                 return JSON.parse('"'.concat(t3, '"'));
-              }, "p"), f = /\{id:"([0-9a-f-]{36})",name:"(?:[^"\\]|\\.)*",title:"((?:[^"\\]|\\.)*)",number:([0-9.]+),volume:(\d+)[^}]*?branchId:"([0-9a-f-]{36})"[^}]*?createdAt:"([^"]+)"/g, v = /* @__PURE__ */ new Map(), d = 0, m = Array.from(h.matchAll(f)); d < m.length; d++) y = m[d], v.set(y[1], { id: y[1], title: p(y[2]), number: parseFloat(y[3]), volume: parseInt(y[4], 10), branchId: y[5], createdAt: y[6] });
+              }, "p"), f = /\{id:"([0-9a-f-]{36})",name:(?:null|"(?:[^"\\]|\\.)*"),title:"((?:[^"\\]|\\.)*)",number:([0-9.]+),volume:(\d+)[^}]*?branchId:"([0-9a-f-]{36})"[^}]*?createdAt:"([^"]+)"/g, v = /* @__PURE__ */ new Map(), d = 0, m = Array.from(h.matchAll(f)); d < m.length; d++) y = m[d], v.set(y[1], { id: y[1], title: p(y[2]), number: parseFloat(y[3]), volume: parseInt(y[4], 10), branchId: y[5], createdAt: y[6] });
               for (b = /* @__PURE__ */ new Map(), g = 0, w = Array.from(v.values()); g < w.length; g++) N = w[g], (x = b.get(N.branchId) || []).push(N), b.set(N.branchId, x);
               return S = Array.from(b.values()).sort(function(t3, e3) {
                 return e3.length - t3.length;

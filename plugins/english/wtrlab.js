@@ -9432,6 +9432,7 @@ var LNReaderPlugin = (() => {
         FilterTypes2["CheckboxGroup"] = "Checkbox";
         FilterTypes2["Switch"] = "Switch";
         FilterTypes2["ExcludableCheckboxGroup"] = "XCheckbox";
+        FilterTypes2["MultiText"] = "MultiText";
         return FilterTypes2;
       })(FilterTypes || {});
     }

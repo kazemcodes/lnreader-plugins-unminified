@@ -25379,6 +25379,7 @@ var LNReaderPlugin = (() => {
         FilterTypes2["CheckboxGroup"] = "Checkbox";
         FilterTypes2["Switch"] = "Switch";
         FilterTypes2["ExcludableCheckboxGroup"] = "XCheckbox";
+        FilterTypes2["MultiText"] = "MultiText";
         return FilterTypes2;
       })(FilterTypes || {});
     }
@@ -25495,7 +25496,7 @@ var LNReaderPlugin = (() => {
   });
 
   // src/types/constants.ts
-  var NovelStatus;
+  var NovelStatus, PluginError;
   var init_constants = __esm({
     "src/types/constants.ts"() {
       "use strict";
@@ -25512,6 +25513,18 @@ var LNReaderPlugin = (() => {
         OnHiatus: "On Hiatus",
         STUB: "STUB",
         Inactive: "Inactive"
+      };
+      PluginError = {
+        Captcha: "Captcha error, please open in webview",
+        Cloudflare: "Cloudflare is blocking requests. Try again later.",
+        RateLimited: "Too many requests (429). Please try again later.",
+        NotFound: "Content not found (404), it may have been removed from this source.",
+        NovelNotFound: "Novel not found (404), it may have been removed from this source.",
+        ChapterNotFound: "Chapter not found (404), it may have been removed from this source.",
+        AuthRequired: "Authentication required. Please log in via WebView.",
+        EmptyContent: "No readable content was found.",
+        InvalidResponse: "Invalid response from source.",
+        NetworkError: "Could not reach site, please try to open in webview."
       };
     }
   });
