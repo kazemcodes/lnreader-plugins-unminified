@@ -25460,7 +25460,7 @@ var LNReaderPlugin = (() => {
   var r = (init_fetch2(), __toCommonJS(fetch_exports)), n = (init_browser(), __toCommonJS(browser_exports)), o = /^\/chapter\/[^/?#]+$/, i = function() {
     function i2() {
       var t2 = this;
-      this.id = "bloodcoretl", this.name = "BloodcoreTL", this.icon = "src/en/bloodcoretl/icon.png", this.site = "https://bloodcoretl.com", this.version = "1.0.1", this.filters = void 0, this.resolveUrl = function(e2) {
+      this.id = "bloodcoretl", this.name = "BloodcoreTL", this.icon = "src/en/bloodcoretl/icon.png", this.site = "https://bloodcoretl.com", this.version = "1.0.2", this.filters = void 0, this.resolveUrl = function(e2) {
         return t2.site + t2.toPath(e2);
       };
     }
@@ -25497,7 +25497,7 @@ var LNReaderPlugin = (() => {
             case 0:
               return t2 = this.toPath(r2), [4, this.loadPage(t2)];
             case 1:
-              if (n2 = e2.sent(), 0 === (o2 = n2("div.hyphens-auto").first()).length || "" === o2.text().trim()) throw new Error("BloodcoreTL: no chapter text at ".concat(t2));
+              if (n2 = e2.sent(), 0 === (o2 = n2("div.reader-prose").first()).length || "" === o2.text().trim()) throw new Error("BloodcoreTL: no chapter text at ".concat(t2));
               return [2, o2.html() || ""];
           }
         });

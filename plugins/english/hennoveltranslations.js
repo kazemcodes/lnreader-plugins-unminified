@@ -25460,7 +25460,7 @@ var LNReaderPlugin = (() => {
   var r = (init_fetch2(), __toCommonJS(fetch_exports)), n = (init_browser(), __toCommonJS(browser_exports));
   var o = function() {
     function o2() {
-      this.id = "hennoveltranslations", this.name = "Hen Novel Translations", this.site = "https://hennoveltranslations.org", this.icon = "src/en/hennoveltranslations/icon.png", this.version = "1.0.2";
+      this.id = "hennoveltranslations", this.name = "Hen Novel Translations", this.site = "https://hennoveltranslations.com", this.icon = "src/en/hennoveltranslations/icon.png", this.version = "1.0.4";
     }
     __name(o2, "o");
     return o2.prototype.html = function(n2) {
@@ -25496,11 +25496,11 @@ var LNReaderPlugin = (() => {
             case 0:
               return 1 !== r2 ? [2, []] : [4, this.document("/")];
             case 1:
-              if (t2 = e2.sent(), n2 = [], t2(".book-item-feature").each(function(e3, r3) {
-                var i = t2(r3), a = i.find(".book-title a"), s = a.attr("href");
-                if (s && a.text().trim()) {
+              if (t2 = e2.sent(), n2 = [], t2("article.hr-panel").each(function(e3, r3) {
+                var i = t2(r3), a = i.find("h2").first().text().trim(), s = i.find("a.hr-cover").first().attr("href");
+                if (s && a) {
                   var l = i.find("img").first();
-                  n2.push({ name: a.text().trim(), path: new URL(o3.resolveUrl(s)).pathname, cover: l.attr("data-src") || l.attr("src") });
+                  n2.push({ name: a, path: new URL(o3.resolveUrl(s)).pathname, cover: l.attr("data-src") || l.attr("src") });
                 }
               }), !n2.length) throw new Error("Hen Novel Translations: the project list could not be read.");
               return [2, n2];
@@ -25509,7 +25509,7 @@ var LNReaderPlugin = (() => {
       });
     }, o2.prototype.parseNovel = function(r2) {
       return t(this, void 0, void 0, function() {
-        var t2, o3, i, a, s, l, c, h, u, p, f, d, v, m = this;
+        var t2, o3, i, a, s, l, h, c, u, p, f, v, d, m = this;
         return e(this, function(e2) {
           switch (e2.label) {
             case 0:
@@ -25521,18 +25521,18 @@ var LNReaderPlugin = (() => {
                   return o3(r3).find("strong").first().text().trim() === t3;
                 }).first().clone();
                 return e3.find("strong").remove(), e3.text().trim() || void 0;
-              }, "s"), (l = a.clone()).find("h2,.alternate-chapters,p").remove(), c = [], h = {}, u = o3(".episode-list2"), p = t2.match(/<ul\b[^>]*\bclass\s*=\s*(["'])[^"']*\bepisode-list2\b[^"']*\1[^>]*>[\s\S]*?<\/ul\s*>/gi), f = u.children("li"), d = u.closest(".episode-group"), 1 !== u.length || 1 !== (null == p ? void 0 : p.length) || !f.length || u.find("li").length !== f.length || u.find("a").length !== f.length || d.find(".pagination,a[rel=next],.load-more,[data-next-page]").length) throw new Error("Hen Novel Translations: the free chapter list is incomplete or has changed.");
-              if (void 0 !== (v = u.attr("data-total")) && Number(v) !== f.length) throw new Error("Hen Novel Translations: not all free chapters were returned.");
+              }, "s"), (l = a.clone()).find("h2,.alternate-chapters,p").remove(), h = [], c = {}, u = o3(".episode-list2"), p = t2.match(/<ul\b[^>]*\bclass\s*=\s*(["'])[^"']*\bepisode-list2\b[^"']*\1[^>]*>[\s\S]*?<\/ul\s*>/gi), f = u.children("li"), v = u.closest(".episode-group"), 1 !== u.length || 1 !== (null == p ? void 0 : p.length) || !f.length || u.find("li").length !== f.length || u.find("a").length !== f.length || v.find(".pagination,a[rel=next],.load-more,[data-next-page]").length) throw new Error("Hen Novel Translations: the free chapter list is incomplete or has changed.");
+              if (void 0 !== (d = u.attr("data-total")) && Number(d) !== f.length) throw new Error("Hen Novel Translations: not all free chapters were returned.");
               if (f.each(function(t3, e3) {
                 var r3 = o3(e3), n2 = r3.find("a[href]");
                 if (1 !== n2.length || !n2.text().trim()) throw new Error("Hen Novel Translations: a free chapter link is missing.");
-                var i2 = new URL(m.resolveUrl(n2.attr("href"))), a2 = i2.searchParams.get("p"), s2 = i2.pathname.startsWith("/episodes/") ? i2.pathname : "/" === i2.pathname && "episodes" === i2.searchParams.get("post_type") && a2 && /^\d+$/.test(a2) && Number.isSafeInteger(Number(a2)) && Number(a2) > 0 ? "/?post_type=episodes&p=".concat(Number(a2)) : void 0;
-                if (!s2 || h[s2]) throw new Error("Hen Novel Translations: an invalid or repeated free chapter was returned.");
-                h[s2] = true;
+                var i2 = new URL(m.resolveUrl(n2.attr("href"))), a2 = i2.searchParams.get("p"), s2 = i2.pathname.startsWith("/episodes/") || i2.pathname.startsWith("/archives/episodes/") ? i2.pathname : "/" === i2.pathname && "episodes" === i2.searchParams.get("post_type") && a2 && /^\d+$/.test(a2) && Number.isSafeInteger(Number(a2)) && Number(a2) > 0 ? "/?post_type=episodes&p=".concat(Number(a2)) : void 0;
+                if (!s2 || c[s2]) throw new Error("Hen Novel Translations: an invalid or repeated free chapter was returned.");
+                c[s2] = true;
                 var l2 = n2.text().trim(), u2 = /(?:episode|chapter)\s+(\d+(?:\.\d+)?)/i.exec(l2);
-                c.push({ name: l2, path: s2, chapterNumber: u2 ? Number(u2[1]) : void 0, releaseTime: r3.find("time").attr("datetime") });
-              }), c.reverse(), c.length !== f.length) throw new Error("Hen Novel Translations: the free chapter list is incomplete.");
-              return [2, { name: i, path: r2, cover: o3(".novel-content img").first().attr("src"), summary: l.text().trim(), author: s("Author:"), genres: s("Genre:"), status: s("Light Novel Status(Korean):"), chapters: c }];
+                h.push({ name: l2, path: s2, chapterNumber: u2 ? Number(u2[1]) : void 0, releaseTime: r3.find("time").attr("datetime") });
+              }), h.reverse(), h.length !== f.length) throw new Error("Hen Novel Translations: the free chapter list is incomplete.");
+              return [2, { name: i, path: r2, cover: o3(".novel-content img").first().attr("src"), summary: l.text().trim(), author: s("Author:"), genres: s("Genre:"), status: s("Light Novel Status(Korean):"), chapters: h }];
           }
         });
       });
@@ -25554,8 +25554,8 @@ var LNReaderPlugin = (() => {
                   if (o4.includes(s)) {
                     var l = ["title"];
                     "a" === s && l.push("href"), "img" === s && l.push("src", "alt");
-                    for (var c = 0, h = Object.keys(a.attr() || {}); c < h.length; c++) {
-                      var u = h[c];
+                    for (var h = 0, c = Object.keys(a.attr() || {}); h < c.length; h++) {
+                      var u = c[h];
                       l.includes(u) || a.removeAttr(u);
                     }
                     var p = "a" === s ? "href" : "img" === s ? "src" : void 0;
@@ -25589,7 +25589,7 @@ var LNReaderPlugin = (() => {
     }, o2.prototype.resolveUrl = function(t2) {
       var e2 = new URL(t2, this.site);
       if (e2.origin !== this.site) throw new Error("Hen Novel Translations: invalid page address.");
-      return e2.href;
+      return "/novels/surviving-the-game-as-a-barbarian/" !== e2.pathname && "/novels/surviving-the-game-as-a-barbarian" !== e2.pathname || (e2.pathname = "/novels/sgb/"), e2.href;
     }, o2;
   }();
   exports.default = new o();

@@ -9500,6 +9500,101 @@ var LNReaderPlugin = (() => {
     }
   });
 
+  // src/lib/storage.ts
+  var _Storage, Storage, storage, _LocalStorage, LocalStorage, localStorage, sessionStorage;
+  var init_storage = __esm({
+    "src/lib/storage.ts"() {
+      "use strict";
+      init_dirname();
+      init_buffer2();
+      init_process2();
+      _Storage = class _Storage {
+        /**
+         * Initializes a new instance of the Storage class.
+         */
+        constructor() {
+          this.db = {};
+        }
+        /**
+         * Sets a key-value pair in storage.
+         *
+         * @param {string} key - The key to set.
+         * @param {T} value - The value to set.
+         * @param {Date | number} [expires] - Optional expiry date or time in milliseconds.
+         */
+        set(key, value, expires) {
+          this.db[key] = {
+            created: /* @__PURE__ */ new Date(),
+            value,
+            expires: expires instanceof Date ? expires.getTime() : expires
+          };
+        }
+        get(key, raw) {
+          const item = this.db[key];
+          if (item?.expires && Date.now() > item.expires) {
+            this.delete(key);
+            return void 0;
+          }
+          return raw ? item : item?.value;
+        }
+        /**
+         * Retrieves all keys set by the `set` method.
+         *
+         * @returns {string[]} An array of keys.
+         */
+        getAllKeys() {
+          return Object.keys(this.db);
+        }
+        /**
+         * Deletes a key from the storage.
+         *
+         * @param key - The key to delete.
+         */
+        delete(key) {
+          delete this.db[key];
+        }
+        /**
+         * Clears all stored items from storage.
+         */
+        clearAll() {
+          this.db = {};
+        }
+      };
+      __name(_Storage, "Storage");
+      Storage = _Storage;
+      storage = new Storage();
+      _LocalStorage = class _LocalStorage {
+        constructor() {
+          this.db = {};
+        }
+        get() {
+          return this.db;
+        }
+      };
+      __name(_LocalStorage, "LocalStorage");
+      LocalStorage = _LocalStorage;
+      localStorage = new LocalStorage();
+      sessionStorage = new LocalStorage();
+    }
+  });
+
+  // src/libs/storage.ts
+  var storage_exports = {};
+  __export(storage_exports, {
+    localStorage: () => localStorage,
+    sessionStorage: () => sessionStorage,
+    storage: () => storage
+  });
+  var init_storage2 = __esm({
+    "src/libs/storage.ts"() {
+      "use strict";
+      init_dirname();
+      init_buffer2();
+      init_process2();
+      init_storage();
+    }
+  });
+
   // .js/plugins/english/wetriedtls.js
   init_dirname();
   init_buffer2();
@@ -9592,40 +9687,40 @@ var LNReaderPlugin = (() => {
     __name(o2, "o");
   };
   Object.defineProperty(exports, "__esModule", { value: true });
-  var r = (init_fetch2(), __toCommonJS(fetch_exports)), n = (init_novelStatus(), __toCommonJS(novelStatus_exports)), a = (init_filterInputs(), __toCommonJS(filterInputs_exports)), i = "https://api.wetriedtls.com";
-  function s(e2, t2) {
-    var r2 = i + "/query?adult=true&query_string=&page=" + e2, n2 = (t2 || "").trim();
+  var r = (init_fetch2(), __toCommonJS(fetch_exports)), n = (init_novelStatus(), __toCommonJS(novelStatus_exports)), a = (init_filterInputs(), __toCommonJS(filterInputs_exports)), i = (init_storage2(), __toCommonJS(storage_exports)), s = "https://api.wetriedtls.com";
+  function o(e2, t2) {
+    var r2 = s + "/query?adult=true&query_string=&page=" + e2, n2 = (t2 || "").trim();
     return n2 && "all" !== n2 && (r2 += "&status=" + encodeURIComponent(n2)), r2;
   }
-  __name(s, "s");
-  var o = "https://wetriedtls.com";
-  function u(e2) {
+  __name(o, "o");
+  var u = "https://wetriedtls.com";
+  function l(e2) {
     try {
       return JSON.parse(e2);
     } catch (e3) {
       return;
     }
   }
-  __name(u, "u");
-  function l(e2) {
-    return "object" == typeof e2 && null !== e2;
-  }
   __name(l, "l");
   function c(e2) {
-    return "string" == typeof e2 ? e2 : "";
+    return "object" == typeof e2 && null !== e2;
   }
   __name(c, "c");
   function p(e2) {
+    return "string" == typeof e2 ? e2 : "";
+  }
+  __name(p, "p");
+  function f(e2) {
     return e2.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&rsquo;|&lsquo;/g, "'").replace(/&rdquo;|&ldquo;/g, '"').replace(/&mdash;/g, "\u2014").replace(/&#(\d+);/g, function(e3, t2) {
       return String.fromCharCode(parseInt(t2, 10));
     });
   }
-  __name(p, "p");
-  function f(e2) {
-    return p(e2.replace(/<[^>]+>/g, "")).trim();
-  }
   __name(f, "f");
   function h(e2) {
+    return f(e2.replace(/<[^>]+>/g, "")).trim();
+  }
+  __name(h, "h");
+  function g(e2) {
     var t2, r2 = (t2 = e2, t2.replace(/&#x([0-9a-f]+);?/gi, function(e3, t3) {
       return String.fromCharCode(parseInt(t3, 16));
     }).replace(/&#(\d+);?/g, function(e3, t3) {
@@ -9633,60 +9728,60 @@ var LNReaderPlugin = (() => {
     }).replace(/&colon;?/gi, ":").replace(/&semi;?/gi, ";").replace(/&amp;?/gi, "&").replace(/&lt;?/gi, "<").replace(/&gt;?/gi, ">").replace(/&quot;?/gi, '"').replace(/&#0?39;?/g, "'")).replace(/[\s\u0000-\u001f\u007f]+/g, "");
     return /^(javascript|vbscript):/i.test(r2);
   }
-  __name(h, "h");
-  function g(e2) {
-    var t2 = e2;
-    return t2 = (t2 = (t2 = (t2 = t2.replace(/<(script|iframe|object|embed|form|input|textarea|select|button|style|link|meta|base|noscript)[\s>][\s\S]*?<\/\1\s*>/gi, "")).replace(/<\/?(script|iframe|object|embed|form|input|textarea|select|button|style|link|meta|base|noscript)[^>]*>/gi, "")).replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>`]+)/gi, "")).replace(/\s(href|src|action)\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>`]+)/gi, function(e3, t3, r2) {
-      return h(r2.replace(/^['"]|['"]$/g, "")) ? "" : e3;
-    });
-  }
   __name(g, "g");
   function m(e2) {
-    var t2 = u(e2), r2 = [], n2 = 1;
-    if (l(t2)) {
+    var t2 = e2;
+    return t2 = (t2 = (t2 = (t2 = t2.replace(/<(script|iframe|object|embed|form|input|textarea|select|button|style|link|meta|base|noscript)[\s>][\s\S]*?<\/\1\s*>/gi, "")).replace(/<\/?(script|iframe|object|embed|form|input|textarea|select|button|style|link|meta|base|noscript)[^>]*>/gi, "")).replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>`]+)/gi, "")).replace(/\s(href|src|action)\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>`]+)/gi, function(e3, t3, r2) {
+      return g(r2.replace(/^['"]|['"]$/g, "")) ? "" : e3;
+    });
+  }
+  __name(m, "m");
+  function d(e2) {
+    var t2 = l(e2), r2 = [], n2 = 1;
+    if (c(t2)) {
       var a2 = t2.meta;
-      l(a2) && "number" == typeof a2.last_page && (n2 = a2.last_page);
+      c(a2) && "number" == typeof a2.last_page && (n2 = a2.last_page);
       for (var i2 = 0, s2 = Array.isArray(t2.data) ? t2.data : []; i2 < s2.length; i2++) {
         var o2 = s2[i2];
-        if (l(o2) && (!o2.series_type || "Novel" === o2.series_type)) {
-          var f2 = c(o2.series_slug).trim(), h2 = c(o2.title).trim();
-          f2 && h2 && r2.push({ slug: f2, title: p(h2), cover: c(o2.thumbnail) });
+        if (c(o2) && (!o2.series_type || "Novel" === o2.series_type)) {
+          var u2 = p(o2.series_slug).trim(), h2 = p(o2.title).trim();
+          u2 && h2 && r2.push({ slug: u2, title: f(h2), cover: p(o2.thumbnail) });
         }
       }
     }
     return { items: r2, lastPage: n2 };
   }
-  __name(m, "m");
+  __name(d, "d");
   function v(e2) {
-    var t2 = u(e2);
-    if (!l(t2) || "number" != typeof t2.id) return null;
+    var t2 = l(e2);
+    if (!c(t2) || "number" != typeof t2.id) return null;
     var r2, n2 = Array.isArray(t2.tags) ? t2.tags : [];
-    return { id: t2.id, name: p(c(t2.title)), author: p(c(t2.author)), genres: n2.map(function(e3) {
-      return l(e3) ? p(c(e3.name)) : "";
+    return { id: t2.id, name: f(p(t2.title)), author: f(p(t2.author)), genres: n2.map(function(e3) {
+      return c(e3) ? f(p(e3.name)) : "";
     }).filter(function(e3) {
       return e3.length > 0;
-    }), status: c(t2.status), cover: c(t2.thumbnail), summary: (r2 = c(t2.description), p(r2.replace(/<[^>]+>/g, " ")).replace(/[ \t\xa0]+/g, " ").replace(/\n{3,}/g, "\n\n").trim()) };
+    }), status: p(t2.status), cover: p(t2.thumbnail), summary: (r2 = p(t2.description), f(r2.replace(/<[^>]+>/g, " ")).replace(/[ \t\xa0]+/g, " ").replace(/\n{3,}/g, "\n\n").trim()) };
   }
   __name(v, "v");
-  function d(e2, t2) {
+  function b(e2, t2) {
     if (void 0 === t2 && (t2 = false), !e2 || !e2.trim()) throw new Error("Empty response while fetching the chapter list");
-    var r2 = u(e2);
-    if (!l(r2) || !Array.isArray(r2.data)) throw new Error("Invalid chapter-list response (not the expected JSON)");
+    var r2 = l(e2);
+    if (!c(r2) || !Array.isArray(r2.data)) throw new Error("Invalid chapter-list response (not the expected JSON)");
     var n2 = [], a2 = 1, i2 = r2.meta;
-    l(i2) && "number" == typeof i2.last_page && (a2 = i2.last_page);
+    c(i2) && "number" == typeof i2.last_page && (a2 = i2.last_page);
     for (var s2 = 0, o2 = r2.data; s2 < o2.length; s2++) {
-      var f2 = o2[s2];
-      if (l(f2)) {
-        var h2 = c(f2.chapter_slug).trim(), g2 = c(f2.chapter_name).trim();
+      var u2 = o2[s2];
+      if (c(u2)) {
+        var h2 = p(u2.chapter_slug).trim(), g2 = p(u2.chapter_name).trim();
         if (h2 && g2) {
-          var m2 = c(f2.chapter_title).trim(), v2 = parseFloat(c(f2.index));
-          n2.push({ slug: h2, name: m2 ? g2 + ": " + p(m2) : g2, number: isNaN(v2) ? 0 : v2, publishedAt: c(f2.created_at), locked: t2 });
+          var m2 = p(u2.chapter_title).trim(), d2 = parseFloat(p(u2.index));
+          n2.push({ slug: h2, name: m2 ? g2 + ": " + f(m2) : g2, number: isNaN(d2) ? 0 : d2, publishedAt: p(u2.created_at), locked: t2 });
         }
       }
     }
     return { items: n2, lastPage: a2 };
   }
-  __name(d, "d");
+  __name(b, "b");
   function y(e2) {
     return e2.replace(/<img\b([^>]*?)\bsrc="(https?:\/\/media\.reaperscans\.net\/[^"]+)"([^>]*?)>/gi, function(e3, t2, r2, n2) {
       return "<img" + t2 + ' src="' + (a2 = 800, i2 = r2.replace(/^https?:\/\//i, ""), "https://images.weserv.nl/?url=" + encodeURIComponent(i2) + "&w=" + a2 + '&q=80&output=webp"') + n2 + ">";
@@ -9694,12 +9789,12 @@ var LNReaderPlugin = (() => {
     });
   }
   __name(y, "y");
-  function b(e2) {
+  function w(e2) {
     var t2 = (e2 || "").trim();
     return /^https?:\/\//i.test(t2), t2;
   }
-  __name(b, "b");
-  function w(e2, t2) {
+  __name(w, "w");
+  function x(e2, t2) {
     if (/this chapter is premium!/i.test(e2)) return { status: "premium" };
     var r2 = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(e2);
     if (r2 && /^\s*404/i.test(r2[1])) return { status: "notfound" };
@@ -9743,46 +9838,46 @@ var LNReaderPlugin = (() => {
     if (!a2) return { status: "empty" };
     var c2 = a2.replace(/\\r\\n/g, "\n").replace(/\\n/g, "\n").replace(/\\r/g, "\n").trim();
     if (!c2) return { status: "empty" };
-    for (var h2, m2 = [], v2 = /<p[\s\S]*?<\/p>|<h[1-6][\s\S]*?<\/h[1-6]>|<figure[\s\S]*?<\/figure>|<img[^>]*>/gi, d2 = 0; null !== (h2 = v2.exec(c2)); ) {
-      var b2 = c2.slice(d2, h2.index);
-      b2.replace(/<[^>]+>/g, "").trim() && m2.push(b2.trim()), m2.push(h2[0]), d2 = h2.index + h2[0].length;
+    for (var p2, g2 = [], d2 = /<p[\s\S]*?<\/p>|<h[1-6][\s\S]*?<\/h[1-6]>|<figure[\s\S]*?<\/figure>|<img[^>]*>/gi, v2 = 0; null !== (p2 = d2.exec(c2)); ) {
+      var b2 = c2.slice(v2, p2.index);
+      b2.replace(/<[^>]+>/g, "").trim() && g2.push(b2.trim()), g2.push(p2[0]), v2 = p2.index + p2[0].length;
     }
-    var w2 = c2.slice(d2);
-    w2.replace(/<[^>]+>/g, "").trim() && m2.push(w2.trim()), 0 === m2.length && m2.push(c2);
-    for (var x2 = 0, S2 = m2.length, C = function(e3) {
+    var w2 = c2.slice(v2);
+    w2.replace(/<[^>]+>/g, "").trim() && g2.push(w2.trim()), 0 === g2.length && g2.push(c2);
+    for (var x2 = 0, S2 = g2.length, C2 = function(e3) {
       return function(e4) {
         if (/<img[\s>]/i.test(e4)) return false;
-        var t3 = f(e4).toLowerCase();
+        var t3 = h(e4).toLowerCase();
         return !t3 || "= = =" === t3 || -1 !== t3.indexOf("we tried translations") || -1 !== t3.indexOf("dsc.gg") || -1 !== t3.indexOf("join our discord");
       }(e3) || function(e4) {
-        var t3 = f(e4);
+        var t3 = h(e4);
         return /^(translator|editor|proofreader|typesetter)\s*:/i.test(t3);
       }(e3) || function(e4, t3) {
         var r3 = e4.replace(/^<p[^>]*>/i, "").replace(/<\/p>$/i, "").trim();
         if (!/^<strong>[\s\S]*<\/strong>$/.test(r3)) return false;
         if (!t3 || 0 === t3.length) return false;
-        var n3 = p(r3.replace(/<[^>]+>/g, "")).trim().toLowerCase();
+        var n3 = f(r3.replace(/<[^>]+>/g, "")).trim().toLowerCase();
         return t3.some(function(e5) {
           return e5.trim().toLowerCase() === n3;
         });
       }(e3, t2);
-    }; x2 < S2 && C(m2[x2]); ) x2++;
-    for (; S2 > x2 && C(m2[S2 - 1]); ) S2--;
-    var T = m2.slice(x2, S2).join("\n");
-    return f(T) || /<img[\s>]/i.test(T) ? { status: "ok", html: g(y(T)) } : { status: "empty" };
+    }; x2 < S2 && C2(g2[x2]); ) x2++;
+    for (; S2 > x2 && C2(g2[S2 - 1]); ) S2--;
+    var T = g2.slice(x2, S2).join("\n");
+    return h(T) || /<img[\s>]/i.test(T) ? { status: "ok", html: m(y(T)) } : { status: "empty" };
   }
-  __name(w, "w");
-  var x = [{ label: "All", value: "all" }, { label: "Ongoing", value: "Ongoing" }, { label: "Completed", value: "Completed" }, { label: "Dropped", value: "Dropped" }, { label: "Canceled", value: "Canceled" }];
-  var S = function() {
-    function u2() {
-      this.id = "wetriedtls", this.name = "We Tried TLS", this.icon = "src/en/wetriedtls/icon.png", this.site = o, this.version = "1.0.6", this.chapterTitles = {}, this.filters = { status: { type: a.FilterTypes.Picker, label: "Status", value: "all", options: x } }, this.resolveUrl = function(e2, t2) {
-        return o + "/series/" + e2;
+  __name(x, "x");
+  var S = [{ label: "All", value: "all" }, { label: "Ongoing", value: "Ongoing" }, { label: "Completed", value: "Completed" }, { label: "Dropped", value: "Dropped" }, { label: "Canceled", value: "Canceled" }];
+  var C = function() {
+    function l2() {
+      this.id = "wetriedtls", this.name = "We Tried TLS", this.icon = "src/en/wetriedtls/icon.png", this.site = u, this.version = "1.1.0", this.pluginSettings = { hideLocked: { value: false, label: "Hide locked chapters", type: "Switch" } }, this.chapterTitles = {}, this.filters = { status: { type: a.FilterTypes.Picker, label: "Status", value: "all", options: S } }, this.resolveUrl = function(e2, t2) {
+        return u + "/series/" + e2;
       };
     }
-    __name(u2, "u");
-    return u2.prototype.popularNovels = function(n2, a2) {
+    __name(l2, "l");
+    return l2.prototype.popularNovels = function(n2, a2) {
       return e(this, arguments, void 0, function(e2, n3) {
-        var a3, i2, o2, u3 = n3.filters;
+        var a3, i2, s2, u2 = n3.filters;
         return t(this, function(t2) {
           switch (t2.label) {
             case 0:
@@ -9792,91 +9887,91 @@ var LNReaderPlugin = (() => {
                 if (null == r2) return "";
                 var n4 = "object" == typeof r2 && "value" in r2 ? r2.value : r2;
                 return "string" == typeof n4 ? n4 : "";
-              }(u3, "status"), o2 = m, [4, (0, r.fetchText)(s(e2, a3))];
+              }(u2, "status"), s2 = d, [4, (0, r.fetchText)(o(e2, a3))];
             case 1:
-              return i2 = o2.apply(void 0, [t2.sent()]), e2 > i2.lastPage ? [2, []] : [2, i2.items.map(function(e3) {
-                return { name: e3.title, path: e3.slug, cover: b(e3.cover) };
+              return i2 = s2.apply(void 0, [t2.sent()]), e2 > i2.lastPage ? [2, []] : [2, i2.items.map(function(e3) {
+                return { name: e3.title, path: e3.slug, cover: w(e3.cover) };
               })];
           }
         });
       });
-    }, u2.prototype.parseNovel = function(a2) {
+    }, l2.prototype.parseNovel = function(a2) {
       return e(this, void 0, void 0, function() {
-        var e2, s2, o2, u3, l2, c2, p2, f2, h2, g2, m2, y2, w2, x2, S2, C, T, _, q, N = this;
+        var e2, o2, u2, l3, c2, p2, f2, h2, g2, m2, d2, y2, x2, S2, C2, T, _, k, q, N, O = this;
         return t(this, function(t2) {
           switch (t2.label) {
             case 0:
-              return e2 = a2.split("/").filter(Boolean).pop() || "", o2 = v, [4, (0, r.fetchText)(i + "/series/" + e2)];
+              return e2 = a2.split("/").filter(Boolean).pop() || "", u2 = v, [4, (0, r.fetchText)(s + "/series/" + e2)];
             case 1:
-              if (!(s2 = o2.apply(void 0, [t2.sent()]))) throw new Error("Could not load novel details");
-              u3 = [], l2 = 1, c2 = 1, t2.label = 2;
+              if (!(o2 = u2.apply(void 0, [t2.sent()]))) throw new Error("Could not load novel details");
+              l3 = [], c2 = 1, p2 = 1, t2.label = 2;
             case 2:
-              return [4, (0, r.fetchText)(i + "/chapters/" + s2.id + "?page=" + l2 + "&perPage=500&order=asc")];
+              return [4, (0, r.fetchText)(s + "/chapters/" + o2.id + "?page=" + c2 + "&perPage=500&order=asc")];
             case 3:
-              if (!(p2 = t2.sent()) || !p2.trim()) throw new Error("Failed to load the chapter list (page " + l2 + ")");
-              for (y2 = d(p2), c2 = y2.lastPage, f2 = 0, h2 = y2.items; f2 < h2.length; f2++) C = h2[f2], u3.push(C);
-              l2++, t2.label = 4;
+              if (!(f2 = t2.sent()) || !f2.trim()) throw new Error("Failed to load the chapter list (page " + c2 + ")");
+              for (y2 = b(f2), p2 = y2.lastPage, h2 = 0, g2 = y2.items; h2 < g2.length; h2++) T = g2[h2], l3.push(T);
+              c2++, t2.label = 4;
             case 4:
-              if (l2 <= c2) return [3, 2];
+              if (c2 <= p2) return [3, 2];
               t2.label = 5;
             case 5:
-              t2.trys.push([5, 10, , 11]), g2 = 1, m2 = 1, t2.label = 6;
+              t2.trys.push([5, 10, , 11]), m2 = 1, d2 = 1, t2.label = 6;
             case 6:
-              return w2 = d, [4, (0, r.fetchText)(i + "/chapters/" + s2.id + "/paid?query=&page=" + g2 + "&perPage=1000&order=asc")];
+              return x2 = b, [4, (0, r.fetchText)(s + "/chapters/" + o2.id + "/paid?query=&page=" + m2 + "&perPage=1000&order=asc")];
             case 7:
-              for (y2 = w2.apply(void 0, [t2.sent(), true]), m2 = y2.lastPage, x2 = 0, S2 = y2.items; x2 < S2.length; x2++) C = S2[x2], u3.push(C);
-              g2++, t2.label = 8;
+              for (y2 = x2.apply(void 0, [t2.sent(), true]), d2 = y2.lastPage, S2 = 0, C2 = y2.items; S2 < C2.length; S2++) T = C2[S2], l3.push(T);
+              m2++, t2.label = 8;
             case 8:
-              if (g2 <= m2) return [3, 6];
+              if (m2 <= d2) return [3, 6];
               t2.label = 9;
             case 9:
               return [3, 11];
             case 10:
               return t2.sent(), [3, 11];
             case 11:
-              return T = {}, _ = [], u3.filter(function(e3) {
-                return !(!e3.slug || T[e3.slug]) && (T[e3.slug] = true, true);
+              return _ = {}, k = [], q = i.storage.get("hideLocked"), l3.filter(function(e3) {
+                return !(!e3.slug || _[e3.slug]) && ((!e3.locked || !q) && (_[e3.slug] = true, true));
               }).sort(function(e3, t3) {
                 return e3.number - t3.number;
               }).forEach(function(t3) {
                 var r2 = function(e3) {
                   return e3.locked ? "\u{1F512} " + e3.name : e3.name;
                 }(t3), n2 = e2 + "/" + t3.slug;
-                _.push({ name: r2, path: n2, releaseTime: t3.publishedAt, chapterNumber: t3.number }), N.chapterTitles[n2] = [s2.name, r2.replace(/^🔒\s*/, "")];
-              }), q = { path: a2, name: s2.name, status: (O = s2.status, "Ongoing" === O ? n.NovelStatus.Ongoing : "Completed" === O ? n.NovelStatus.Completed : "Hiatus" === O || "On Hiatus" === O ? n.NovelStatus.OnHiatus : "Cancelled" === O || "Dropped" === O ? n.NovelStatus.Cancelled : n.NovelStatus.Unknown) }, s2.cover && (q.cover = b(s2.cover)), s2.author && (q.author = s2.author), s2.genres.length && (q.genres = s2.genres.join(", ")), s2.summary && (q.summary = s2.summary), q.chapters = _, [2, q];
+                k.push({ name: r2, path: n2, releaseTime: t3.publishedAt, chapterNumber: t3.number }), O.chapterTitles[n2] = [o2.name, r2.replace(/^🔒\s*/, "")];
+              }), N = { path: a2, name: o2.name, status: (I = o2.status, "Ongoing" === I ? n.NovelStatus.Ongoing : "Completed" === I ? n.NovelStatus.Completed : "Hiatus" === I || "On Hiatus" === I ? n.NovelStatus.OnHiatus : "Cancelled" === I || "Dropped" === I ? n.NovelStatus.Cancelled : n.NovelStatus.Unknown) }, o2.cover && (N.cover = w(o2.cover)), o2.author && (N.author = o2.author), o2.genres.length && (N.genres = o2.genres.join(", ")), o2.summary && (N.summary = o2.summary), N.chapters = k, [2, N];
           }
-          var O;
+          var I;
         });
       });
-    }, u2.prototype.parseChapter = function(n2) {
+    }, l2.prototype.parseChapter = function(n2) {
       return e(this, void 0, void 0, function() {
         var e2, a2;
         return t(this, function(t2) {
           switch (t2.label) {
             case 0:
-              return a2 = w, [4, (0, r.fetchText)(o + "/series/" + n2)];
+              return a2 = x, [4, (0, r.fetchText)(u + "/series/" + n2)];
             case 1:
               return "ok" === (e2 = a2.apply(void 0, [t2.sent(), this.chapterTitles[n2]])).status ? [2, e2.html] : "premium" === e2.status ? [2, "<p><strong>This chapter is premium on We Tried TLS.</strong></p><p>It requires a paid subscription on the website and cannot be read here. Free chapters of this novel still work.</p>"] : "notfound" === e2.status ? [2, "<p><strong>This chapter is no longer available on We Tried TLS.</strong></p><p>It may have been removed or moved. Refresh the novel to update the chapter list.</p>"] : [2, "<p><strong>Could not load this chapter.</strong></p><p>It may be temporarily unavailable on We Tried TLS.</p>"];
           }
         });
       });
-    }, u2.prototype.searchNovels = function(n2, a2) {
+    }, l2.prototype.searchNovels = function(n2, a2) {
       return e(this, void 0, void 0, function() {
-        var e2, s2;
+        var e2, i2;
         return t(this, function(t2) {
           switch (t2.label) {
             case 0:
-              return s2 = m, [4, (0, r.fetchText)(i + "/query?adult=true&query_string=" + encodeURIComponent(n2) + "&page=" + a2)];
+              return i2 = d, [4, (0, r.fetchText)(s + "/query?adult=true&query_string=" + encodeURIComponent(n2) + "&page=" + a2)];
             case 1:
-              return e2 = s2.apply(void 0, [t2.sent()]), a2 > e2.lastPage ? [2, []] : [2, e2.items.map(function(e3) {
-                return { name: e3.title, path: e3.slug, cover: b(e3.cover) };
+              return e2 = i2.apply(void 0, [t2.sent()]), a2 > e2.lastPage ? [2, []] : [2, e2.items.map(function(e3) {
+                return { name: e3.title, path: e3.slug, cover: w(e3.cover) };
               })];
           }
         });
       });
-    }, u2;
+    }, l2;
   }();
-  exports.default = new S();
+  exports.default = new C();
 })();
 
 if (typeof module !== "undefined" && module.exports) { module.exports = this; }

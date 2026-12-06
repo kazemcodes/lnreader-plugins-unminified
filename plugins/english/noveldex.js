@@ -831,10 +831,10 @@ var LNReaderPlugin = (() => {
       var nBits = -7;
       var i2 = isLE ? nBytes - 1 : 0;
       var d = isLE ? -1 : 1;
-      var s = buffer[offset + i2];
+      var s2 = buffer[offset + i2];
       i2 += d;
-      e2 = s & (1 << -nBits) - 1;
-      s >>= -nBits;
+      e2 = s2 & (1 << -nBits) - 1;
+      s2 >>= -nBits;
       nBits += eLen;
       for (; nBits > 0; e2 = e2 * 256 + buffer[offset + i2], i2 += d, nBits -= 8) {
       }
@@ -846,12 +846,12 @@ var LNReaderPlugin = (() => {
       if (e2 === 0) {
         e2 = 1 - eBias;
       } else if (e2 === eMax) {
-        return m ? NaN : (s ? -1 : 1) * Infinity;
+        return m ? NaN : (s2 ? -1 : 1) * Infinity;
       } else {
         m = m + Math.pow(2, mLen);
         e2 = e2 - eBias;
       }
-      return (s ? -1 : 1) * m * Math.pow(2, e2 - mLen);
+      return (s2 ? -1 : 1) * m * Math.pow(2, e2 - mLen);
     };
     exports$1.write = function(buffer, value, offset, isLE, mLen, nBytes) {
       var e2, m, c;
@@ -861,7 +861,7 @@ var LNReaderPlugin = (() => {
       var rt = mLen === 23 ? Math.pow(2, -24) - Math.pow(2, -77) : 0;
       var i2 = isLE ? 0 : nBytes - 1;
       var d = isLE ? 1 : -1;
-      var s = value < 0 || value === 0 && 1 / value < 0 ? 1 : 0;
+      var s2 = value < 0 || value === 0 && 1 / value < 0 ? 1 : 0;
       value = Math.abs(value);
       if (isNaN(value) || value === Infinity) {
         m = isNaN(value) ? 1 : 0;
@@ -898,7 +898,7 @@ var LNReaderPlugin = (() => {
       eLen += mLen;
       for (; eLen > 0; buffer[offset + i2] = e2 & 255, i2 += d, e2 /= 256, eLen -= 8) {
       }
-      buffer[offset + i2 - d] |= s * 128;
+      buffer[offset + i2 - d] |= s2 * 128;
     };
     return exports$1;
   }
@@ -6983,7 +6983,7 @@ var LNReaderPlugin = (() => {
       init_process2();
       var types = exports4;
       var util = require_util();
-      var s = [
+      var s2 = [
         "double",
         // 0
         "float",
@@ -7018,7 +7018,7 @@ var LNReaderPlugin = (() => {
       function bake(values, offset) {
         var i2 = 0, o2 = /* @__PURE__ */ Object.create(null);
         offset |= 0;
-        while (i2 < values.length) o2[s[i2 + offset]] = values[i2++];
+        while (i2 < values.length) o2[s2[i2 + offset]] = values[i2++];
         return o2;
       }
       __name(bake, "bake");
@@ -9518,10 +9518,10 @@ var LNReaderPlugin = (() => {
       }();
       var __assign = exports4 && exports4.__assign || function() {
         __assign = Object.assign || function(t2) {
-          for (var s, i2 = 1, n2 = arguments.length; i2 < n2; i2++) {
-            s = arguments[i2];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-              t2[p] = s[p];
+          for (var s2, i2 = 1, n2 = arguments.length; i2 < n2; i2++) {
+            s2 = arguments[i2];
+            for (var p in s2) if (Object.prototype.hasOwnProperty.call(s2, p))
+              t2[p] = s2[p];
           }
           return t2;
         };
@@ -11003,10 +11003,10 @@ var LNReaderPlugin = (() => {
       init_process2();
       var __assign = exports4 && exports4.__assign || function() {
         __assign = Object.assign || function(t2) {
-          for (var s, i2 = 1, n2 = arguments.length; i2 < n2; i2++) {
-            s = arguments[i2];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-              t2[p] = s[p];
+          for (var s2, i2 = 1, n2 = arguments.length; i2 < n2; i2++) {
+            s2 = arguments[i2];
+            for (var p in s2) if (Object.prototype.hasOwnProperty.call(s2, p))
+              t2[p] = s2[p];
           }
           return t2;
         };
@@ -14008,8 +14008,8 @@ var LNReaderPlugin = (() => {
           var adapter2 = options.adapter;
           var opts = copyOptions(options);
           opts.relativeSelector = true;
-          var context = subselect.some(function(s) {
-            return s.some(sort_js_1.isTraversal);
+          var context = subselect.some(function(s2) {
+            return s2.some(sort_js_1.isTraversal);
           }) ? (
             // Used as a placeholder. Will be replaced with the actual element.
             [exports4.PLACEHOLDER_ELEMENT]
@@ -14540,14 +14540,14 @@ var LNReaderPlugin = (() => {
         "even",
         "odd"
       ]);
-      function isFilter(s) {
-        if (s.type !== "pseudo")
+      function isFilter(s2) {
+        if (s2.type !== "pseudo")
           return false;
-        if (exports4.filterNames.has(s.name))
+        if (exports4.filterNames.has(s2.name))
           return true;
-        if (s.name === "not" && Array.isArray(s.data)) {
-          return s.data.some(function(s2) {
-            return s2.some(isFilter);
+        if (s2.name === "not" && Array.isArray(s2.data)) {
+          return s2.data.some(function(s3) {
+            return s3.some(isFilter);
           });
         }
         return false;
@@ -14624,10 +14624,10 @@ var LNReaderPlugin = (() => {
       init_process2();
       var __assign = exports4 && exports4.__assign || function() {
         __assign = Object.assign || function(t2) {
-          for (var s, i2 = 1, n2 = arguments.length; i2 < n2; i2++) {
-            s = arguments[i2];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-              t2[p] = s[p];
+          for (var s2, i2 = 1, n2 = arguments.length; i2 < n2; i2++) {
+            s2 = arguments[i2];
+            for (var p in s2) if (Object.prototype.hasOwnProperty.call(s2, p))
+              t2[p] = s2[p];
           }
           return t2;
         };
@@ -25449,6 +25449,101 @@ var LNReaderPlugin = (() => {
     }
   });
 
+  // src/lib/storage.ts
+  var _Storage, Storage, storage, _LocalStorage, LocalStorage, localStorage, sessionStorage;
+  var init_storage = __esm({
+    "src/lib/storage.ts"() {
+      "use strict";
+      init_dirname();
+      init_buffer2();
+      init_process2();
+      _Storage = class _Storage {
+        /**
+         * Initializes a new instance of the Storage class.
+         */
+        constructor() {
+          this.db = {};
+        }
+        /**
+         * Sets a key-value pair in storage.
+         *
+         * @param {string} key - The key to set.
+         * @param {T} value - The value to set.
+         * @param {Date | number} [expires] - Optional expiry date or time in milliseconds.
+         */
+        set(key, value, expires) {
+          this.db[key] = {
+            created: /* @__PURE__ */ new Date(),
+            value,
+            expires: expires instanceof Date ? expires.getTime() : expires
+          };
+        }
+        get(key, raw) {
+          const item = this.db[key];
+          if (item?.expires && Date.now() > item.expires) {
+            this.delete(key);
+            return void 0;
+          }
+          return raw ? item : item?.value;
+        }
+        /**
+         * Retrieves all keys set by the `set` method.
+         *
+         * @returns {string[]} An array of keys.
+         */
+        getAllKeys() {
+          return Object.keys(this.db);
+        }
+        /**
+         * Deletes a key from the storage.
+         *
+         * @param key - The key to delete.
+         */
+        delete(key) {
+          delete this.db[key];
+        }
+        /**
+         * Clears all stored items from storage.
+         */
+        clearAll() {
+          this.db = {};
+        }
+      };
+      __name(_Storage, "Storage");
+      Storage = _Storage;
+      storage = new Storage();
+      _LocalStorage = class _LocalStorage {
+        constructor() {
+          this.db = {};
+        }
+        get() {
+          return this.db;
+        }
+      };
+      __name(_LocalStorage, "LocalStorage");
+      LocalStorage = _LocalStorage;
+      localStorage = new LocalStorage();
+      sessionStorage = new LocalStorage();
+    }
+  });
+
+  // src/libs/storage.ts
+  var storage_exports = {};
+  __export(storage_exports, {
+    localStorage: () => localStorage,
+    sessionStorage: () => sessionStorage,
+    storage: () => storage
+  });
+  var init_storage2 = __esm({
+    "src/libs/storage.ts"() {
+      "use strict";
+      init_dirname();
+      init_buffer2();
+      init_process2();
+      init_storage();
+    }
+  });
+
   // .js/plugins/english/noveldex.js
   init_dirname();
   init_buffer2();
@@ -25457,7 +25552,7 @@ var LNReaderPlugin = (() => {
     return new (l2 || (l2 = Promise))(function(r2, n2) {
       function i2(e3) {
         try {
-          s(t2.next(e3));
+          s2(t2.next(e3));
         } catch (e4) {
           n2(e4);
         }
@@ -25465,20 +25560,20 @@ var LNReaderPlugin = (() => {
       __name(i2, "i");
       function o2(e3) {
         try {
-          s(t2.throw(e3));
+          s2(t2.throw(e3));
         } catch (e4) {
           n2(e4);
         }
       }
       __name(o2, "o");
-      function s(e3) {
+      function s2(e3) {
         var a3;
         e3.done ? r2(e3.value) : (a3 = e3.value, a3 instanceof l2 ? a3 : new l2(function(e4) {
           e4(a3);
         })).then(i2, o2);
       }
-      __name(s, "s");
-      s((t2 = t2.apply(e2, a2 || [])).next());
+      __name(s2, "s");
+      s2((t2 = t2.apply(e2, a2 || [])).next());
     });
   }, a = function(e2, a2) {
     var l2, t2, r2, n2 = { label: 0, sent: /* @__PURE__ */ __name(function() {
@@ -25489,7 +25584,7 @@ var LNReaderPlugin = (() => {
       return this;
     }), i2;
     function o2(o3) {
-      return function(s) {
+      return function(s2) {
         return function(o4) {
           if (l2) throw new TypeError("Generator is already executing.");
           for (; i2 && (i2 = 0, o4[0] && (n2 = 0)), n2; ) try {
@@ -25535,22 +25630,22 @@ var LNReaderPlugin = (() => {
           }
           if (5 & o4[0]) throw o4[1];
           return { value: o4[0] ? o4[1] : void 0, done: true };
-        }([o3, s]);
+        }([o3, s2]);
       };
     }
     __name(o2, "o");
   };
   Object.defineProperty(exports, "__esModule", { value: true });
-  var l = (init_fetch2(), __toCommonJS(fetch_exports)), t = (init_filterInputs(), __toCommonJS(filterInputs_exports)), r = (init_browser(), __toCommonJS(browser_exports)), n = (init_novelStatus(), __toCommonJS(novelStatus_exports)), i = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-  var o = function() {
-    function o2() {
+  var l = (init_fetch2(), __toCommonJS(fetch_exports)), t = (init_filterInputs(), __toCommonJS(filterInputs_exports)), r = (init_browser(), __toCommonJS(browser_exports)), n = (init_novelStatus(), __toCommonJS(novelStatus_exports)), i = (init_storage2(), __toCommonJS(storage_exports)), o = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  var s = function() {
+    function s2() {
       var e2 = this;
-      this.id = "noveldex", this.name = "NovelDex", this.icon = "src/en/noveldex/icon.png", this.site = "https://noveldex.io", this.version = "1.0.2", this.filters = { sort: { label: "Sort By", type: t.FilterTypes.Picker, value: "views", options: [{ label: "Recently Updated", value: "updated" }, { label: "Most Bookmarked", value: "popular" }, { label: "Most Viewed", value: "views" }, { label: "Longest", value: "longest" }, { label: "Trending", value: "trending" }, { label: "Rating", value: "rating" }, { label: "Newest", value: "newest" }] }, type: { label: "Type", type: t.FilterTypes.CheckboxGroup, value: [], options: [{ label: "Novel", value: "Novel" }, { label: "Light Novel", value: "Light Novel" }, { label: "Web Novel", value: "Web Novel" }, { label: "Published Novel", value: "Published Novel" }, { label: "Fanfiction", value: "Fanfiction" }, { label: "Original Fiction", value: "Original Fiction" }, { label: "One Shot", value: "One Shot" }, { label: "Manhwa", value: "Manhwa" }, { label: "Manhua", value: "Manhua" }, { label: "Manga", value: "Manga" }, { label: "Webtoon", value: "Webtoon" }] }, status: { label: "Status", type: t.FilterTypes.CheckboxGroup, value: [], options: [{ label: "Ongoing", value: "Ongoing" }, { label: "Completed", value: "Completed" }, { label: "Hiatus", value: "Hiatus" }, { label: "Dropped", value: "Dropped" }, { label: "Discontinued", value: "Discontinued" }, { label: "Upcoming", value: "Upcoming" }] }, origin: { label: "Origin", type: t.FilterTypes.CheckboxGroup, value: [], options: [{ label: "Korean", value: "KOREAN" }, { label: "Japanese", value: "JAPANESE" }, { label: "Chinese", value: "CHINESE" }, { label: "Other", value: "OTHER" }] }, sale: { label: "On Sale", type: t.FilterTypes.Switch, value: false }, images: { label: "Illustrated", type: t.FilterTypes.Switch, value: false }, ch_min: { label: "Min Chapters", type: t.FilterTypes.TextInput, value: "" }, ch_max: { label: "Max Chapters", type: t.FilterTypes.TextInput, value: "" }, genre: { label: "Genres", type: t.FilterTypes.ExcludableCheckboxGroup, value: { include: [], exclude: [] }, options: [{ label: "Action", value: "action" }, { label: "Adult", value: "adult" }, { label: "Adventure", value: "adventure" }, { label: "Comedy", value: "comedy" }, { label: "Drama", value: "drama" }, { label: "Ecchi", value: "ecchi" }, { label: "Fantasy", value: "fantasy" }, { label: "GameLit", value: "gamelit" }, { label: "Gender Bender", value: "gender-bender" }, { label: "Harem", value: "harem" }, { label: "Historical", value: "historical" }, { label: "Horror", value: "horror" }, { label: "Isekai", value: "isekai" }, { label: "Josei", value: "josei" }, { label: "LitRPG", value: "litrpg" }, { label: "Martial Arts", value: "martial-arts" }, { label: "Mature", value: "mature" }, { label: "Mecha", value: "mecha" }, { label: "Military", value: "military" }, { label: "Mystery", value: "mystery" }, { label: "Psychological", value: "psychological" }, { label: "Romance", value: "romance" }, { label: "School Life", value: "school-life" }, { label: "Sci-Fi", value: "sci-fi" }, { label: "Seinen", value: "seinen" }, { label: "Shoujo", value: "shoujo" }, { label: "Shoujo Ai", value: "shoujo-ai" }, { label: "Shounen", value: "shounen" }, { label: "Shounen Ai", value: "shounen-ai" }, { label: "Slice of Life", value: "slice-of-life" }, { label: "Smut", value: "smut" }, { label: "Sports", value: "sports" }, { label: "Supernatural", value: "supernatural" }, { label: "Thriller", value: "thriller" }, { label: "Tragedy", value: "tragedy" }, { label: "Virtual Reality", value: "virtual-reality" }, { label: "Wuxia", value: "wuxia" }, { label: "Xianxia", value: "xianxia" }, { label: "Xuanhuan", value: "xuanhuan" }, { label: "Yaoi", value: "yaoi" }, { label: "Yuri", value: "yuri" }] }, tag: { label: "Tags", type: t.FilterTypes.ExcludableCheckboxGroup, value: { include: [], exclude: [] }, options: [{ label: "Male Protagonist", value: "male-protagonist" }, { label: "Overpowered Protagonist", value: "overpowered-protagonist" }, { label: "Modern Day", value: "modern-day" }, { label: "Harem", value: "harem" }, { label: "Misunderstandings", value: "misunderstandings" }, { label: "Fantasy", value: "fantasy" }, { label: "Academy", value: "academy" }, { label: "Transmigration", value: "transmigration" }, { label: "Fantasy World", value: "fantasy-world" }, { label: "Magic", value: "magic" }, { label: "Character Growth", value: "character-growth" }, { label: "Obsessive Love", value: "obsessive-love" }, { label: "Beautiful Female Lead", value: "beautiful-female-lead" }, { label: "Modern Fantasy", value: "modern-fantasy" }, { label: "Reincarnation", value: "reincarnation" }, { label: "Game Elements", value: "game-elements" }, { label: "Female Protagonist", value: "female-protagonist" }, { label: "Action", value: "action" }, { label: "Romance", value: "romance" }, { label: "Survival", value: "survival" }, { label: "Monsters", value: "monsters" }, { label: "Possession", value: "possession" }, { label: "Weak to Strong", value: "weak-to-strong" }, { label: "R-18", value: "r-18" }, { label: "Yandere", value: "yandere" }, { label: "Adventure", value: "adventure" }, { label: "19+", value: "19-360615" }, { label: "Hunters", value: "hunters" }, { label: "Special Abilities", value: "special-abilities" }, { label: "Adult", value: "adult" }, { label: "Dark Fantasy", value: "dark-fantasy" }, { label: "Genius Protagonist", value: "genius-protagonist" }, { label: "Calm Protagonist", value: "calm-protagonist" }, { label: "Nobles", value: "nobles" }, { label: "Gender Bender", value: "gender-bender" }, { label: "System", value: "system" }, { label: "Comedy", value: "comedy" }, { label: "Light Novel", value: "light-novel" }, { label: "Obsession", value: "obsession" }, { label: "Dungeons", value: "dungeons" }, { label: "Slice of Life", value: "slice-of-life" }, { label: "Clever Protagonist", value: "clever-protagonist" }, { label: "Drama", value: "drama" }, { label: "Sword And Magic", value: "sword-and-magic" }, { label: "Handsome Male Lead", value: "handsome-male-lead" }, { label: "Aristocracy", value: "aristocracy" }, { label: "Revenge", value: "revenge" }, { label: "Male to Female", value: "male-to-female" }, { label: "Adventurers", value: "adventurers" }, { label: "Corruption", value: "corruption" }, { label: "Second Chance", value: "second-chance" }, { label: "Demons", value: "demons" }, { label: "Mature", value: "mature" }, { label: "Smut", value: "smut" }, { label: "Pure Love", value: "pure-love-978330" }, { label: "Regression", value: "regression" }, { label: "Medieval", value: "medieval" }, { label: "Politics", value: "politics" }, { label: "Alternate World", value: "alternate-world" }, { label: "Apocalypse", value: "apocalypse" }, { label: "Accelerated Growth", value: "accelerated-growth" }, { label: "Protagonist Strong from the Start", value: "protagonist-strong-from-the-start" }, { label: "Martial Arts", value: "martial-arts" }, { label: "Antihero Protagonist", value: "antihero-protagonist" }, { label: "Heroes", value: "heroes" }, { label: "Adapted to Manhwa", value: "adapted-to-manhwa" }, { label: "Hard-Working Protagonist", value: "hard-working-protagonist" }, { label: "Training", value: "training" }, { label: "Ecchi", value: "ecchi" }, { label: "Isekai", value: "isekai" }, { label: "Royalty", value: "royalty" }, { label: "Sword Wielder", value: "sword-wielder" }, { label: "Urban Fantasy", value: "urban-fantasy" }, { label: "Strong to Stronger", value: "strong-to-stronger" }, { label: "Acting", value: "acting" }, { label: "Regret", value: "regret-728982" }, { label: "Supernatural", value: "supernatural" }, { label: "Dark", value: "dark" }, { label: "Betrayal", value: "betrayal" }, { label: "Fantasy Creatures", value: "fantasy-creatures" }, { label: "European Ambience", value: "european-ambience" }, { label: "Schemes And Conspiracies", value: "schemes-and-conspiracies" }, { label: "Level System", value: "level-system" }, { label: "High Level", value: "highlevel-008161" }, { label: "Romance Fantasy", value: "romance-fantasy-578698" }, { label: "Live Streaming", value: "livestreaming" }, { label: "Cunning Protagonist", value: "cunning-protagonist" }, { label: "Gods", value: "gods" }, { label: "Tragic Past", value: "tragic-past" }, { label: "Incest", value: "incest" }, { label: "Reincarnated in Another World", value: "reincarnated-in-another-world" }, { label: "Hidden Identity", value: "hidden-identity" }, { label: "Multiple POV", value: "multiple-pov" }, { label: "First-time Intercourse", value: "first-time-intercourse" }, { label: "Possessive Characters", value: "possessive-characters" }, { label: "Transported into a Game World", value: "transported-into-a-game-world" }, { label: "Hyundai", value: "hyundai-025236" }, { label: "Kingdom Building", value: "kingdom-building" }, { label: "Secret Identity", value: "secret-identity" }, { label: "Tower Climbing", value: "tower-climbing" }, { label: "Kingdoms", value: "kingdoms" }, { label: "Military", value: "military" }, { label: "Guilds", value: "guilds" }, { label: "Netori", value: "netori" }, { label: "Past Plays a Big Role", value: "past-plays-a-big-role" }, { label: "Childhood Friends", value: "childhood-friends" }, { label: "Ruthless Protagonist", value: "ruthless-protagonist" }, { label: "Modern Knowledge", value: "modern-knowledge" }, { label: "School Life", value: "school-life" }, { label: "Hunter", value: "hunter-343706" }, { label: "Slow Romance", value: "slow-romance" }, { label: "Depictions of Cruelty", value: "depictions-of-cruelty" }, { label: "Hidden Abilities", value: "hidden-abilities" }, { label: "Strategist", value: "strategist" }, { label: "Elves", value: "elves" }, { label: "Modern", value: "modern-943487" }, { label: "Hidden Power", value: "hidden-power" }, { label: "Knights", value: "knights" }, { label: "BDSM", value: "bdsm" }, { label: "Determined Protagonist", value: "determined-protagonist" }] } }, this.imageRequestInit = void 0, this.headers = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" }, this.resolveUrl = function(a2) {
+      this.id = "noveldex", this.name = "NovelDex", this.icon = "src/en/noveldex/icon.png", this.site = "https://noveldex.io", this.version = "1.1.0", this.pluginSettings = { hideLocked: { value: false, label: "Hide locked chapters", type: "Switch" } }, this.filters = { sort: { label: "Sort By", type: t.FilterTypes.Picker, value: "views", options: [{ label: "Recently Updated", value: "updated" }, { label: "Most Bookmarked", value: "popular" }, { label: "Most Viewed", value: "views" }, { label: "Longest", value: "longest" }, { label: "Trending", value: "trending" }, { label: "Rating", value: "rating" }, { label: "Newest", value: "newest" }] }, type: { label: "Type", type: t.FilterTypes.CheckboxGroup, value: [], options: [{ label: "Novel", value: "Novel" }, { label: "Light Novel", value: "Light Novel" }, { label: "Web Novel", value: "Web Novel" }, { label: "Published Novel", value: "Published Novel" }, { label: "Fanfiction", value: "Fanfiction" }, { label: "Original Fiction", value: "Original Fiction" }, { label: "One Shot", value: "One Shot" }, { label: "Manhwa", value: "Manhwa" }, { label: "Manhua", value: "Manhua" }, { label: "Manga", value: "Manga" }, { label: "Webtoon", value: "Webtoon" }] }, status: { label: "Status", type: t.FilterTypes.CheckboxGroup, value: [], options: [{ label: "Ongoing", value: "Ongoing" }, { label: "Completed", value: "Completed" }, { label: "Hiatus", value: "Hiatus" }, { label: "Dropped", value: "Dropped" }, { label: "Discontinued", value: "Discontinued" }, { label: "Upcoming", value: "Upcoming" }] }, origin: { label: "Origin", type: t.FilterTypes.CheckboxGroup, value: [], options: [{ label: "Korean", value: "KOREAN" }, { label: "Japanese", value: "JAPANESE" }, { label: "Chinese", value: "CHINESE" }, { label: "Other", value: "OTHER" }] }, sale: { label: "On Sale", type: t.FilterTypes.Switch, value: false }, images: { label: "Illustrated", type: t.FilterTypes.Switch, value: false }, ch_min: { label: "Min Chapters", type: t.FilterTypes.TextInput, value: "" }, ch_max: { label: "Max Chapters", type: t.FilterTypes.TextInput, value: "" }, genre: { label: "Genres", type: t.FilterTypes.ExcludableCheckboxGroup, value: { include: [], exclude: [] }, options: [{ label: "Action", value: "action" }, { label: "Adult", value: "adult" }, { label: "Adventure", value: "adventure" }, { label: "Comedy", value: "comedy" }, { label: "Drama", value: "drama" }, { label: "Ecchi", value: "ecchi" }, { label: "Fantasy", value: "fantasy" }, { label: "GameLit", value: "gamelit" }, { label: "Gender Bender", value: "gender-bender" }, { label: "Harem", value: "harem" }, { label: "Historical", value: "historical" }, { label: "Horror", value: "horror" }, { label: "Isekai", value: "isekai" }, { label: "Josei", value: "josei" }, { label: "LitRPG", value: "litrpg" }, { label: "Martial Arts", value: "martial-arts" }, { label: "Mature", value: "mature" }, { label: "Mecha", value: "mecha" }, { label: "Military", value: "military" }, { label: "Mystery", value: "mystery" }, { label: "Psychological", value: "psychological" }, { label: "Romance", value: "romance" }, { label: "School Life", value: "school-life" }, { label: "Sci-Fi", value: "sci-fi" }, { label: "Seinen", value: "seinen" }, { label: "Shoujo", value: "shoujo" }, { label: "Shoujo Ai", value: "shoujo-ai" }, { label: "Shounen", value: "shounen" }, { label: "Shounen Ai", value: "shounen-ai" }, { label: "Slice of Life", value: "slice-of-life" }, { label: "Smut", value: "smut" }, { label: "Sports", value: "sports" }, { label: "Supernatural", value: "supernatural" }, { label: "Thriller", value: "thriller" }, { label: "Tragedy", value: "tragedy" }, { label: "Virtual Reality", value: "virtual-reality" }, { label: "Wuxia", value: "wuxia" }, { label: "Xianxia", value: "xianxia" }, { label: "Xuanhuan", value: "xuanhuan" }, { label: "Yaoi", value: "yaoi" }, { label: "Yuri", value: "yuri" }] }, tag: { label: "Tags", type: t.FilterTypes.ExcludableCheckboxGroup, value: { include: [], exclude: [] }, options: [{ label: "Male Protagonist", value: "male-protagonist" }, { label: "Overpowered Protagonist", value: "overpowered-protagonist" }, { label: "Modern Day", value: "modern-day" }, { label: "Harem", value: "harem" }, { label: "Misunderstandings", value: "misunderstandings" }, { label: "Fantasy", value: "fantasy" }, { label: "Academy", value: "academy" }, { label: "Transmigration", value: "transmigration" }, { label: "Fantasy World", value: "fantasy-world" }, { label: "Magic", value: "magic" }, { label: "Character Growth", value: "character-growth" }, { label: "Obsessive Love", value: "obsessive-love" }, { label: "Beautiful Female Lead", value: "beautiful-female-lead" }, { label: "Modern Fantasy", value: "modern-fantasy" }, { label: "Reincarnation", value: "reincarnation" }, { label: "Game Elements", value: "game-elements" }, { label: "Female Protagonist", value: "female-protagonist" }, { label: "Action", value: "action" }, { label: "Romance", value: "romance" }, { label: "Survival", value: "survival" }, { label: "Monsters", value: "monsters" }, { label: "Possession", value: "possession" }, { label: "Weak to Strong", value: "weak-to-strong" }, { label: "R-18", value: "r-18" }, { label: "Yandere", value: "yandere" }, { label: "Adventure", value: "adventure" }, { label: "19+", value: "19-360615" }, { label: "Hunters", value: "hunters" }, { label: "Special Abilities", value: "special-abilities" }, { label: "Adult", value: "adult" }, { label: "Dark Fantasy", value: "dark-fantasy" }, { label: "Genius Protagonist", value: "genius-protagonist" }, { label: "Calm Protagonist", value: "calm-protagonist" }, { label: "Nobles", value: "nobles" }, { label: "Gender Bender", value: "gender-bender" }, { label: "System", value: "system" }, { label: "Comedy", value: "comedy" }, { label: "Light Novel", value: "light-novel" }, { label: "Obsession", value: "obsession" }, { label: "Dungeons", value: "dungeons" }, { label: "Slice of Life", value: "slice-of-life" }, { label: "Clever Protagonist", value: "clever-protagonist" }, { label: "Drama", value: "drama" }, { label: "Sword And Magic", value: "sword-and-magic" }, { label: "Handsome Male Lead", value: "handsome-male-lead" }, { label: "Aristocracy", value: "aristocracy" }, { label: "Revenge", value: "revenge" }, { label: "Male to Female", value: "male-to-female" }, { label: "Adventurers", value: "adventurers" }, { label: "Corruption", value: "corruption" }, { label: "Second Chance", value: "second-chance" }, { label: "Demons", value: "demons" }, { label: "Mature", value: "mature" }, { label: "Smut", value: "smut" }, { label: "Pure Love", value: "pure-love-978330" }, { label: "Regression", value: "regression" }, { label: "Medieval", value: "medieval" }, { label: "Politics", value: "politics" }, { label: "Alternate World", value: "alternate-world" }, { label: "Apocalypse", value: "apocalypse" }, { label: "Accelerated Growth", value: "accelerated-growth" }, { label: "Protagonist Strong from the Start", value: "protagonist-strong-from-the-start" }, { label: "Martial Arts", value: "martial-arts" }, { label: "Antihero Protagonist", value: "antihero-protagonist" }, { label: "Heroes", value: "heroes" }, { label: "Adapted to Manhwa", value: "adapted-to-manhwa" }, { label: "Hard-Working Protagonist", value: "hard-working-protagonist" }, { label: "Training", value: "training" }, { label: "Ecchi", value: "ecchi" }, { label: "Isekai", value: "isekai" }, { label: "Royalty", value: "royalty" }, { label: "Sword Wielder", value: "sword-wielder" }, { label: "Urban Fantasy", value: "urban-fantasy" }, { label: "Strong to Stronger", value: "strong-to-stronger" }, { label: "Acting", value: "acting" }, { label: "Regret", value: "regret-728982" }, { label: "Supernatural", value: "supernatural" }, { label: "Dark", value: "dark" }, { label: "Betrayal", value: "betrayal" }, { label: "Fantasy Creatures", value: "fantasy-creatures" }, { label: "European Ambience", value: "european-ambience" }, { label: "Schemes And Conspiracies", value: "schemes-and-conspiracies" }, { label: "Level System", value: "level-system" }, { label: "High Level", value: "highlevel-008161" }, { label: "Romance Fantasy", value: "romance-fantasy-578698" }, { label: "Live Streaming", value: "livestreaming" }, { label: "Cunning Protagonist", value: "cunning-protagonist" }, { label: "Gods", value: "gods" }, { label: "Tragic Past", value: "tragic-past" }, { label: "Incest", value: "incest" }, { label: "Reincarnated in Another World", value: "reincarnated-in-another-world" }, { label: "Hidden Identity", value: "hidden-identity" }, { label: "Multiple POV", value: "multiple-pov" }, { label: "First-time Intercourse", value: "first-time-intercourse" }, { label: "Possessive Characters", value: "possessive-characters" }, { label: "Transported into a Game World", value: "transported-into-a-game-world" }, { label: "Hyundai", value: "hyundai-025236" }, { label: "Kingdom Building", value: "kingdom-building" }, { label: "Secret Identity", value: "secret-identity" }, { label: "Tower Climbing", value: "tower-climbing" }, { label: "Kingdoms", value: "kingdoms" }, { label: "Military", value: "military" }, { label: "Guilds", value: "guilds" }, { label: "Netori", value: "netori" }, { label: "Past Plays a Big Role", value: "past-plays-a-big-role" }, { label: "Childhood Friends", value: "childhood-friends" }, { label: "Ruthless Protagonist", value: "ruthless-protagonist" }, { label: "Modern Knowledge", value: "modern-knowledge" }, { label: "School Life", value: "school-life" }, { label: "Hunter", value: "hunter-343706" }, { label: "Slow Romance", value: "slow-romance" }, { label: "Depictions of Cruelty", value: "depictions-of-cruelty" }, { label: "Hidden Abilities", value: "hidden-abilities" }, { label: "Strategist", value: "strategist" }, { label: "Elves", value: "elves" }, { label: "Modern", value: "modern-943487" }, { label: "Hidden Power", value: "hidden-power" }, { label: "Knights", value: "knights" }, { label: "BDSM", value: "bdsm" }, { label: "Determined Protagonist", value: "determined-protagonist" }] } }, this.imageRequestInit = void 0, this.headers = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36" }, this.resolveUrl = function(a2) {
         return e2.site + a2;
       };
     }
-    __name(o2, "o");
-    return o2.prototype.fetchPage = function(t2) {
+    __name(s2, "s");
+    return s2.prototype.fetchPage = function(t2) {
       return e(this, void 0, void 0, function() {
         var e2, n2;
         return a(this, function(a2) {
@@ -25564,7 +25659,7 @@ var LNReaderPlugin = (() => {
           }
         });
       });
-    }, o2.prototype.fetchRsc = function(t2) {
+    }, s2.prototype.fetchRsc = function(t2) {
       return e(this, void 0, void 0, function() {
         return a(this, function(e2) {
           switch (e2.label) {
@@ -25575,31 +25670,31 @@ var LNReaderPlugin = (() => {
           }
         });
       });
-    }, o2.prototype.findClientId = function(e2, a2) {
+    }, s2.prototype.findClientId = function(e2, a2) {
       var l2 = a2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), t2 = e2.match(new RegExp('^([0-9a-fA-F]+):I\\[(\\d+),\\[[^\\]]*\\],"'.concat(l2, '"\\]'), "m"));
       if (t2) return t2[1];
       var r2 = e2.match(new RegExp('^([0-9a-fA-F]+):"'.concat(l2, '"$'), "m"));
       if (!r2) return null;
       var n2 = r2[1], i2 = e2.match(new RegExp('^([0-9a-fA-F]+):I\\[(\\d+),\\[[^\\]]*\\],"\\$'.concat(n2, '"\\]'), "m"));
       return i2 ? i2[1] : null;
-    }, o2.prototype.findSeriesClientId = function(e2) {
+    }, s2.prototype.findSeriesClientId = function(e2) {
       return this.findClientId(e2, "SeriesDetailClient");
-    }, o2.prototype.extractBalancedJson = function(e2, a2) {
+    }, s2.prototype.extractBalancedJson = function(e2, a2) {
       var l2 = e2[a2];
       if ("{" !== l2 && "[" !== l2) return null;
-      for (var t2 = l2, r2 = "{" === t2 ? "}" : "]", n2 = 0, i2 = false, o3 = false, s = a2; s < e2.length; s++) {
-        var u = e2[s];
-        if (o3) o3 = false;
+      for (var t2 = l2, r2 = "{" === t2 ? "}" : "]", n2 = 0, i2 = false, o2 = false, s3 = a2; s3 < e2.length; s3++) {
+        var u = e2[s3];
+        if (o2) o2 = false;
         else if ("\\" !== u) if ('"' !== u) {
           if (!i2) {
             if (u === t2) n2++;
-            else if (u === r2 && 0 === --n2) return e2.slice(a2, s + 1);
+            else if (u === r2 && 0 === --n2) return e2.slice(a2, s3 + 1);
           }
         } else i2 = !i2;
-        else o3 = true;
+        else o2 = true;
       }
       return null;
-    }, o2.prototype.extractSeriesPage = function(e2) {
+    }, s2.prototype.extractSeriesPage = function(e2) {
       var a2 = this.findSeriesClientId(e2);
       if (!a2) return null;
       for (var l2 = '"$L'.concat(a2, '",null,'), t2 = e2.indexOf(l2); -1 !== t2; ) {
@@ -25612,7 +25707,7 @@ var LNReaderPlugin = (() => {
         t2 = e2.indexOf(l2, t2 + l2.length);
       }
       return null;
-    }, o2.prototype.fetchSeriesPage = function(l2, t2) {
+    }, s2.prototype.fetchSeriesPage = function(l2, t2) {
       return e(this, void 0, void 0, function() {
         var e2, r2, n2;
         return a(this, function(a2) {
@@ -25624,12 +25719,15 @@ var LNReaderPlugin = (() => {
           }
         });
       });
-    }, o2.prototype.mapChapters = function(e2, a2) {
-      return e2.map(function(e3) {
-        var l2 = false !== e3.hasAccess, t2 = e3.title || "Untitled";
-        return { name: l2 ? t2 : "\u{1F512} ".concat(t2), path: "".concat(a2, "/chapter/").concat(e3.number), releaseTime: e3.publishedAt, chapterNumber: e3.number };
+    }, s2.prototype.mapChapters = function(e2, a2) {
+      var l2 = i.storage.get("hideLocked");
+      return e2.filter(function(e3) {
+        return !(l2 && false === e3.hasAccess);
+      }).map(function(e3) {
+        var l3 = false !== e3.hasAccess, t2 = e3.title || "Untitled";
+        return { name: l3 ? t2 : "\u{1F512} ".concat(t2), path: "".concat(a2, "/chapter/").concat(e3.number), releaseTime: e3.publishedAt, chapterNumber: e3.number };
       });
-    }, o2.prototype.mapStatus = function(e2) {
+    }, s2.prototype.mapStatus = function(e2) {
       switch (null == e2 ? void 0 : e2.toUpperCase()) {
         case "ONGOING":
           return n.NovelStatus.Ongoing;
@@ -25650,22 +25748,22 @@ var LNReaderPlugin = (() => {
         default:
           return n.NovelStatus.Unknown;
       }
-    }, o2.prototype.popularNovels = function(l2, t2) {
+    }, s2.prototype.popularNovels = function(l2, t2) {
       return e(this, arguments, void 0, function(e2, l3) {
-        var t3, r2, n2, i2, o3 = this, s = l3.showLatestNovels, u = l3.filters;
+        var t3, r2, n2, i2, o2 = this, s3 = l3.showLatestNovels, u = l3.filters;
         return a(this, function(a2) {
           switch (a2.label) {
             case 0:
-              return t3 = this.buildSeriesUrl(e2, { sort: s ? void 0 : (null === (i2 = null == u ? void 0 : u.sort) || void 0 === i2 ? void 0 : i2.value) || "views", filters: u }), [4, this.fetchRsc(t3)];
+              return t3 = this.buildSeriesUrl(e2, { sort: s3 ? void 0 : (null === (i2 = null == u ? void 0 : u.sort) || void 0 === i2 ? void 0 : i2.value) || "views", filters: u }), [4, this.fetchRsc(t3)];
             case 1:
               return r2 = a2.sent(), (n2 = this.extractBrowsePage(r2)) ? [2, n2.initialSeries.map(function(e3) {
-                return { name: e3.title, path: "/series/novel/".concat(e3.urlSlug), cover: e3.coverImage ? new URL(e3.coverImage, o3.site).href : void 0 };
+                return { name: e3.title, path: "/series/novel/".concat(e3.urlSlug), cover: e3.coverImage ? new URL(e3.coverImage, o2.site).href : void 0 };
               })] : [2, []];
           }
         });
       });
-    }, o2.prototype.buildSeriesUrl = function(e2, a2) {
-      var l2, t2, r2, n2, i2, o3, s, u, c, v, d;
+    }, s2.prototype.buildSeriesUrl = function(e2, a2) {
+      var l2, t2, r2, n2, i2, o2, s3, u, c, v, d;
       void 0 === a2 && (a2 = {});
       var h = new URLSearchParams();
       a2.sort && h.set("sort", a2.sort), a2.q && h.set("q", a2.q);
@@ -25677,12 +25775,12 @@ var LNReaderPlugin = (() => {
       var g = /* @__PURE__ */ __name(function(e3, a3) {
         (null == e3 ? void 0 : e3.length) && h.set(a3, e3.join(","));
       }, "g");
-      g(null === (r2 = null == p ? void 0 : p.type) || void 0 === r2 ? void 0 : r2.value, "type"), g(null === (n2 = null == p ? void 0 : p.status) || void 0 === n2 ? void 0 : n2.value, "status"), g(null === (i2 = null == p ? void 0 : p.origin) || void 0 === i2 ? void 0 : i2.value, "origin"), (null === (o3 = null == p ? void 0 : p.sale) || void 0 === o3 ? void 0 : o3.value) && h.set("sale", "true"), (null === (s = null == p ? void 0 : p.images) || void 0 === s ? void 0 : s.value) && h.set("images", "true");
+      g(null === (r2 = null == p ? void 0 : p.type) || void 0 === r2 ? void 0 : r2.value, "type"), g(null === (n2 = null == p ? void 0 : p.status) || void 0 === n2 ? void 0 : n2.value, "status"), g(null === (i2 = null == p ? void 0 : p.origin) || void 0 === i2 ? void 0 : i2.value, "origin"), (null === (o2 = null == p ? void 0 : p.sale) || void 0 === o2 ? void 0 : o2.value) && h.set("sale", "true"), (null === (s3 = null == p ? void 0 : p.images) || void 0 === s3 ? void 0 : s3.value) && h.set("images", "true");
       var f = null === (c = null === (u = null == p ? void 0 : p.ch_min) || void 0 === u ? void 0 : u.value) || void 0 === c ? void 0 : c.trim(), m = null === (d = null === (v = null == p ? void 0 : p.ch_max) || void 0 === v ? void 0 : v.value) || void 0 === d ? void 0 : d.trim();
       return f && h.set("ch_min", f), m && h.set("ch_max", m), e2 > 1 && h.set("page", String(e2)), "".concat(this.site, "/series?").concat(h.toString());
-    }, o2.prototype.parseChapterPage = function(l2, t2) {
+    }, s2.prototype.parseChapterPage = function(l2, t2) {
       return e(this, void 0, void 0, function() {
-        var e2, r2, n2;
+        var e2, r2, n2, o2;
         return a(this, function(a2) {
           switch (a2.label) {
             case 0:
@@ -25696,15 +25794,17 @@ var LNReaderPlugin = (() => {
                   var o3 = t3.slice(n3 + 13, i2).replace(/\\\\/g, "\\").replace(/\\"/g, '"');
                   return r2 = JSON.parse(o3), false;
                 }
-              }), n2 = l2.split("?")[0], [2, r2.map(function(e3) {
+              }), n2 = l2.split("?")[0], o2 = i.storage.get("hideLocked"), [2, r2.filter(function(e3) {
+                return !(o2 && false === e3.hasAccess);
+              }).map(function(e3) {
                 return { name: e3.title || "Untitled", path: "".concat(n2, "/chapter/").concat(e3.number), releaseTime: e3.publishedAt, chapterNumber: e3.number };
               })];
           }
         });
       });
-    }, o2.prototype.parseNovelFromHtml = function(l2) {
+    }, s2.prototype.parseNovelFromHtml = function(l2) {
       return e(this, void 0, void 0, function() {
-        var e2, t2, r2, n2, i2, o3, s, u, c, v, d, h, p, b, g, f;
+        var e2, t2, r2, n2, i2, o2, s3, u, c, v, d, h, p, b, g, f;
         return a(this, function(a2) {
           switch (a2.label) {
             case 0:
@@ -25715,13 +25815,13 @@ var LNReaderPlugin = (() => {
                 if (t3.includes("hasAccess")) {
                   var r3 = t3.indexOf('{\\"id\\"'), n3 = t3.indexOf(',\\"chapters\\"', r3);
                   if (-1 !== r3 && -1 !== n3) {
-                    var o4 = t3.slice(r3, n3).replace(/\\"/g, '"');
-                    return i2 = JSON.parse(o4), false;
+                    var o3 = t3.slice(r3, n3).replace(/\\"/g, '"');
+                    return i2 = JSON.parse(o3), false;
                   }
                 }
-              }), o3 = (null == i2 ? void 0 : i2.chapterCount) || 0, s = Math.ceil(o3 / 100), u = [], c = 1, a2.label = 2;
+              }), o2 = (null == i2 ? void 0 : i2.chapterCount) || 0, s3 = Math.ceil(o2 / 100), u = [], c = 1, a2.label = 2;
             case 2:
-              return c <= s ? [4, this.parseChapterPage(l2, c.toString())] : [3, 6];
+              return c <= s3 ? [4, this.parseChapterPage(l2, c.toString())] : [3, 6];
             case 3:
               return v = a2.sent(), u.push.apply(u, v), [4, new Promise(function(e3) {
                 return setTimeout(e3, 200);
@@ -25737,9 +25837,9 @@ var LNReaderPlugin = (() => {
           }
         });
       });
-    }, o2.prototype.parseNovel = function(l2) {
+    }, s2.prototype.parseNovel = function(l2) {
       return e(this, void 0, void 0, function() {
-        var e2, t2, r2, n2, i2, o3, s, u, c, v, d, h;
+        var e2, t2, r2, n2, i2, o2, s3, u, c, v, d, h;
         return a(this, function(a2) {
           switch (a2.label) {
             case 0:
@@ -25761,16 +25861,16 @@ var LNReaderPlugin = (() => {
             case 6:
               return a2.sent(), [3, 8];
             case 7:
-              return o3 = a2.sent(), console.warn("Failed to fetch page ".concat(n2, ":"), o3), [3, 8];
+              return o2 = a2.sent(), console.warn("Failed to fetch page ".concat(n2, ":"), o2), [3, 8];
             case 8:
               return n2++, [3, 3];
             case 9:
               return r2.sort(function(e3, a3) {
                 var l3, t3;
                 return (null !== (l3 = e3.chapterNumber) && void 0 !== l3 ? l3 : 0) - (null !== (t3 = a3.chapterNumber) && void 0 !== t3 ? t3 : 0);
-              }), s = t2.series, u = s.coverImage ? new URL(s.coverImage, this.site).href : void 0, c = (s.description || "").replace(/\\r\\n/g, "\n").replace(/\\n/g, "\n").trim(), v = (null === (h = s.genres) || void 0 === h ? void 0 : h.map(function(e3) {
+              }), s3 = t2.series, u = s3.coverImage ? new URL(s3.coverImage, this.site).href : void 0, c = (s3.description || "").replace(/\\r\\n/g, "\n").replace(/\\n/g, "\n").trim(), v = (null === (h = s3.genres) || void 0 === h ? void 0 : h.map(function(e3) {
                 return e3.name;
-              }).filter(Boolean).join(", ")) || "", [2, { path: e2, name: s.title || "Untitled", cover: u, status: this.mapStatus(s.status), summary: c, genres: v, chapters: r2 }];
+              }).filter(Boolean).join(", ")) || "", [2, { path: e2, name: s3.title || "Untitled", cover: u, status: this.mapStatus(s3.status), summary: c, genres: v, chapters: r2 }];
             case 10:
               return [3, 12];
             case 11:
@@ -25780,15 +25880,15 @@ var LNReaderPlugin = (() => {
           }
         });
       });
-    }, o2.prototype.extractDeferredText = function(e2, a2) {
+    }, s2.prototype.extractDeferredText = function(e2, a2) {
       var l2 = a2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), t2 = new RegExp("(?:^|\\n)".concat(l2, ":T([0-9a-fA-F]+),")).exec(e2);
       if (t2) {
         var r2 = t2.index + t2[0].length, n2 = new TextEncoder().encode(e2.slice(r2));
         return new TextDecoder().decode(n2.slice(0, parseInt(t2[1], 16)));
       }
-    }, o2.prototype.parseChapter = function(l2) {
+    }, s2.prototype.parseChapter = function(l2) {
       return e(this, void 0, void 0, function() {
-        var e2, t2, r2, n2, o3, s, u, c, v, d, h, p, b, g;
+        var e2, t2, r2, n2, i2, s3, u, c, v, d, h, p, b, g;
         return a(this, function(a2) {
           switch (a2.label) {
             case 0:
@@ -25796,19 +25896,19 @@ var LNReaderPlugin = (() => {
             case 1:
               if (t2 = a2.sent(), /"isUnlocked"\s*:\s*false/.test(t2)) throw new Error("This chapter requires premium access and cannot be read here.");
               if (!(r2 = t2.match(/"xorEncryption"\s*:\s*(\{[^}]+\})/))) throw new Error("Could not load chapter. It may require premium access or a purchase.");
-              if (n2 = JSON.parse(r2[1]), s = /^\$([0-9a-zA-Z]+)$/.exec(n2.encryptedBase64)) {
-                if (u = s[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), !(c = new RegExp("(?:^|\\n)".concat(u, ":T([0-9a-fA-F]+),")).exec(t2))) throw new Error("noveldex: cannot resolve encrypted ref");
-                v = c.index + c[0].length, d = parseInt(c[1], 16), h = new TextEncoder().encode(t2.slice(v)), o3 = new TextDecoder().decode(h.slice(0, d));
-              } else o3 = n2.encryptedBase64;
+              if (n2 = JSON.parse(r2[1]), s3 = /^\$([0-9a-zA-Z]+)$/.exec(n2.encryptedBase64)) {
+                if (u = s3[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), !(c = new RegExp("(?:^|\\n)".concat(u, ":T([0-9a-fA-F]+),")).exec(t2))) throw new Error("noveldex: cannot resolve encrypted ref");
+                v = c.index + c[0].length, d = parseInt(c[1], 16), h = new TextEncoder().encode(t2.slice(v)), i2 = new TextDecoder().decode(h.slice(0, d));
+              } else i2 = n2.encryptedBase64;
               if (p = function(e3) {
                 for (var a3 = e3.replace(/[^A-Za-z0-9+/]/g, ""), l3 = new Uint8Array(Math.floor(3 * a3.length / 4)), t3 = 0, r3 = 0; r3 < a3.length; r3 += 4) {
-                  var n3 = i.indexOf(a3[r3]), o4 = i.indexOf(a3[r3 + 1]), s2 = r3 + 2 < a3.length ? i.indexOf(a3[r3 + 2]) : -1, u2 = r3 + 3 < a3.length ? i.indexOf(a3[r3 + 3]) : -1;
-                  l3[t3++] = n3 << 2 | o4 >> 4, s2 >= 0 && (l3[t3++] = (15 & o4) << 4 | s2 >> 2), u2 >= 0 && (l3[t3++] = (3 & s2) << 6 | u2);
+                  var n3 = o.indexOf(a3[r3]), i3 = o.indexOf(a3[r3 + 1]), s4 = r3 + 2 < a3.length ? o.indexOf(a3[r3 + 2]) : -1, u2 = r3 + 3 < a3.length ? o.indexOf(a3[r3 + 3]) : -1;
+                  l3[t3++] = n3 << 2 | i3 >> 4, s4 >= 0 && (l3[t3++] = (15 & i3) << 4 | s4 >> 2), u2 >= 0 && (l3[t3++] = (3 & s4) << 6 | u2);
                 }
                 return l3.subarray(0, t3);
-              }(o3), b = function(e3, a3, l3) {
-                for (var t3 = "".concat(e3, "|").concat(a3, "|").concat(l3), r3 = new Uint8Array(32), n3 = 2166136261, i2 = 0; i2 < t3.length; i2++) n3 ^= t3.charCodeAt(i2), n3 = Math.imul(n3, 16777619) >>> 0;
-                for (var o4 = 0; o4 < 32; o4++) n3 ^= Math.imul(o4, 2654435769) >>> 0, n3 = Math.imul(n3, 16777619) >>> 0, r3[o4] = 255 & n3;
+              }(i2), b = function(e3, a3, l3) {
+                for (var t3 = "".concat(e3, "|").concat(a3, "|").concat(l3), r3 = new Uint8Array(32), n3 = 2166136261, i3 = 0; i3 < t3.length; i3++) n3 ^= t3.charCodeAt(i3), n3 = Math.imul(n3, 16777619) >>> 0;
+                for (var o2 = 0; o2 < 32; o2++) n3 ^= Math.imul(o2, 2654435769) >>> 0, n3 = Math.imul(n3, 16777619) >>> 0, r3[o2] = 255 & n3;
                 return r3;
               }(n2.partialKeyHint, n2.timestamp, n2.clientNonce), g = new TextDecoder("utf-8").decode(function(e3, a3) {
                 for (var l3 = new Uint8Array(e3.length), t3 = 0; t3 < e3.length; t3++) l3[t3] = e3[t3] ^ a3[t3 % a3.length];
@@ -25824,7 +25924,7 @@ var LNReaderPlugin = (() => {
           }
         });
       });
-    }, o2.prototype.extractBrowsePage = function(e2) {
+    }, s2.prototype.extractBrowsePage = function(e2) {
       var a2 = this.findClientId(e2, "SeriesBrowseGrid");
       if (!a2) return null;
       for (var l2 = '"$L'.concat(a2, '",null,'), t2 = e2.indexOf(l2); -1 !== t2; ) {
@@ -25837,7 +25937,7 @@ var LNReaderPlugin = (() => {
         t2 = e2.indexOf(l2, t2 + l2.length);
       }
       return null;
-    }, o2.prototype.searchNovels = function(l2, t2) {
+    }, s2.prototype.searchNovels = function(l2, t2) {
       return e(this, void 0, void 0, function() {
         var e2, r2, n2, i2 = this;
         return a(this, function(a2) {
@@ -25851,9 +25951,9 @@ var LNReaderPlugin = (() => {
           }
         });
       });
-    }, o2;
+    }, s2;
   }();
-  exports.default = new o();
+  exports.default = new s();
 })();
 
 if (typeof module !== "undefined" && module.exports) { module.exports = this; }

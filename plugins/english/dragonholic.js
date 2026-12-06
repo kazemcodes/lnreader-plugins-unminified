@@ -1126,18 +1126,18 @@ var LNReaderPlugin = (() => {
     Buffer3.isBuffer = /* @__PURE__ */ __name(function isBuffer(b) {
       return b != null && b._isBuffer === true && b !== Buffer3.prototype;
     }, "isBuffer");
-    Buffer3.compare = /* @__PURE__ */ __name(function compare2(a, b) {
-      if (isInstance(a, Uint8Array)) a = Buffer3.from(a, a.offset, a.byteLength);
+    Buffer3.compare = /* @__PURE__ */ __name(function compare2(a2, b) {
+      if (isInstance(a2, Uint8Array)) a2 = Buffer3.from(a2, a2.offset, a2.byteLength);
       if (isInstance(b, Uint8Array)) b = Buffer3.from(b, b.offset, b.byteLength);
-      if (!Buffer3.isBuffer(a) || !Buffer3.isBuffer(b)) {
+      if (!Buffer3.isBuffer(a2) || !Buffer3.isBuffer(b)) {
         throw new TypeError('The "buf1", "buf2" arguments must be one of type Buffer or Uint8Array');
       }
-      if (a === b) return 0;
-      let x = a.length;
+      if (a2 === b) return 0;
+      let x = a2.length;
       let y = b.length;
       for (let i2 = 0, len = Math.min(x, y); i2 < len; ++i2) {
-        if (a[i2] !== b[i2]) {
-          x = a[i2];
+        if (a2[i2] !== b[i2]) {
+          x = a2[i2];
           y = b[i2];
           break;
         }
@@ -4219,8 +4219,8 @@ var LNReaderPlugin = (() => {
       function merge2(dst) {
         var ifNotSet = typeof arguments[arguments.length - 1] === "boolean", limit = ifNotSet ? arguments.length - 1 : arguments.length;
         ifNotSet = ifNotSet && arguments[arguments.length - 1];
-        for (var a = 1; a < limit; ++a) {
-          var src = arguments[a];
+        for (var a2 = 1; a2 < limit; ++a2) {
+          var src = arguments[a2];
           if (!src)
             continue;
           for (var keys = Object.keys(src), i2 = 0; i2 < keys.length; ++i2)
@@ -6907,8 +6907,8 @@ var LNReaderPlugin = (() => {
           return $1.toUpperCase();
         });
       }, "camelCase");
-      util.compareFieldsById = /* @__PURE__ */ __name(function compareFieldsById(a, b) {
-        return a.id - b.id;
+      util.compareFieldsById = /* @__PURE__ */ __name(function compareFieldsById(a2, b) {
+        return a2.id - b.id;
       }, "compareFieldsById");
       util.decorateType = /* @__PURE__ */ __name(function decorateType(ctor, typeName) {
         if (ctor.$type) {
@@ -11591,9 +11591,9 @@ var LNReaderPlugin = (() => {
         };
       }
       __name(getAttribCheck, "getAttribCheck");
-      function combineFuncs(a, b) {
+      function combineFuncs(a2, b) {
         return function(elem) {
-          return a(elem) || b(elem);
+          return a2(elem) || b(elem);
         };
       }
       __name(combineFuncs, "combineFuncs");
@@ -11737,8 +11737,8 @@ var LNReaderPlugin = (() => {
         nodes = nodes.filter(function(node, i2, arr) {
           return !arr.includes(node, i2 + 1);
         });
-        nodes.sort(function(a, b) {
-          var relative = compareDocumentPosition(a, b);
+        nodes.sort(function(a2, b) {
+          var relative = compareDocumentPosition(a2, b);
           if (relative & DocumentPosition.PRECEDING) {
             return -1;
           } else if (relative & DocumentPosition.FOLLOWING) {
@@ -13440,12 +13440,12 @@ var LNReaderPlugin = (() => {
           return [2, 1];
         }
         var idx = 0;
-        var a = 0;
+        var a2 = 0;
         var sign = readSign();
         var number = readNumber();
         if (idx < formula.length && formula.charAt(idx) === "n") {
           idx++;
-          a = sign * (number !== null && number !== void 0 ? number : 1);
+          a2 = sign * (number !== null && number !== void 0 ? number : 1);
           skipWhitespace();
           if (idx < formula.length) {
             sign = readSign();
@@ -13458,7 +13458,7 @@ var LNReaderPlugin = (() => {
         if (number === null || idx < formula.length) {
           throw new Error("n-th rule couldn't be parsed ('".concat(formula, "')"));
         }
-        return [a, sign * number];
+        return [a2, sign * number];
         function readSign() {
           if (formula.charAt(idx) === "-") {
             idx++;
@@ -13506,25 +13506,25 @@ var LNReaderPlugin = (() => {
       exports4.generate = exports4.compile = void 0;
       var boolbase_1 = __importDefault(require_boolbase());
       function compile(parsed) {
-        var a = parsed[0];
+        var a2 = parsed[0];
         var b = parsed[1] - 1;
-        if (b < 0 && a <= 0)
+        if (b < 0 && a2 <= 0)
           return boolbase_1.default.falseFunc;
-        if (a === -1)
+        if (a2 === -1)
           return function(index2) {
             return index2 <= b;
           };
-        if (a === 0)
+        if (a2 === 0)
           return function(index2) {
             return index2 === b;
           };
-        if (a === 1)
+        if (a2 === 1)
           return b < 0 ? boolbase_1.default.trueFunc : function(index2) {
             return index2 >= b;
           };
-        var absA = Math.abs(a);
+        var absA = Math.abs(a2);
         var bMod = (b % absA + absA) % absA;
-        return a > 1 ? function(index2) {
+        return a2 > 1 ? function(index2) {
           return index2 >= b && index2 % absA === bMod;
         } : function(index2) {
           return index2 <= b && index2 % absA === bMod;
@@ -13533,18 +13533,18 @@ var LNReaderPlugin = (() => {
       __name(compile, "compile");
       exports4.compile = compile;
       function generate(parsed) {
-        var a = parsed[0];
+        var a2 = parsed[0];
         var b = parsed[1] - 1;
         var n2 = 0;
-        if (a < 0) {
-          var aPos_1 = -a;
+        if (a2 < 0) {
+          var aPos_1 = -a2;
           var minValue_1 = (b % aPos_1 + aPos_1) % aPos_1;
           return function() {
             var val2 = minValue_1 + aPos_1 * n2++;
             return val2 > b ? null : val2;
           };
         }
-        if (a === 0)
+        if (a2 === 0)
           return b < 0 ? (
             // There are no result — always return `null`
             function() {
@@ -13557,10 +13557,10 @@ var LNReaderPlugin = (() => {
             }
           );
         if (b < 0) {
-          b += a * Math.ceil(-b / a);
+          b += a2 * Math.ceil(-b / a2);
         }
         return function() {
-          return a * n2++ + b;
+          return a2 * n2++ + b;
         };
       }
       __name(generate, "generate");
@@ -14345,15 +14345,15 @@ var LNReaderPlugin = (() => {
         }, (_a = options.rootFunc) !== null && _a !== void 0 ? _a : boolbase_1.default.trueFunc);
       }
       __name(compileRules, "compileRules");
-      function reduceRules(a, b) {
-        if (b === boolbase_1.default.falseFunc || a === boolbase_1.default.trueFunc) {
-          return a;
+      function reduceRules(a2, b) {
+        if (b === boolbase_1.default.falseFunc || a2 === boolbase_1.default.trueFunc) {
+          return a2;
         }
-        if (a === boolbase_1.default.falseFunc || b === boolbase_1.default.trueFunc) {
+        if (a2 === boolbase_1.default.falseFunc || b === boolbase_1.default.trueFunc) {
           return b;
         }
         return /* @__PURE__ */ __name(function combine(elem) {
-          return a(elem) || b(elem);
+          return a2(elem) || b(elem);
         }, "combine");
       }
       __name(reduceRules, "reduceRules");
@@ -14403,8 +14403,8 @@ var LNReaderPlugin = (() => {
       var boolbase_1 = __importDefault(require_boolbase());
       var compile_js_1 = require_compile2();
       var subselects_js_1 = require_subselects();
-      var defaultEquals = /* @__PURE__ */ __name(function(a, b) {
-        return a === b;
+      var defaultEquals = /* @__PURE__ */ __name(function(a2, b) {
+        return a2 === b;
       }, "defaultEquals");
       var defaultOptions = {
         adapter: DomUtils,
@@ -14797,8 +14797,8 @@ var LNReaderPlugin = (() => {
         if (results.length === 1) {
           return results[0];
         }
-        return DomUtils.uniqueSort(results.reduce(function(a, b) {
-          return __spreadArray(__spreadArray([], a, true), b, true);
+        return DomUtils.uniqueSort(results.reduce(function(a2, b) {
+          return __spreadArray(__spreadArray([], a2, true), b, true);
         }));
       }
       __name(select3, "select");
@@ -25414,20 +25414,115 @@ var LNReaderPlugin = (() => {
     }
   });
 
+  // src/lib/storage.ts
+  var _Storage, Storage, storage, _LocalStorage, LocalStorage, localStorage, sessionStorage;
+  var init_storage = __esm({
+    "src/lib/storage.ts"() {
+      "use strict";
+      init_dirname();
+      init_buffer2();
+      init_process2();
+      _Storage = class _Storage {
+        /**
+         * Initializes a new instance of the Storage class.
+         */
+        constructor() {
+          this.db = {};
+        }
+        /**
+         * Sets a key-value pair in storage.
+         *
+         * @param {string} key - The key to set.
+         * @param {T} value - The value to set.
+         * @param {Date | number} [expires] - Optional expiry date or time in milliseconds.
+         */
+        set(key, value, expires) {
+          this.db[key] = {
+            created: /* @__PURE__ */ new Date(),
+            value,
+            expires: expires instanceof Date ? expires.getTime() : expires
+          };
+        }
+        get(key, raw) {
+          const item = this.db[key];
+          if (item?.expires && Date.now() > item.expires) {
+            this.delete(key);
+            return void 0;
+          }
+          return raw ? item : item?.value;
+        }
+        /**
+         * Retrieves all keys set by the `set` method.
+         *
+         * @returns {string[]} An array of keys.
+         */
+        getAllKeys() {
+          return Object.keys(this.db);
+        }
+        /**
+         * Deletes a key from the storage.
+         *
+         * @param key - The key to delete.
+         */
+        delete(key) {
+          delete this.db[key];
+        }
+        /**
+         * Clears all stored items from storage.
+         */
+        clearAll() {
+          this.db = {};
+        }
+      };
+      __name(_Storage, "Storage");
+      Storage = _Storage;
+      storage = new Storage();
+      _LocalStorage = class _LocalStorage {
+        constructor() {
+          this.db = {};
+        }
+        get() {
+          return this.db;
+        }
+      };
+      __name(_LocalStorage, "LocalStorage");
+      LocalStorage = _LocalStorage;
+      localStorage = new LocalStorage();
+      sessionStorage = new LocalStorage();
+    }
+  });
+
+  // src/libs/storage.ts
+  var storage_exports = {};
+  __export(storage_exports, {
+    localStorage: () => localStorage,
+    sessionStorage: () => sessionStorage,
+    storage: () => storage
+  });
+  var init_storage2 = __esm({
+    "src/libs/storage.ts"() {
+      "use strict";
+      init_dirname();
+      init_buffer2();
+      init_process2();
+      init_storage();
+    }
+  });
+
   // .js/plugins/english/dragonholic.js
   init_dirname();
   init_buffer2();
   init_process2();
   var t = function(t2, e2, r2, n2) {
     return new (r2 || (r2 = Promise))(function(i2, s2) {
-      function a(t3) {
+      function a2(t3) {
         try {
           c(n2.next(t3));
         } catch (t4) {
           s2(t4);
         }
       }
-      __name(a, "a");
+      __name(a2, "a");
       function o(t3) {
         try {
           c(n2.throw(t3));
@@ -25440,7 +25535,7 @@ var LNReaderPlugin = (() => {
         var e3;
         t3.done ? i2(t3.value) : (e3 = t3.value, e3 instanceof r2 ? e3 : new r2(function(t4) {
           t4(e3);
-        })).then(a, o);
+        })).then(a2, o);
       }
       __name(c, "c");
       c((n2 = n2.apply(t2, e2 || [])).next());
@@ -25449,15 +25544,15 @@ var LNReaderPlugin = (() => {
     var r2, n2, i2, s2 = { label: 0, sent: /* @__PURE__ */ __name(function() {
       if (1 & i2[0]) throw i2[1];
       return i2[1];
-    }, "sent"), trys: [], ops: [] }, a = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
-    return a.next = o(0), a.throw = o(1), a.return = o(2), "function" == typeof Symbol && (a[Symbol.iterator] = function() {
+    }, "sent"), trys: [], ops: [] }, a2 = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
+    return a2.next = o(0), a2.throw = o(1), a2.return = o(2), "function" == typeof Symbol && (a2[Symbol.iterator] = function() {
       return this;
-    }), a;
+    }), a2;
     function o(o2) {
       return function(c) {
         return function(o3) {
           if (r2) throw new TypeError("Generator is already executing.");
-          for (; a && (a = 0, o3[0] && (s2 = 0)), s2; ) try {
+          for (; a2 && (a2 = 0, o3[0] && (s2 = 0)), s2; ) try {
             if (r2 = 1, n2 && (i2 = 2 & o3[0] ? n2.return : o3[0] ? n2.throw || ((i2 = n2.return) && i2.call(n2), 0) : n2.next) && !(i2 = i2.call(n2, o3[1])).done) return i2;
             switch (n2 = 0, i2 && (o3 = [2 & o3[0], i2.value]), o3[0]) {
               case 0:
@@ -25506,15 +25601,15 @@ var LNReaderPlugin = (() => {
     __name(o, "o");
   };
   Object.defineProperty(exports, "__esModule", { value: true });
-  var r = (init_fetch2(), __toCommonJS(fetch_exports)), n = (init_browser(), __toCommonJS(browser_exports)), i = (init_novelStatus(), __toCommonJS(novelStatus_exports)), s = function() {
-    function s2() {
+  var r = (init_fetch2(), __toCommonJS(fetch_exports)), n = (init_browser(), __toCommonJS(browser_exports)), i = (init_novelStatus(), __toCommonJS(novelStatus_exports)), s = (init_storage2(), __toCommonJS(storage_exports)), a = function() {
+    function a2() {
       var t2 = this;
-      this.id = "dragonholic", this.name = "Dragonholic", this.icon = "src/en/dragonholic/icon.png", this.site = "https://dragonholictranslations.com", this.version = "3.0.1", this.resolveUrl = function(e2) {
+      this.id = "dragonholic", this.name = "Dragonholic", this.icon = "src/en/dragonholic/icon.png", this.site = "https://dragonholictranslations.com", this.version = "3.1.0", this.pluginSettings = { hideLocked: { value: false, label: "Hide locked chapters", type: "Switch" } }, this.resolveUrl = function(e2) {
         return t2.site + "/series/" + t2.normalizePath(e2) + "/";
       };
     }
-    __name(s2, "s");
-    return s2.prototype.decodeEntities = function(t2) {
+    __name(a2, "a");
+    return a2.prototype.decodeEntities = function(t2) {
       return t2.replace(/&#(\d+);/g, function(t3, e2) {
         try {
           return String.fromCharCode(parseInt(e2, 10));
@@ -25546,7 +25641,7 @@ var LNReaderPlugin = (() => {
             return t3;
         }
       });
-    }, s2.prototype.fetchSite = function(n2, i2) {
+    }, a2.prototype.fetchSite = function(n2, i2) {
       return t(this, void 0, void 0, function() {
         var t2;
         return e(this, function(e2) {
@@ -25559,11 +25654,11 @@ var LNReaderPlugin = (() => {
           }
         });
       });
-    }, s2.prototype.normalizePath = function(t2) {
+    }, a2.prototype.normalizePath = function(t2) {
       return t2.replace(/\/{2,}/g, "/").replace(/^\/+|\/+$/g, "").replace(/^novel\//, "");
-    }, s2.prototype.popularNovels = function(r2) {
+    }, a2.prototype.popularNovels = function(r2) {
       return t(this, void 0, void 0, function() {
-        var t2, i2, s3, a, o;
+        var t2, i2, s2, a3, o;
         return e(this, function(e2) {
           switch (e2.label) {
             case 0:
@@ -25571,23 +25666,23 @@ var LNReaderPlugin = (() => {
             case 1:
               return [4, e2.sent().text()];
             case 2:
-              return i2 = e2.sent(), s3 = (0, n.load)(i2), a = [], o = /* @__PURE__ */ new Set(), s3('[data-latest-updates-content] a[href*="/series/"]').each(function(t3, e3) {
-                var r3 = (s3(e3).attr("href") || "").match(/\/series\/([^/]+)\/?/);
+              return i2 = e2.sent(), s2 = (0, n.load)(i2), a3 = [], o = /* @__PURE__ */ new Set(), s2('[data-latest-updates-content] a[href*="/series/"]').each(function(t3, e3) {
+                var r3 = (s2(e3).attr("href") || "").match(/\/series\/([^/]+)\/?/);
                 if (r3) {
                   var n2 = r3[1];
                   if (!o.has(n2)) {
                     o.add(n2);
-                    var i3 = s3(e3).closest('div[class*="rounded"]'), c = i3.find("h3 a").first().text().trim() || s3(e3).first().text().trim(), u = i3.find("img").first().attr("src") || s3(e3).find("img").first().attr("src");
-                    c && a.push({ name: c, path: n2, cover: u });
+                    var i3 = s2(e3).closest('div[class*="rounded"]'), c = i3.find("h3 a").first().text().trim() || s2(e3).first().text().trim(), u = i3.find("img").first().attr("src") || s2(e3).find("img").first().attr("src");
+                    c && a3.push({ name: c, path: n2, cover: u });
                   }
                 }
-              }), [2, a];
+              }), [2, a3];
           }
         });
       });
-    }, s2.prototype.parseNovel = function(r2) {
+    }, a2.prototype.parseNovel = function(r2) {
       return t(this, void 0, void 0, function() {
-        var t2, s3, a, o, c, u, l, h, f, p, d, v, m, g = this;
+        var t2, a3, o, c, u, l, h, p, f, d, v, m, g, b, y, w = this;
         return e(this, function(e2) {
           switch (e2.label) {
             case 0:
@@ -25595,37 +25690,37 @@ var LNReaderPlugin = (() => {
             case 1:
               return [4, e2.sent().text()];
             case 2:
-              return s3 = e2.sent(), a = (0, n.load)(s3), (o = { path: t2, name: "" }).name = a("h1").first().text().trim(), c = a('[x-data="coverModal()"] img').first().attr("src") || a("h1").parent().parent().find("img").first().attr("src"), o.cover = c, o.author = a('a[href*="/author/"]').first().text().trim() || void 0, u = [], a('a[href*="/genre/"]').each(function(t3, e3) {
-                var r3 = a(e3).text().trim();
-                r3 && u.push(r3);
-              }), u.length && (o.genres = u.join(",")), (l = a('div[class*="rounded-full"]').toArray().map(function(t3) {
-                return a(t3).text().trim().toLowerCase();
+              return a3 = e2.sent(), o = (0, n.load)(a3), (c = { path: t2, name: "" }).name = o("h1").first().text().trim(), u = o('[x-data="coverModal()"] img').first().attr("src") || o("h1").parent().parent().find("img").first().attr("src"), c.cover = u, c.author = o('a[href*="/author/"]').first().text().trim() || void 0, l = [], o('a[href*="/genre/"]').each(function(t3, e3) {
+                var r3 = o(e3).text().trim();
+                r3 && l.push(r3);
+              }), l.length && (c.genres = l.join(",")), (h = o('div[class*="rounded-full"]').toArray().map(function(t3) {
+                return o(t3).text().trim().toLowerCase();
               }).find(function(t3) {
                 return /ongoing|completed|hiatus|cancelled|dropped/.test(t3);
-              })) && (l.includes("ongoing") ? o.status = i.NovelStatus.Ongoing : l.includes("completed") ? o.status = i.NovelStatus.Completed : l.includes("hiatus") ? o.status = i.NovelStatus.OnHiatus : o.status = i.NovelStatus.Unknown), (h = a('[x-ref="synopsis"] p').toArray().map(function(t3) {
-                return a(t3).text().trim();
+              })) && (h.includes("ongoing") ? c.status = i.NovelStatus.Ongoing : h.includes("completed") ? c.status = i.NovelStatus.Completed : h.includes("hiatus") ? c.status = i.NovelStatus.OnHiatus : c.status = i.NovelStatus.Unknown), (p = o('[x-ref="synopsis"] p').toArray().map(function(t3) {
+                return o(t3).text().trim();
               }).filter(function(t3) {
                 return t3 && !/^synopsis:?$/i.test(t3);
-              }).join("\n")) && (o.summary = h), f = null === (v = s3.match(/seriesId:\s*(\d+)/)) || void 0 === v ? void 0 : v[1], p = [], f ? [4, this.fetchSite(this.site + "/api/chapters?series_id=" + f + "&load_all=1&sort_order=asc", { headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" } })] : [3, 5];
+              }).join("\n")) && (c.summary = p), f = null === (b = a3.match(/seriesId:\s*(\d+)/)) || void 0 === b ? void 0 : b[1], d = [], f ? [4, this.fetchSite(this.site + "/api/chapters?series_id=" + f + "&load_all=1&sort_order=asc", { headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" } })] : [3, 5];
             case 3:
               return [4, e2.sent().json()];
             case 4:
-              d = e2.sent(), ((null === (m = null == d ? void 0 : d.data) || void 0 === m ? void 0 : m.chapters) || (null == d ? void 0 : d.chapters) || []).forEach(function(e3) {
-                if (e3.slug) {
-                  var r3 = Number(e3.chapter_order), n2 = g.decodeEntities([e3.heading || e3.name, e3.subtitle].filter(function(t3) {
+              v = e2.sent(), m = (null === (y = null == v ? void 0 : v.data) || void 0 === y ? void 0 : y.chapters) || (null == v ? void 0 : v.chapters) || [], g = s.storage.get("hideLocked"), m.forEach(function(e3) {
+                if (e3.slug && (!e3.is_premium || !g)) {
+                  var r3 = Number(e3.chapter_order), n2 = w.decodeEntities([e3.heading || e3.name, e3.subtitle].filter(function(t3) {
                     return t3 && t3.trim();
                   }).join(" - ") || e3.slug);
-                  p.push({ name: e3.is_premium ? "\u{1F512} " + n2 : n2, path: t2 + "/" + e3.slug, releaseTime: e3.created_at || void 0, chapterNumber: r3 > 0 ? r3 : p.length + 1 });
+                  d.push({ name: e3.is_premium ? "\u{1F512} " + n2 : n2, path: t2 + "/" + e3.slug, releaseTime: e3.created_at || void 0, chapterNumber: r3 > 0 ? r3 : d.length + 1 });
                 }
               }), e2.label = 5;
             case 5:
-              return o.chapters = p, [2, o];
+              return c.chapters = d, [2, c];
           }
         });
       });
-    }, s2.prototype.parseChapter = function(r2) {
+    }, a2.prototype.parseChapter = function(r2) {
       return t(this, void 0, void 0, function() {
-        var t2, i2, s3, a;
+        var t2, i2, s2, a3;
         return e(this, function(e2) {
           switch (e2.label) {
             case 0:
@@ -25633,14 +25728,14 @@ var LNReaderPlugin = (() => {
             case 1:
               return [4, e2.sent().text()];
             case 2:
-              return t2 = e2.sent(), i2 = (0, n.load)(t2), (s3 = i2(".chapter-content")).find("script, style, ins, .ad-container, [data-lumina-ad-code]").remove(), a = "", s3.find("p").each(function(t3, e3) {
+              return t2 = e2.sent(), i2 = (0, n.load)(t2), (s2 = i2(".chapter-content")).find("script, style, ins, .ad-container, [data-lumina-ad-code]").remove(), a3 = "", s2.find("p").each(function(t3, e3) {
                 var r3 = i2(e3);
-                (r3.text().trim() || r3.find("img").length) && (a += "<p>" + (r3.html() || "").trim() + "</p>");
-              }), [2, a];
+                (r3.text().trim() || r3.find("img").length) && (a3 += "<p>" + (r3.html() || "").trim() + "</p>");
+              }), [2, a3];
           }
         });
       });
-    }, s2.prototype.searchNovels = function(r2) {
+    }, a2.prototype.searchNovels = function(r2) {
       return t(this, void 0, void 0, function() {
         var t2, n2, i2 = this;
         return e(this, function(e2) {
@@ -25657,9 +25752,9 @@ var LNReaderPlugin = (() => {
           }
         });
       });
-    }, s2;
+    }, a2;
   }();
-  exports.default = new s();
+  exports.default = new a();
 })();
 
 if (typeof module !== "undefined" && module.exports) { module.exports = this; }

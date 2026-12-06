@@ -25563,7 +25563,7 @@ var LNReaderPlugin = (() => {
           }
         }
         return r2.toISOString();
-      }, this.tocCache = {}, this.id = t2.id, this.name = t2.sourceName, this.icon = "multisrc/ranobes/ranobes/icon.png", this.site = t2.sourceSite, this.version = "2.0.3", this.options = t2.options;
+      }, this.tocCache = {}, this.id = t2.id, this.name = t2.sourceName, this.icon = "multisrc/ranobes/ranobes/icon.png", this.site = t2.sourceSite, this.version = "2.0.4", this.options = t2.options;
     }
     __name(c2, "c");
     return c2.prototype.safeFecth = function(t2, n2, s2) {
@@ -25612,32 +25612,32 @@ var LNReaderPlugin = (() => {
       });
     }, c2.prototype.parseNovel = function(n2) {
       return e(this, void 0, void 0, function() {
-        var e2, a2, i2, c3, u2, l, h, p, f, v, d, g, m, b, y, w, S, I, P, _, x, C, O, T, k;
+        var e2, a2, i2, c3, u2, l, h, p, f, d, v, g, m, b, w, y, S, I, x, C, P, _, O, N, T;
         return r(this, function(r2) {
           switch (r2.label) {
             case 0:
               return e2 = this.site, [4, this.safeFecth(e2 + n2)];
             case 1:
-              return a2 = r2.sent(), i2 = { path: n2, name: "", summary: "", chapters: [], totalPages: 1 }, c3 = false, u2 = false, l = false, h = false, p = false, f = false, v = false, d = false, g = false, m = false, b = false, y = false, w = false, S = [], I = [], P = {}, _ = 0, x = this.parseDate, C = new s.Parser({ onopentag: /* @__PURE__ */ __name(function(t2, r3) {
+              return a2 = r2.sent(), i2 = { path: n2, name: "", summary: "", chapters: [], totalPages: 1 }, c3 = false, u2 = false, l = false, h = false, p = false, f = false, d = false, v = false, g = false, m = false, b = false, w = false, y = false, S = [], I = [], x = {}, C = 0, P = this.parseDate, _ = new s.Parser({ onopentag: /* @__PURE__ */ __name(function(t2, r3) {
                 var n3, s2;
-                "poster" === r3.class && (c3 = true), c3 && "img" === t2 && (i2.name = r3.alt, i2.cover = e2 + r3.src), ("div" === t2 && "moreless cont-text showcont-h" === r3.class || "cont-text showcont-h" === r3.class && "description" === r3.itemprop) && (l = true), "div" === t2 && (null === (n3 = r3.class) || void 0 === n3 ? void 0 : n3.includes("r-desription")) && (h = true), h && "div" === t2 && (null === (s2 = r3.class) || void 0 === s2 ? void 0 : s2.startsWith("cont-text")) && (l = true, h = false), "style" === t2 && (p = true), "li" === t2 && r3.title && (r3.title.includes("Original status") || r3.title.includes("\u0421\u0442\u0430\u0442\u0443\u0441 \u043E\u0440\u0438\u0433\u0438\u043D\u0430\u043B\u0430")) && (f = true), "a" === t2 && "chapter" === r3.rel && (b = true, P.path = r3.href.replace(e2, "")), b && "span" === t2 && "title ellipses" === r3.class && (y = true), b && "span" === t2 && "grey" === r3.class && (w = true), "li" !== t2 || "Glossary + illustrations + division of chapters, etc." != r3.title && "\u0413\u043B\u043E\u0441\u0441\u0430\u0440\u0438\u0439 + \u0438\u043B\u043B\u044E\u0441\u0442\u0440\u0430\u0446\u0438\u0439 + \u0440\u0430\u0437\u0434\u0435\u043B\u0435\u043D\u0438\u0435 \u0433\u043B\u0430\u0432 \u0438 \u0442.\u0434." !== r3.title || (m = true);
+                "poster" === r3.class && (c3 = true), c3 && "img" === t2 && (i2.name = r3.alt, i2.cover = e2 + r3.src), ("div" === t2 && "moreless cont-text showcont-h" === r3.class || "cont-text showcont-h" === r3.class && "description" === r3.itemprop) && (l = true), "div" === t2 && (null === (n3 = r3.class) || void 0 === n3 ? void 0 : n3.includes("r-desription")) && (h = true), h && "div" === t2 && (null === (s2 = r3.class) || void 0 === s2 ? void 0 : s2.startsWith("cont-text")) && (l = true, h = false), "style" === t2 && (p = true), "li" === t2 && r3.title && (r3.title.includes("Original status") || r3.title.includes("\u0421\u0442\u0430\u0442\u0443\u0441 \u043E\u0440\u0438\u0433\u0438\u043D\u0430\u043B\u0430")) && (f = true), "a" === t2 && "chapter" === r3.rel && (b = true, x.path = r3.href.replace(e2, "")), b && "span" === t2 && "title ellipses" === r3.class && (w = true), b && "span" === t2 && "grey" === r3.class && (y = true), "li" !== t2 || "Glossary + illustrations + division of chapters, etc." != r3.title && "\u0413\u043B\u043E\u0441\u0441\u0430\u0440\u0438\u0439 + \u0438\u043B\u043B\u044E\u0441\u0442\u0440\u0430\u0446\u0438\u0439 + \u0440\u0430\u0437\u0434\u0435\u043B\u0435\u043D\u0438\u0435 \u0433\u043B\u0430\u0432 \u0438 \u0442.\u0434." !== r3.title || (m = true);
               }, "onopentag"), onopentagname: /* @__PURE__ */ __name(function(t2) {
-                l && "br" === t2 && (i2.summary += "\n"), f && "a" === t2 && (v = true), d && "a" === t2 && (g = true);
+                l && "br" === t2 && (i2.summary += "\n"), f && "a" === t2 && (d = true), v && "a" === t2 && (g = true);
               }, "onopentagname"), onattribute: /* @__PURE__ */ __name(function(t2, e3) {
-                "itemprop" === t2 && "creator" === e3 && (u2 = true), "id" === t2 && "mc-fs-genre" === e3 && (d = true);
+                "itemprop" === t2 && "creator" === e3 && (u2 = true), "id" === t2 && "mc-fs-genre" === e3 && (v = true);
               }, "onattribute"), ontext: /* @__PURE__ */ __name(function(t2) {
-                if (u2 && (i2.author = t2), l && !p && (i2.summary += t2), v && (i2.status = "Ongoing" === t2 || "\u0412 \u043F\u0440\u043E\u0446\u0435\u0441\u0441\u0435" == t2 ? o.NovelStatus.Ongoing : o.NovelStatus.Completed), g && S.push(t2), m) {
+                if (u2 && (i2.author = t2), l && !p && (i2.summary += t2), d && (i2.status = "Ongoing" === t2 || "\u0412 \u043F\u0440\u043E\u0446\u0435\u0441\u0441\u0435" == t2 ? o.NovelStatus.Ongoing : o.NovelStatus.Completed), g && S.push(t2), m) {
                   var e3 = t2.replace(/\D/g, "");
-                  e3 && (_ = parseInt(e3, 10));
+                  e3 && (C = parseInt(e3, 10));
                 }
-                b && (y && (P.name = t2.trim()), w && (P.releaseTime = x(t2.trim())));
+                b && (w && (x.name = t2.trim()), y && (x.releaseTime = P(t2.trim())));
               }, "ontext"), onclosetag: /* @__PURE__ */ __name(function(e3) {
-                "a" === e3 && (c3 = false, u2 = false, v = false, g = false, f = false), "style" === e3 && (p = false), "p" === e3 && l && (i2.summary += "\n\n"), "div" === e3 && (l = false, d = false), "li" === e3 && (m = false), "a" === e3 && (b = false, P.name && (I.push(t(t({}, P), { page: "1" })), P = {})), "span" === e3 && (y && (y = false), w && (w = false));
-              }, "onclosetag") }), C.write(a2), C.end(), i2.summary = null === (k = i2.summary) || void 0 === k ? void 0 : k.replace(/[ \t]*\n[ \t]*/g, "\n").replace(/[ \t]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim(), i2.genres = S.join(", "), i2.totalPages = Math.ceil((_ || 1) / 25), [4, this.getToc(n2, a2)];
+                "a" === e3 && (c3 = false, u2 = false, d = false, g = false, f = false), "style" === e3 && (p = false), "p" === e3 && l && (i2.summary += "\n\n"), "div" === e3 && (l = false, v = false), "li" === e3 && (m = false), "a" === e3 && (b = false, x.name && (I.push(t(t({}, x), { page: "1" })), x = {})), "span" === e3 && (w && (w = false), y && (y = false));
+              }, "onclosetag") }), _.write(a2), _.end(), i2.summary = null === (T = i2.summary) || void 0 === T ? void 0 : T.replace(/[ \t]*\n[ \t]*/g, "\n").replace(/[ \t]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim(), i2.genres = S.join(", "), i2.totalPages = Math.ceil((C || 1) / 25), [4, this.getToc(n2, a2)];
             case 2:
-              return O = r2.sent(), i2.totalPages = Math.max(Math.ceil(O.total / O.pageSize), 1), i2.latestChapter = O.newest[0], T = i2, [4, this.getAppPage(O, 1)];
+              return O = r2.sent(), i2.totalPages = Math.max(Math.ceil(O.total / O.pageSize), 1), i2.latestChapter = O.newest[0], N = i2, [4, this.getAppPage(O, 1)];
             case 3:
-              return T.chapters = r2.sent().map(function(e3) {
+              return N.chapters = r2.sent().map(function(e3) {
                 return t(t({}, e3), { page: "1" });
               }), !i2.chapters.length && I.length && (i2.chapters = I.reverse()), [2, i2];
           }
@@ -25665,39 +25665,45 @@ var LNReaderPlugin = (() => {
       });
     }, c2.prototype.getAppPage = function(t2, n2) {
       return e(this, void 0, void 0, function() {
-        var e2, s2, a2, i2, o2, c3, u2, l, h;
-        return r(this, function(p) {
-          switch (p.label) {
+        var e2, s2, a2, i2, o2, c3, u2, l, h, p, f;
+        return r(this, function(d) {
+          switch (d.label) {
             case 0:
               if (e2 = t2.pageSize, s2 = e2 * (n2 - 1), a2 = Math.min(t2.total, e2 * n2) - 1, s2 > a2) return [2, []];
-              i2 = Math.floor((t2.total - 1 - a2) / e2) + 1, o2 = Math.floor((t2.total - 1 - s2) / e2) + 1, c3 = [], u2 = /* @__PURE__ */ __name(function(n3) {
-                var i3;
+              if (!(i2 = t2.newest.length)) throw new Error("No chapters on newest directory page");
+              c3 = (o2 = /* @__PURE__ */ __name(function(t3) {
+                return t3 < i2 ? 1 : 2 + Math.floor((t3 - i2) / e2);
+              }, "o"))(t2.total - 1 - a2), u2 = o2(t2.total - 1 - s2), l = [], h = /* @__PURE__ */ __name(function(n3) {
+                var o3;
                 return r(this, function(r2) {
                   switch (r2.label) {
                     case 0:
-                      return 1 !== n3 ? [3, 1] : (i3 = t2.newest, [3, 3]);
+                      return 1 !== n3 ? [3, 1] : (o3 = t2.newest, [3, 3]);
                     case 1:
-                      return [4, l.fetchChapterList(t2.chaptersPath, n3)];
+                      return [4, p.fetchChapterList(t2.chaptersPath, n3)];
                     case 2:
-                      i3 = r2.sent().chapters, r2.label = 3;
+                      o3 = r2.sent().chapters, r2.label = 3;
                     case 3:
-                      return i3.forEach(function(r3, i4) {
-                        var o3 = t2.total - 1 - (e2 * (n3 - 1) + i4);
-                        o3 >= s2 && o3 <= a2 && (c3[o3 - s2] = r3);
+                      return o3.forEach(function(r3, o4) {
+                        var c4 = 1 === n3 ? 0 : i2 + e2 * (n3 - 2), u3 = t2.total - 1 - (c4 + o4);
+                        u3 >= s2 && u3 <= a2 && (l[u3 - s2] = r3);
                       }), [2];
                   }
                 });
-              }, "u"), l = this, h = i2, p.label = 1;
+              }, "h"), p = this, f = c3, d.label = 1;
             case 1:
-              return h <= o2 ? [5, u2(h)] : [3, 4];
+              return f <= u2 ? [5, h(f)] : [3, 4];
             case 2:
-              p.sent(), p.label = 3;
+              d.sent(), d.label = 3;
             case 3:
-              return h++, [3, 1];
+              return f++, [3, 1];
             case 4:
-              return [2, c3.filter(function(t3) {
-                return t3;
-              })];
+              if (l.length !== a2 - s2 + 1 || Array.from({ length: a2 - s2 + 1 }, function(t3, e3) {
+                return l[e3];
+              }).some(function(t3) {
+                return !t3;
+              })) throw new Error("Incomplete Ranobes chapter page");
+              return [2, l];
           }
         });
       });
@@ -25734,39 +25740,41 @@ var LNReaderPlugin = (() => {
       });
     }, c2.prototype.buildToc = function(t2, n2) {
       return e(this, void 0, void 0, function() {
-        var e2, s2, a2, i2, o2;
+        var e2, s2, a2, i2, o2, c3;
         return r(this, function(r2) {
           switch (r2.label) {
             case 0:
               return [4, this.fetchChapterList(n2, 1)];
             case 1:
-              return e2 = r2.sent(), s2 = e2.pagesCount > 1 ? e2.chapters.length : 25, e2.pagesCount > 1 ? [4, this.fetchChapterList(n2, e2.pagesCount)] : [3, 3];
+              return e2 = r2.sent(), s2 = 25, void 0 !== (a2 = e2.totalCount) ? [3, 5] : e2.pagesCount > 1 ? [4, this.fetchChapterList(n2, e2.pagesCount)] : [3, 3];
             case 2:
-              return i2 = r2.sent().chapters.length, [3, 4];
+              return o2 = r2.sent().chapters.length, [3, 4];
             case 3:
-              i2 = e2.chapters.length, r2.label = 4;
+              o2 = e2.chapters.length, r2.label = 4;
             case 4:
-              return a2 = i2, o2 = { novelPath: t2, chaptersPath: n2, pageSize: s2, total: s2 * (e2.pagesCount - 1) + a2, newest: e2.chapters }, this.tocCache[t2] = o2, [2, o2];
+              i2 = o2, a2 = e2.pagesCount > 1 ? e2.chapters.length + 25 * Math.max(0, e2.pagesCount - 2) + i2 : e2.chapters.length, r2.label = 5;
+            case 5:
+              return c3 = { novelPath: t2, chaptersPath: n2, pageSize: s2, total: a2, newest: e2.chapters }, this.tocCache[t2] = c3, [2, c3];
           }
         });
       });
-    }, c2.prototype.fetchChapterList = function(t2, a2) {
+    }, c2.prototype.fetchChapterList = function(t2, i2) {
       return e(this, void 0, void 0, function() {
-        var e2, i2, o2, c3, u2, l, h, p, f, v, d, g, m, b;
+        var e2, o2, c3, u2, l, h, p, f, d, v, g, m, b, w, y, S, I;
         return r(this, function(r2) {
           switch (r2.label) {
             case 0:
-              return [4, this.safeFecth(this.site + t2 + "/page/" + a2)];
+              return [4, this.safeFecth(this.site + t2 + "/page/" + i2)];
             case 1:
-              return e2 = r2.sent(), i2 = this.site, o2 = false, c3 = false, u2 = false, l = false, h = [], p = {}, f = this.parseDate, v = { pages_count: "", chapters: [] }, (d = new s.Parser({ onopentag: /* @__PURE__ */ __name(function(t3, e3) {
-                "div" === t3 && "cat_block cat_line" === e3.class && (c3 = true), c3 && "a" === t3 && e3.title && e3.href && (p.name = e3.title, p.path = e3.href.replace(i2, "")), "span" === t3 && "grey small" === e3.class && (u2 = true), "small" === t3 && u2 && (l = true);
+              return e2 = r2.sent(), o2 = this.site, c3 = false, u2 = false, l = false, h = false, p = [], f = {}, d = this.parseDate, v = { chapters: [] }, (g = (0, a.load)(e2)("#chapters-data").text().trim()) && (v = JSON.parse(g)), (m = new s.Parser({ onopentag: /* @__PURE__ */ __name(function(t3, e3) {
+                "div" === t3 && "cat_block cat_line" === e3.class && (u2 = true), u2 && "a" === t3 && e3.title && e3.href && (f.name = e3.title, f.path = e3.href.replace(o2, "")), "span" === t3 && "grey small" === e3.class && (l = true), "small" === t3 && l && (h = true);
               }, "onopentag"), ontext: /* @__PURE__ */ __name(function(t3) {
-                l && (p.releaseTime = f(t3.trim())), o2 && t3.includes("window.__DATA__ =") && (v = JSON.parse(t3.replace("window.__DATA__ =", "")));
+                h && (f.releaseTime = d(t3.trim())), c3 && !g && t3.includes("window.__DATA__ =") && (v = JSON.parse(t3.replace("window.__DATA__ =", "")));
               }, "ontext"), onclosetag: /* @__PURE__ */ __name(function(t3) {
-                "a" === t3 && p.name && (h.push(p), p = {}), "div" === t3 && (c3 = false), "span" === t3 && (u2 = false), "small" === t3 && (l = false), "main" === t3 && (o2 = true), "script" === t3 && (o2 = false);
-              }, "onclosetag") })).write(e2), d.end(), (null === (b = v.chapters) || void 0 === b ? void 0 : b.length) && (h = this.parseChapters(v).reverse()), g = e2.split(t2 + "/page/").slice(1).map(function(t3) {
+                "a" === t3 && f.name && (p.push(f), f = {}), "div" === t3 && (u2 = false), "span" === t3 && (l = false), "small" === t3 && (h = false), "main" === t3 && (c3 = true), "script" === t3 && (c3 = false);
+              }, "onclosetag") })).write(e2), m.end(), (null === (I = v.chapters) || void 0 === I ? void 0 : I.length) && (p = this.parseChapters(v).reverse()), b = e2.split(t2 + "/page/").slice(1).map(function(t3) {
                 return parseInt(t3, 10) || 1;
-              }), m = Math.max.apply(Math, n([parseInt(v.pages_count, 10) || 1, a2], g, false)), [2, { chapters: h, pagesCount: m }];
+              }), w = Math.max.apply(Math, n([Number(v.pages_count) || 1, i2], b, false)), y = Number(v.count_all), S = Number.isSafeInteger(y) && y > 0 ? y : void 0, [2, { chapters: p, pagesCount: w, totalCount: S }];
           }
         });
       });

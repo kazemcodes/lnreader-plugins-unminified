@@ -1133,17 +1133,17 @@ var LNReaderPlugin = (() => {
         throw new TypeError('The "buf1", "buf2" arguments must be one of type Buffer or Uint8Array');
       }
       if (a2 === b) return 0;
-      let x2 = a2.length;
-      let y = b.length;
-      for (let i2 = 0, len = Math.min(x2, y); i2 < len; ++i2) {
+      let x = a2.length;
+      let y2 = b.length;
+      for (let i2 = 0, len = Math.min(x, y2); i2 < len; ++i2) {
         if (a2[i2] !== b[i2]) {
-          x2 = a2[i2];
-          y = b[i2];
+          x = a2[i2];
+          y2 = b[i2];
           break;
         }
       }
-      if (x2 < y) return -1;
-      if (y < x2) return 1;
+      if (x < y2) return -1;
+      if (y2 < x) return 1;
       return 0;
     }, "compare");
     Buffer3.isEncoding = /* @__PURE__ */ __name(function isEncoding(encoding) {
@@ -1387,20 +1387,20 @@ var LNReaderPlugin = (() => {
       thisStart >>>= 0;
       thisEnd >>>= 0;
       if (this === target) return 0;
-      let x2 = thisEnd - thisStart;
-      let y = end - start;
-      const len = Math.min(x2, y);
+      let x = thisEnd - thisStart;
+      let y2 = end - start;
+      const len = Math.min(x, y2);
       const thisCopy = this.slice(thisStart, thisEnd);
       const targetCopy = target.slice(start, end);
       for (let i2 = 0; i2 < len; ++i2) {
         if (thisCopy[i2] !== targetCopy[i2]) {
-          x2 = thisCopy[i2];
-          y = targetCopy[i2];
+          x = thisCopy[i2];
+          y2 = targetCopy[i2];
           break;
         }
       }
-      if (x2 < y) return -1;
-      if (y < x2) return 1;
+      if (x < y2) return -1;
+      if (y2 < x) return 1;
       return 0;
     }, "compare");
     function bidirectionalIndexOf(buffer, val, byteOffset, encoding, dir) {
@@ -9471,27 +9471,27 @@ var LNReaderPlugin = (() => {
   init_process2();
   var e = function(e2, t2, r2, n2) {
     return new (r2 || (r2 = Promise))(function(a2, s2) {
-      function o2(e3) {
+      function u2(e3) {
         try {
           i2(n2.next(e3));
         } catch (e4) {
           s2(e4);
         }
       }
-      __name(o2, "o");
-      function u2(e3) {
+      __name(u2, "u");
+      function o2(e3) {
         try {
           i2(n2.throw(e3));
         } catch (e4) {
           s2(e4);
         }
       }
-      __name(u2, "u");
+      __name(o2, "o");
       function i2(e3) {
         var t3;
         e3.done ? a2(e3.value) : (t3 = e3.value, t3 instanceof r2 ? t3 : new r2(function(e4) {
           e4(t3);
-        })).then(o2, u2);
+        })).then(u2, o2);
       }
       __name(i2, "i");
       i2((n2 = n2.apply(e2, t2 || [])).next());
@@ -9500,61 +9500,61 @@ var LNReaderPlugin = (() => {
     var r2, n2, a2, s2 = { label: 0, sent: /* @__PURE__ */ __name(function() {
       if (1 & a2[0]) throw a2[1];
       return a2[1];
-    }, "sent"), trys: [], ops: [] }, o2 = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
-    return o2.next = u2(0), o2.throw = u2(1), o2.return = u2(2), "function" == typeof Symbol && (o2[Symbol.iterator] = function() {
+    }, "sent"), trys: [], ops: [] }, u2 = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
+    return u2.next = o2(0), u2.throw = o2(1), u2.return = o2(2), "function" == typeof Symbol && (u2[Symbol.iterator] = function() {
       return this;
-    }), o2;
-    function u2(u3) {
+    }), u2;
+    function o2(o3) {
       return function(i2) {
-        return function(u4) {
+        return function(o4) {
           if (r2) throw new TypeError("Generator is already executing.");
-          for (; o2 && (o2 = 0, u4[0] && (s2 = 0)), s2; ) try {
-            if (r2 = 1, n2 && (a2 = 2 & u4[0] ? n2.return : u4[0] ? n2.throw || ((a2 = n2.return) && a2.call(n2), 0) : n2.next) && !(a2 = a2.call(n2, u4[1])).done) return a2;
-            switch (n2 = 0, a2 && (u4 = [2 & u4[0], a2.value]), u4[0]) {
+          for (; u2 && (u2 = 0, o4[0] && (s2 = 0)), s2; ) try {
+            if (r2 = 1, n2 && (a2 = 2 & o4[0] ? n2.return : o4[0] ? n2.throw || ((a2 = n2.return) && a2.call(n2), 0) : n2.next) && !(a2 = a2.call(n2, o4[1])).done) return a2;
+            switch (n2 = 0, a2 && (o4 = [2 & o4[0], a2.value]), o4[0]) {
               case 0:
               case 1:
-                a2 = u4;
+                a2 = o4;
                 break;
               case 4:
-                return s2.label++, { value: u4[1], done: false };
+                return s2.label++, { value: o4[1], done: false };
               case 5:
-                s2.label++, n2 = u4[1], u4 = [0];
+                s2.label++, n2 = o4[1], o4 = [0];
                 continue;
               case 7:
-                u4 = s2.ops.pop(), s2.trys.pop();
+                o4 = s2.ops.pop(), s2.trys.pop();
                 continue;
               default:
-                if (!(a2 = s2.trys, (a2 = a2.length > 0 && a2[a2.length - 1]) || 6 !== u4[0] && 2 !== u4[0])) {
+                if (!(a2 = s2.trys, (a2 = a2.length > 0 && a2[a2.length - 1]) || 6 !== o4[0] && 2 !== o4[0])) {
                   s2 = 0;
                   continue;
                 }
-                if (3 === u4[0] && (!a2 || u4[1] > a2[0] && u4[1] < a2[3])) {
-                  s2.label = u4[1];
+                if (3 === o4[0] && (!a2 || o4[1] > a2[0] && o4[1] < a2[3])) {
+                  s2.label = o4[1];
                   break;
                 }
-                if (6 === u4[0] && s2.label < a2[1]) {
-                  s2.label = a2[1], a2 = u4;
+                if (6 === o4[0] && s2.label < a2[1]) {
+                  s2.label = a2[1], a2 = o4;
                   break;
                 }
                 if (a2 && s2.label < a2[2]) {
-                  s2.label = a2[2], s2.ops.push(u4);
+                  s2.label = a2[2], s2.ops.push(o4);
                   break;
                 }
                 a2[2] && s2.ops.pop(), s2.trys.pop();
                 continue;
             }
-            u4 = t2.call(e2, s2);
+            o4 = t2.call(e2, s2);
           } catch (e3) {
-            u4 = [6, e3], n2 = 0;
+            o4 = [6, e3], n2 = 0;
           } finally {
             r2 = a2 = 0;
           }
-          if (5 & u4[0]) throw u4[1];
-          return { value: u4[0] ? u4[1] : void 0, done: true };
-        }([u3, i2]);
+          if (5 & o4[0]) throw o4[1];
+          return { value: o4[0] ? o4[1] : void 0, done: true };
+        }([o3, i2]);
       };
     }
-    __name(u2, "u");
+    __name(o2, "o");
   };
   Object.defineProperty(exports, "__esModule", { value: true });
   var r = (init_fetch2(), __toCommonJS(fetch_exports)), n = (init_novelStatus(), __toCommonJS(novelStatus_exports)), a = '((?:[^"\\\\]|\\\\.)*)';
@@ -9566,7 +9566,7 @@ var LNReaderPlugin = (() => {
     }
   }
   __name(s, "s");
-  function o(e2) {
+  function u(e2) {
     if (e2.length > 1e7) throw new Error("Page too large to parse safely");
     for (var t2, r2 = /self\.__next_f\.push\(\[1,"([\s\S]*?)"\]\)\s*;?\s*<\/script>/g, n2 = ""; null !== (t2 = r2.exec(e2)); ) try {
       n2 += JSON.parse('"' + t2[1] + '"');
@@ -9574,12 +9574,12 @@ var LNReaderPlugin = (() => {
     }
     return n2;
   }
-  __name(o, "o");
-  function u(e2) {
+  __name(u, "u");
+  function o(e2) {
     return '"slug":"' + e2 + '","title":"' + a + '","author":"' + a + '","genres":(\\[[^\\]]*\\]),"glyph":"[^"]*","cover":\\[[^\\]]*\\],"coverUrl":"([^"]*)","chapters":(\\d+),"status":"([^"]*)"';
   }
-  __name(u, "u");
-  var i = new RegExp(u("([a-z0-9-]+)"), "g");
+  __name(o, "o");
+  var i = new RegExp(o("([a-z0-9-]+)"), "g");
   function l(e2) {
     var t2, r2 = [], n2 = /* @__PURE__ */ new Set();
     for (i.lastIndex = 0; null !== (t2 = i.exec(e2)); ) if (!n2.has(t2[1])) {
@@ -9599,8 +9599,8 @@ var LNReaderPlugin = (() => {
   function v(e2, t2, r2) {
     var n2, a2 = { name: r2, author: "", genres: [], status: "", cover: "", summary: "", chapters: [] };
     (n2 = p.exec(t2)) && (a2.name = s(n2[1])), (n2 = h.exec(t2)) && (a2.author = s(n2[1]));
-    var o2, i2 = function(e3, t3) {
-      var r3 = new RegExp(u(t3.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).exec(e3);
+    var u2, i2 = function(e3, t3) {
+      var r3 = new RegExp(o(t3.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).exec(e3);
       if (!r3) return null;
       var n3 = [];
       try {
@@ -9615,34 +9615,34 @@ var LNReaderPlugin = (() => {
       if (l2 >= 0) {
         var v2 = /"children":\["#","([^"]*)"\]/g;
         v2.lastIndex = l2;
-        for (var d2 = void 0, g2 = 0; null !== (d2 = v2.exec(t2)) && d2.index < l2 + 6e3 && g2 < 40; ) a2.genres.push(d2[1]), g2++;
+        for (var g2 = void 0, d2 = 0; null !== (g2 = v2.exec(t2)) && g2.index < l2 + 6e3 && d2 < 40; ) a2.genres.push(g2[1]), d2++;
       }
     }
-    i2 && (!a2.author && i2.author && (a2.author = i2.author), !a2.status && i2.status && (a2.status = i2.status), !a2.cover && i2.coverUrl && (a2.cover = i2.coverUrl), a2.name === r2 && i2.title && (a2.name = i2.title)), (n2 = /"className":"chip"[\s\S]{0,150}?"children":"(Ongoing|Completed|Hiatus|Dropped|On Hiatus|Cancelled)"/.exec(t2)) && (a2.status = n2[1]), (n2 = /"src":"(https:\/\/[^"]*?supabase[^"]*?covers[^"]*?)"/.exec(t2)) && (a2.cover = n2[1]), (n2 = /<meta name="description" content="([\s\S]*?)"/.exec(e2)) && (a2.summary = (o2 = n2[1], o2.replace(/&(amp|quot|#39|apos|lt|gt);/g, function(e3, t3) {
+    i2 && (!a2.author && i2.author && (a2.author = i2.author), !a2.status && i2.status && (a2.status = i2.status), !a2.cover && i2.coverUrl && (a2.cover = i2.coverUrl), a2.name === r2 && i2.title && (a2.name = i2.title)), (n2 = /"className":"chip"[\s\S]{0,150}?"children":"(Ongoing|Completed|Hiatus|Dropped|On Hiatus|Cancelled)"/.exec(t2)) && (a2.status = n2[1]), (n2 = /"src":"(https:\/\/[^"]*?supabase[^"]*?covers[^"]*?)"/.exec(t2)) && (a2.cover = n2[1]), (n2 = /<meta name="description" content="([\s\S]*?)"/.exec(e2)) && (a2.summary = (u2 = n2[1], u2.replace(/&(amp|quot|#39|apos|lt|gt);/g, function(e3, t3) {
       var r3;
       return null !== (r3 = c[t3]) && void 0 !== r3 ? r3 : e3;
     })).replace(/\\n/g, "\n"));
-    var m2, x2 = /* @__PURE__ */ new Set();
+    var m2, y2 = /* @__PURE__ */ new Set();
     for (f.lastIndex = 0; null !== (m2 = f.exec(t2)); ) {
-      var b = parseFloat(m2[1]);
-      x2.has(b) || (x2.add(b), a2.chapters.push({ number: b, title: s(m2[2]), publishedAt: m2[3], tier: m2[5] }));
+      var x = parseFloat(m2[1]);
+      y2.has(x) || (y2.add(x), a2.chapters.push({ number: x, title: s(m2[2]), publishedAt: m2[3], tier: m2[5] }));
     }
     return a2.chapters.sort(function(e3, t3) {
       return e3.number - t3.number;
     }), a2;
   }
   __name(v, "v");
-  var d = /"body":\[\"([\s\S]*?)\"\],\"translatorNotes\"/;
-  var g = 2e5;
+  var g = /"body":(\[\{[\s\S]*?\}\]),"translatorNotes"/;
+  var d = 2e5;
   function m(e2, t2) {
     var r2 = '"initial":"' + t2.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"', n2 = e2.indexOf(r2), a2 = e2;
     if (n2 >= 0) {
       var s2 = e2.indexOf('"initial":"', n2 + r2.length);
-      (s2 < 0 || s2 > n2 + g) && (s2 = Math.min(e2.length, n2 + g)), a2 = e2.slice(n2, s2);
+      (s2 < 0 || s2 > n2 + d) && (s2 = Math.min(e2.length, n2 + d)), a2 = e2.slice(n2, s2);
     }
-    var o2 = 1 / 0, u2 = /\[(\d+)," ","result/.exec(a2.slice(0, 2e3));
-    u2 && (o2 = parseInt(u2[1], 10));
-    for (var i2, c2 = /"href":"\/novel\/([a-z0-9-]+)"/g, p2 = [], h2 = /* @__PURE__ */ new Set(); null !== (i2 = c2.exec(a2)) && p2.length < o2; ) h2.has(i2[1]) || (h2.add(i2[1]), p2.push(i2[1]));
+    var u2 = 1 / 0, o2 = /\[(\d+)," ","result/.exec(a2.slice(0, 2e3));
+    o2 && (u2 = parseInt(o2[1], 10));
+    for (var i2, c2 = /"href":"\/novel\/([a-z0-9-]+)"/g, p2 = [], h2 = /* @__PURE__ */ new Set(); null !== (i2 = c2.exec(a2)) && p2.length < u2; ) h2.has(i2[1]) || (h2.add(i2[1]), p2.push(i2[1]));
     var f2 = new Map(l(e2).map(function(e3) {
       return [e3.slug, e3];
     }));
@@ -9653,10 +9653,10 @@ var LNReaderPlugin = (() => {
     });
   }
   __name(m, "m");
-  var x = function() {
+  var y = function() {
     function a2() {
       var e2 = this;
-      this.id = "nightjarreads", this.name = "Nightjar Reads", this.icon = "src/en/nightjarreads/icon.png", this.site = "https://nightjarreads.com", this.version = "1.0.0", this.resolveUrl = function(t2) {
+      this.id = "nightjarreads", this.name = "Nightjar Reads", this.icon = "src/en/nightjarreads/icon.png", this.site = "https://nightjarreads.com", this.version = "1.0.1", this.resolveUrl = function(t2) {
         return e2.site + t2;
       };
     }
@@ -9668,7 +9668,7 @@ var LNReaderPlugin = (() => {
             case 0:
               return n2 > 1 ? [2, []] : [4, (0, r.fetchText)(this.site + "/browse?sort=popular")];
             case 1:
-              return [2, l(o(e2.sent())).map(function(e3) {
+              return [2, l(u(e2.sent())).map(function(e3) {
                 return { name: e3.title, path: "/novel/" + e3.slug, cover: e3.coverUrl };
               })];
           }
@@ -9676,13 +9676,13 @@ var LNReaderPlugin = (() => {
       });
     }, a2.prototype.parseNovel = function(a3) {
       return e(this, void 0, void 0, function() {
-        var e2, s2, u2, i2, l2;
+        var e2, s2, o2, i2, l2;
         return t(this, function(t2) {
           switch (t2.label) {
             case 0:
               return e2 = a3.split("/").filter(Boolean).pop() || "", [4, (0, r.fetchText)(this.site + a3)];
             case 1:
-              return s2 = t2.sent(), u2 = v(s2, o(s2), e2), i2 = n.NovelStatus.Unknown, "Ongoing" === u2.status ? i2 = n.NovelStatus.Ongoing : "Completed" === u2.status ? i2 = n.NovelStatus.Completed : "On Hiatus" === u2.status || "Hiatus" === u2.status ? i2 = n.NovelStatus.OnHiatus : "Cancelled" !== u2.status && "Dropped" !== u2.status || (i2 = n.NovelStatus.Cancelled), l2 = { path: a3, name: u2.name, status: i2 }, u2.cover && (l2.cover = u2.cover), u2.author && (l2.author = u2.author), u2.genres.length && (l2.genres = u2.genres.join(", ")), u2.summary && (l2.summary = u2.summary), l2.chapters = u2.chapters.map(function(t3) {
+              return s2 = t2.sent(), o2 = v(s2, u(s2), e2), i2 = n.NovelStatus.Unknown, "Ongoing" === o2.status ? i2 = n.NovelStatus.Ongoing : "Completed" === o2.status ? i2 = n.NovelStatus.Completed : "On Hiatus" === o2.status || "Hiatus" === o2.status ? i2 = n.NovelStatus.OnHiatus : "Cancelled" !== o2.status && "Dropped" !== o2.status || (i2 = n.NovelStatus.Cancelled), l2 = { path: a3, name: o2.name, status: i2 }, o2.cover && (l2.cover = o2.cover), o2.author && (l2.author = o2.author), o2.genres.length && (l2.genres = o2.genres.join(", ")), o2.summary && (l2.summary = o2.summary), l2.chapters = o2.chapters.map(function(t3) {
                 return { name: "Chapter " + t3.number + ": " + t3.title, path: "/novel/" + e2 + "/" + t3.number, releaseTime: t3.publishedAt, chapterNumber: t3.number };
               }), [2, l2];
           }
@@ -9697,18 +9697,30 @@ var LNReaderPlugin = (() => {
               return [4, (0, r.fetchText)(this.site + n2)];
             case 1:
               return e2 = t2.sent(), null === (a3 = function(e3) {
-                var t3, r2 = d.exec(e3);
+                var t3, r2 = g.exec(e3);
                 if (function(e4, t4) {
                   var r3 = t4 ? t4.index + t4[0].length : e4.indexOf('"body":');
-                  return !(r3 < 0) && /"locked":true/.test(e4.slice(r3, r3 + 400));
+                  if (r3 < 0) return false;
+                  var n4 = /"locked":(true|false)/.exec(e4.slice(r3, r3 + 400));
+                  return null !== n4 && "true" === n4[1];
                 }(e3, r2)) return "<p><strong>This chapter is locked on Nightjar Reads.</strong></p><p>It is a premium chapter \u2014 unlock it on nightjarreads.com to read it here.</p>";
                 if (!r2) return null;
                 try {
-                  t3 = JSON.parse('["' + r2[1] + '"]');
+                  t3 = JSON.parse(r2[1]);
                 } catch (e4) {
                   return null;
                 }
                 if (!Array.isArray(t3)) return null;
+                if (t3 = t3.map(function(e4) {
+                  var t4 = e4 && "object" == typeof e4 && "lines" in e4 ? e4.lines : null;
+                  return Array.isArray(t4) ? t4.filter(function(e5) {
+                    return "string" == typeof e5;
+                  }).map(function(e5) {
+                    return e5.trim();
+                  }).filter(function(e5) {
+                    return e5.length > 0;
+                  }).join("\n") : null;
+                }), !Array.isArray(t3)) return null;
                 var n3 = t3.filter(function(e4) {
                   return "string" == typeof e4;
                 }).map(function(e4) {
@@ -9717,9 +9729,10 @@ var LNReaderPlugin = (() => {
                   return e4.length > 0 && !/Advance chapters at Nightjar Reads/.test(e4);
                 });
                 return 0 === n3.length ? null : n3.map(function(e4) {
-                  return "<p>" + e4.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</p>";
+                  return "<p>" + (t4 = e4, t4.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")).replace(/\n/g, "<br>") + "</p>";
+                  var t4;
                 }).join("\n");
-              }(o(e2))) ? [2, "<p><strong>Could not load this chapter.</strong></p><p>It may be locked or temporarily unavailable on Nightjar Reads.</p>"] : [2, a3];
+              }(u(e2))) ? [2, "<p><strong>Could not load this chapter.</strong></p><p>It may be locked or temporarily unavailable on Nightjar Reads.</p>"] : [2, a3];
           }
         });
       });
@@ -9731,7 +9744,7 @@ var LNReaderPlugin = (() => {
             case 0:
               return a3 > 1 ? [2, []] : [4, (0, r.fetchText)(this.site + "/search?q=" + encodeURIComponent(n2))];
             case 1:
-              return e2 = t2.sent(), [2, m(o(e2), n2).map(function(e3) {
+              return e2 = t2.sent(), [2, m(u(e2), n2).map(function(e3) {
                 return { name: e3.title, path: "/novel/" + e3.slug, cover: e3.coverUrl };
               })];
           }
@@ -9739,7 +9752,7 @@ var LNReaderPlugin = (() => {
       });
     }, a2;
   }();
-  exports.default = new x();
+  exports.default = new y();
 })();
 
 if (typeof module !== "undefined" && module.exports) { module.exports = this; }

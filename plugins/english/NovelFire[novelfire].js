@@ -25510,6 +25510,9 @@ var LNReaderPlugin = (() => {
   });
 
   // src/lib/pluginError.ts
+  function isAppStoreRedirect(url) {
+    return Boolean(url && APP_STORE_URL_REGEX.test(url));
+  }
   function getHostnameBase(url) {
     const match = url.match(/^https?:\/\/([^/?#]+)/i);
     const host = (match ? match[1] : "").toLowerCase().replace(/^www\./, "");
@@ -25556,6 +25559,9 @@ var LNReaderPlugin = (() => {
     throw httpError(response.status, options?.message, response.url || void 0);
   }
   function isChallengeHtml(html3, requestUrl, responseUrl) {
+    if (isAppStoreRedirect(responseUrl)) {
+      return false;
+    }
     if (requestUrl && responseUrl) {
       const reqHost = getHostnameBase(requestUrl);
       const resHost = getHostnameBase(responseUrl);
@@ -25569,6 +25575,12 @@ var LNReaderPlugin = (() => {
     return CHALLENGE_TITLES.indexOf(title2) !== -1 || /\bcloudflare\b/i.test(title2);
   }
   function assertNoChallenge(html3, requestUrl, responseUrl, message) {
+    if (isAppStoreRedirect(responseUrl)) {
+      throw createPluginError(PluginError.InvalidResponse, {
+        message: message || "Site redirected to an app store; content is unavailable on the web.",
+        url: responseUrl
+      });
+    }
     if (isChallengeHtml(html3, requestUrl, responseUrl)) {
       throw createPluginError(PluginError.Captcha, {
         status: 403,
@@ -25582,7 +25594,7 @@ var LNReaderPlugin = (() => {
     const code = error.code;
     return typeof code === "string" && PLUGIN_ERROR_CODES.indexOf(code) !== -1;
   }
-  var PLUGIN_ERROR_CODES, STATUS_TO_CODE, CHALLENGE_TITLES;
+  var PLUGIN_ERROR_CODES, STATUS_TO_CODE, CHALLENGE_TITLES, APP_STORE_URL_REGEX;
   var init_pluginError = __esm({
     "src/lib/pluginError.ts"() {
       "use strict";
@@ -25609,6 +25621,8 @@ var LNReaderPlugin = (() => {
         "redirecting...",
         "attention required! | cloudflare"
       ];
+      APP_STORE_URL_REGEX = /^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;
+      __name(isAppStoreRedirect, "isAppStoreRedirect");
       __name(getHostnameBase, "getHostnameBase");
       __name(createPluginError, "createPluginError");
       __name(httpError, "httpError");
@@ -25646,12 +25660,13 @@ var LNReaderPlugin = (() => {
   init_process2();
   var e, t = function() {
     var e2 = {};
-    Object.defineProperty(e2, "__esModule", { value: true }), e2.PluginError = e2.NovelStatus = void 0, e2.createPluginError = l2, e2.httpError = o2, e2.checkResponse = function(e3, t3) {
+    Object.defineProperty(e2, "__esModule", { value: true }), e2.PluginError = e2.NovelStatus = void 0, e2.createPluginError = i2, e2.httpError = s2, e2.checkResponse = function(e3, t3) {
       if (e3.ok || (null == t3 ? void 0 : t3.search) && 404 === e3.status) return e3;
-      if (404 === e3.status && (null == t3 ? void 0 : t3.notFoundCode)) throw l2(t3.notFoundCode, { status: e3.status, message: t3.message, url: e3.url || void 0 });
-      throw o2(e3.status, null == t3 ? void 0 : t3.message, e3.url || void 0);
-    }, e2.isChallengeHtml = i2, e2.assertNoChallenge = function(t3, r3, a3, n3) {
-      if (i2(t3, r3, a3)) throw l2(e2.PluginError.Captcha, { status: 403, message: n3, url: a3 || r3 });
+      if (404 === e3.status && (null == t3 ? void 0 : t3.notFoundCode)) throw i2(t3.notFoundCode, { status: e3.status, message: t3.message, url: e3.url || void 0 });
+      throw s2(e3.status, null == t3 ? void 0 : t3.message, e3.url || void 0);
+    }, e2.isChallengeHtml = u2, e2.assertNoChallenge = function(t3, r3, a3, n3) {
+      if (l2(a3)) throw i2(e2.PluginError.InvalidResponse, { message: n3 || "Site redirected to an app store; content is unavailable on the web.", url: a3 });
+      if (u2(t3, r3, a3)) throw i2(e2.PluginError.Captcha, { status: 403, message: n3, url: a3 || r3 });
     }, e2.isPluginError = function(e3) {
       if (!(e3 instanceof Error)) return false;
       var r3 = e3.code;
@@ -25659,33 +25674,38 @@ var LNReaderPlugin = (() => {
     }, e2.NovelStatus = { Unknown: "Unknown", Ongoing: "Ongoing", Completed: "Completed", Licensed: "Licensed", PublishingFinished: "Publishing Finished", Cancelled: "Cancelled", OnHiatus: "On Hiatus", STUB: "STUB", Inactive: "Inactive" }, e2.PluginError = { Captcha: "Captcha error, please open in webview", Cloudflare: "Cloudflare is blocking requests. Try again later.", RateLimited: "Too many requests (429). Please try again later.", NotFound: "Content not found (404), it may have been removed from this source.", NovelNotFound: "Novel not found (404), it may have been removed from this source.", ChapterNotFound: "Chapter not found (404), it may have been removed from this source.", AuthRequired: "Authentication required. Please log in via WebView.", EmptyContent: "No readable content was found.", InvalidResponse: "Invalid response from source.", NetworkError: "Could not reach site, please try to open in webview." };
     var t2 = Object.keys(e2.PluginError).map(function(t3) {
       return e2.PluginError[t3];
-    }), r2 = { 401: e2.PluginError.AuthRequired, 403: e2.PluginError.Cloudflare, 404: e2.PluginError.NotFound, 429: e2.PluginError.RateLimited, 503: e2.PluginError.Cloudflare }, a2 = ["bot verification", "you are being redirected...", "un instant...", "one moment...", "just a moment...", "redirecting...", "attention required! | cloudflare"];
-    function n2(e3) {
+    }), r2 = { 401: e2.PluginError.AuthRequired, 403: e2.PluginError.Cloudflare, 404: e2.PluginError.NotFound, 429: e2.PluginError.RateLimited, 503: e2.PluginError.Cloudflare }, a2 = ["bot verification", "you are being redirected...", "un instant...", "one moment...", "just a moment...", "redirecting...", "attention required! | cloudflare"], n2 = /^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;
+    function l2(e3) {
+      return Boolean(e3 && n2.test(e3));
+    }
+    __name(l2, "l");
+    function o2(e3) {
       var t3 = e3.match(/^https?:\/\/([^/?#]+)/i), r3 = (t3 ? t3[1] : "").toLowerCase().replace(/^www\./, "");
       if (!r3) return "";
       var a3 = r3.split(".");
       return a3.length > 1 && a3.pop(), a3.join(".");
     }
-    __name(n2, "n");
-    function l2(e3, t3) {
+    __name(o2, "o");
+    function i2(e3, t3) {
       var r3 = (null == t3 ? void 0 : t3.message) || e3, a3 = new Error(r3);
       return a3.name = "PluginError", a3.code = e3, void 0 !== (null == t3 ? void 0 : t3.status) && (a3.status = t3.status), (null == t3 ? void 0 : t3.url) && (a3.url = t3.url), a3;
     }
-    __name(l2, "l");
-    function o2(t3, a3, n3) {
-      var o3, i3 = null !== (o3 = r2[t3]) && void 0 !== o3 ? o3 : e2.PluginError.NetworkError, s2 = i3 === e2.PluginError.NetworkError && t3 ? "Could not reach site (".concat(t3, "), please try to open in webview.") : i3;
-      return l2(i3, { status: t3, message: a3 || s2, url: n3 });
-    }
-    __name(o2, "o");
-    function i2(e3, t3, r3) {
-      if (t3 && r3) {
-        var l3 = n2(t3), o3 = n2(r3);
-        if (l3 && o3 && l3 !== o3) return true;
-      }
-      var i3 = e3.match(/<title[^>]*>([^<]*)<\/title>/i), s2 = i3 ? i3[1].trim().toLowerCase() : "";
-      return !!s2 && (-1 !== a2.indexOf(s2) || /\bcloudflare\b/i.test(s2));
-    }
     __name(i2, "i");
+    function s2(t3, a3, n3) {
+      var l3, o3 = null !== (l3 = r2[t3]) && void 0 !== l3 ? l3 : e2.PluginError.NetworkError, s3 = o3 === e2.PluginError.NetworkError && t3 ? "Could not reach site (".concat(t3, "), please try to open in webview.") : o3;
+      return i2(o3, { status: t3, message: a3 || s3, url: n3 });
+    }
+    __name(s2, "s");
+    function u2(e3, t3, r3) {
+      if (l2(r3)) return false;
+      if (t3 && r3) {
+        var n3 = o2(t3), i3 = o2(r3);
+        if (n3 && i3 && n3 !== i3) return true;
+      }
+      var s3 = e3.match(/<title[^>]*>([^<]*)<\/title>/i), u3 = s3 ? s3[1].trim().toLowerCase() : "";
+      return !!u3 && (-1 !== a2.indexOf(u3) || /\bcloudflare\b/i.test(u3));
+    }
+    __name(u2, "u");
     return e2;
   }(), r = (e = /* @__PURE__ */ __name(function(t2, r2) {
     return e = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(e2, t3) {

@@ -9720,7 +9720,7 @@ var LNReaderPlugin = (() => {
   var B = function() {
     function e2() {
       var t2 = this;
-      this.id = "boonnovel", this.name = "BoonNovel", this.icon = "src/en/boonnovel/icon.png", this.site = "https://reader.boondollars.com", this.version = "1.0.0", this.resolveUrl = function(r2) {
+      this.id = "boonnovel", this.name = "BoonNovel", this.icon = "src/en/boonnovel/icon.png", this.site = "https://reader.boondollars.com", this.version = "1.0.1", this.resolveUrl = function(r2) {
         if (/^https?:\/\//i.test(r2)) return r2;
         if (0 === r2.indexOf("//")) return "https:" + r2;
         try {
@@ -9772,7 +9772,7 @@ var LNReaderPlugin = (() => {
             case 1:
               return i2 = s2.apply(void 0, [r2.sent()]), u2 = v, [4, a("".concat(n, "/api/public/books/").concat(t2, "/chapters"), "Failed to load chapter list")];
             case 2:
-              return c2 = u2.apply(void 0, [r2.sent()]), l2 = { path: e3, name: i2.title, author: i2.author ? i2.author : void 0, summary: i2.description ? i2.description : void 0, status: (p2 = i2.status, "ongoing" === p2 || "ongoing-trial" === p2 ? o.NovelStatus.Ongoing : "completed" === p2 ? o.NovelStatus.Completed : "dropped" === p2 ? o.NovelStatus.Cancelled : "hiatus" === p2 ? o.NovelStatus.OnHiatus : o.NovelStatus.Unknown), genres: i2.tags.length ? i2.tags.join(", ") : void 0, chapters: E(c2, t2) }, void 0 !== i2.cover && (l2.cover = i2.cover), [2, l2];
+              return c2 = u2.apply(void 0, [r2.sent()]), l2 = { path: e3, name: i2.title, author: i2.author ? i2.author : void 0, summary: i2.description ? i2.description : void 0, status: (p2 = i2.status, "ongoing" === p2 || "ongoing-trial" === p2 ? o.NovelStatus.Ongoing : "completed" === p2 ? o.NovelStatus.Completed : "dropped" === p2 ? o.NovelStatus.Cancelled : "hiatus" === p2 ? o.NovelStatus.OnHiatus : o.NovelStatus.Unknown), genres: i2.tags.length ? i2.tags.join(", ") : void 0, chapters: E(c2, t2), totalPages: 1 }, void 0 !== i2.cover && (l2.cover = i2.cover), [2, l2];
           }
           var p2;
         });
