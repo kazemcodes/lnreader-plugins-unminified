@@ -25892,7 +25892,7 @@ var LNReaderPlugin = (() => {
     return e2 && e2.__esModule ? e2 : { default: e2 };
   };
   Object.defineProperty(exports, "__esModule", { value: true }), exports.MadaraPlugin = void 0;
-  var n = (init_fetch2(), __toCommonJS(fetch_exports)), i = (init_browser(), __toCommonJS(browser_exports)), o = (init_novelStatus(), __toCommonJS(novelStatus_exports)), s = r(require_dayjs_min()), l = (init_storage2(), __toCommonJS(storage_exports)), c = /detik|segundo|second|วินาที/i, u = /menit|dakika|min|minute|minuto|นาที|دقائق/i, h = /jam|saat|heure|hora|hour|ชั่วโมง|giờ|ore|ساعة|小时/i, p = /hari|gün|jour|día|dia|day|วัน|ngày|giorni|أيام|天/i, d = /week|semana/i, f = /month|mes/i, v = /year|año/i, m = function() {
+  var n = (init_fetch2(), __toCommonJS(fetch_exports)), i = (init_browser(), __toCommonJS(browser_exports)), o = (init_novelStatus(), __toCommonJS(novelStatus_exports)), s = r(require_dayjs_min()), l = (init_storage2(), __toCommonJS(storage_exports)), c = /detik|segundo|second|วินาที/i, u = /menit|dakika|min|minute|minuto|นาที|دقائق/i, h = /jam|saat|heure|hora|hour|ชั่วโมง|giờ|ore|ساعة|小时/i, p = /hari|gün|jour|día|dia|day|วัน|ngày|giorni|أيام|天/i, d = /week|semana/i, v = /month|mes/i, f = /year|año/i, m = function() {
     function r2(e2) {
       var t2, a2, r3 = this;
       this.hideLocked = l.storage.get("hideLocked"), this.dateCache = /* @__PURE__ */ new Map(), this.parseData = function(e3) {
@@ -25906,8 +25906,8 @@ var LNReaderPlugin = (() => {
         else if (h.test(e3)) n3 = i2.subtract(l2, "hours").format("LL");
         else if (p.test(e3)) n3 = i2.subtract(l2, "days").format("LL");
         else if (d.test(e3)) n3 = i2.subtract(l2, "week").format("LL");
-        else if (f.test(e3)) n3 = i2.subtract(l2, "month").format("LL");
-        else if (v.test(e3)) n3 = i2.subtract(l2, "year").format("LL");
+        else if (v.test(e3)) n3 = i2.subtract(l2, "month").format("LL");
+        else if (f.test(e3)) n3 = i2.subtract(l2, "year").format("LL");
         else {
           var m2 = (0, s.default)(e3).format("LL");
           n3 = "Invalid Date" !== m2 ? m2 : e3;
@@ -25915,7 +25915,7 @@ var LNReaderPlugin = (() => {
         return r3.dateCache.set(e3, n3), n3;
       }, this.id = e2.id, this.name = e2.sourceName, this.icon = "multisrc/madara/".concat(e2.id.toLowerCase(), "/icon.png"), this.site = e2.sourceSite;
       var n2 = (null === (t2 = e2.options) || void 0 === t2 ? void 0 : t2.versionIncrements) || 0;
-      this.version = "2.4.".concat(1 + n2), this.options = e2.options, this.filters = e2.filters, (null === (a2 = this.options) || void 0 === a2 ? void 0 : a2.hasLocked) && (this.pluginSettings = { hideLocked: { value: "", label: "Hide locked chapters", type: "Switch" } });
+      this.version = "2.5.".concat(n2), this.options = e2.options, this.filters = e2.filters, (null === (a2 = this.options) || void 0 === a2 ? void 0 : a2.hasLocked) && (this.pluginSettings = { hideLocked: { value: "", label: "Hide locked chapters", type: "Switch" } });
     }
     __name(r2, "r");
     return Object.defineProperty(r2.prototype, "requestHeaders", { get: /* @__PURE__ */ __name(function() {
@@ -26047,11 +26047,11 @@ var LNReaderPlugin = (() => {
       });
     }, r2.prototype.parseNovel = function(e2) {
       return t(this, void 0, void 0, function() {
-        var t2, r3, l2, c2, u2, h2, p2, d2, f2, v2, m2, g2, b, y, x, w, C, k, L, _, N, S, j, A, O, T, P, q, D, H, F, R, E, G, I = this;
+        var t2, r3, l2, c2, u2, h2, p2, d2, v2, f2, m2, g2, b, y, x, w, C, _, k, N, L, S, j, A, O, T, P, q, D, H, F, E, R, G, z, I, U, M, W = this;
         return a(this, function(a2) {
           switch (a2.label) {
             case 0:
-              return t2 = this.site.replace(/\/+$/, ""), r3 = e2.replace(/^\/+/, ""), l2 = e2.startsWith("http") ? e2 : "".concat(t2, "/").concat(r3), u2 = null, h2 = "".concat(l2.replace(/\/+$/, ""), "/ajax/chapters/"), (null === (E = this.options) || void 0 === E ? void 0 : E.useNewChapterEndpoint) ? (u2 = (0, n.fetchApi)(h2, { method: "POST", headers: this.requestHeaders, referrer: l2 }).then(function(e3) {
+              return t2 = this.site.replace(/\/+$/, ""), r3 = e2.replace(/^\/+/, ""), l2 = e2.startsWith("http") ? e2 : "".concat(t2, "/").concat(r3), u2 = null, h2 = "".concat(l2.replace(/\/+$/, ""), "/ajax/chapters/"), (null === (I = this.options) || void 0 === I ? void 0 : I.useNewChapterEndpoint) ? (u2 = (0, n.fetchApi)(h2, { method: "POST", headers: this.requestHeaders, referrer: l2 }).then(function(e3) {
                 return e3.text();
               }).catch(function() {
                 return "";
@@ -26063,7 +26063,7 @@ var LNReaderPlugin = (() => {
             case 3:
               c2 = a2.sent(), a2.label = 4;
             case 4:
-              return c2(".manga-title-badges, #manga-title span").remove(), (p2 = { path: e2, name: c2(".post-title h1").text().trim() || c2("#manga-title h1").text().trim() || c2(".manga-title").text().trim() || "" }).cover = this.extractCover(c2(".summary_image > a > img")), c2(".post-content_item, .post-content").each(function() {
+              return c2(".manga-title-badges, #manga-title span").remove(), (p2 = { path: e2, name: c2(".post-title h1").text().trim() || c2("#manga-title h1").text().trim() || c2(".manga-title").text().trim() || c2("h1.nhv-novel-title").text().trim() || "" }).cover = this.extractCover(c2(".summary_image > a > img")), p2.cover || (p2.cover = this.extractCover(c2(".nhv-novel-cover img"))), c2(".post-content_item, .post-content").each(function() {
                 var e3 = c2(this).find("h5").text().trim(), t3 = c2(this).find(".summary-content") || c2(this).find(".summary_content");
                 switch (e3) {
                   case "Genre(s)":
@@ -26101,7 +26101,12 @@ var LNReaderPlugin = (() => {
                   case "Artist(s)":
                     p2.artist = t3.text().trim();
                 }
-              }), p2.genres || (p2.genres = c2(".genres-content").text().trim()), p2.status || (p2.status = c2(".manga-status").text().trim().includes("OnGoing") ? o.NovelStatus.Ongoing : o.NovelStatus.Completed), p2.author || (p2.author = c2(".manga-author a").text().trim()), p2.rating || (p2.rating = parseFloat(c2(".post-rating span").text().trim())), p2.author || (p2.author = c2(".manga-authors").text().trim()), c2("div.summary__content .code-block,script,noscript").remove(), p2.summary = this.translateDragontea(c2("div.summary__content")).text().trim() || c2("#tab-manga-about").text().trim() || c2('.post-content_item h5:contains("Summary")').next().find("span").map(function(e3, t3) {
+              }), p2.author || (p2.author = c2('.nhv-novel-meta a[href*="cont-author"]').first().text().trim() || c2('a[href*="cont-author"]').first().text().trim()), p2.genres || (p2.genres = c2(".nhv-novel-genres a").map(function(e3, t3) {
+                return c2(t3).text();
+              }).get().join(", ")), d2 = c2(".nhv-novel-status").clone().children("span").remove().end().text().normalize("NFKC").split("").filter(function(e3) {
+                var t3 = e3.charCodeAt(0);
+                return 1600 !== t3 && 1648 !== t3 && !(t3 >= 1611 && t3 <= 1631);
+              }).join("").replace(/\s+/g, " ").trim(), !p2.status && d2 && (v2 = { "\u0645\u0633\u062A\u0645\u0631\u0629": o.NovelStatus.Ongoing, "\u0645\u062A\u0648\u0642\u0641\u0629": o.NovelStatus.OnHiatus, "\u0645\u0643\u062A\u0645\u0644\u0629": o.NovelStatus.Completed }, p2.status = null !== (U = v2[d2]) && void 0 !== U ? U : p2.status), p2.rating || (f2 = parseFloat(c2(".nhv-simple-rating__avg").text().trim()), isNaN(f2) || (p2.rating = f2)), p2.genres || (p2.genres = c2(".genres-content").text().trim()), p2.status || c2(".nhv-novel-status").text().trim() || (p2.status = c2(".manga-status").text().trim().includes("OnGoing") ? o.NovelStatus.Ongoing : o.NovelStatus.Completed), p2.author || (p2.author = c2(".manga-author a").text().trim()), p2.rating || (p2.rating = parseFloat(c2(".post-rating span").text().trim())), p2.author || (p2.author = c2(".manga-authors").text().trim()), c2("div.summary__content .code-block,script,noscript").remove(), p2.summary = this.translateDragontea(c2("div.summary__content")).text().trim() || c2("#tab-manga-about").text().trim() || c2('.post-content_item h5:contains("Summary")').next().find("span").map(function(e3, t3) {
                 return c2(t3).text();
               }).get().join("\n\n").trim() || c2('.post-content_item h5:contains("Summary")').next().find("p").map(function(e3, t3) {
                 return c2(t3).text();
@@ -26109,86 +26114,101 @@ var LNReaderPlugin = (() => {
                 return c2(t3).text();
               }).get().join("\n\n").trim() || c2(".manga-excerpt p").map(function(e3, t3) {
                 return c2(t3).text();
-              }).get().join("\n\n").trim(), d2 = [], f2 = "", (null === (G = this.options) || void 0 === G ? void 0 : G.useNewChapterEndpoint) ? u2 ? [4, u2] : [3, 6] : [3, 14];
+              }).get().join("\n\n").trim() || c2(".nhv-novel-synopsis p").map(function(e3, t3) {
+                return c2(t3).text();
+              }).get().join("\n\n").trim(), m2 = [], g2 = "", (null === (M = this.options) || void 0 === M ? void 0 : M.useNewChapterEndpoint) ? u2 ? [4, u2] : [3, 6] : [3, 14];
             case 5:
-              return v2 = a2.sent(), [3, 7];
+              return b = a2.sent(), [3, 7];
             case 6:
-              v2 = "", a2.label = 7;
+              b = "", a2.label = 7;
             case 7:
-              return (f2 = v2 || "") ? [3, 9] : [4, (0, n.fetchApi)(h2, { method: "POST", headers: this.requestHeaders, referrer: l2 }).then(function(e3) {
+              return (g2 = b || "") ? [3, 9] : [4, (0, n.fetchApi)(h2, { method: "POST", headers: this.requestHeaders, referrer: l2 }).then(function(e3) {
                 return e3.text();
               }).catch(function() {
                 return "";
               })];
             case 8:
-              f2 = a2.sent(), a2.label = 9;
+              g2 = a2.sent(), a2.label = 9;
             case 9:
-              if (m2 = (0, i.load)(f2), !((g2 = m2(".pagination a[data-page]")).length > 0)) return [3, 13];
-              if (b = Math.max.apply(Math, g2.map(function(e3, t3) {
-                return parseInt(m2(t3).attr("data-page") || "1", 10);
-              }).get()), y = g2.last().attr("href") || "", -1 === (x = y.indexOf("?"))) return [3, 13];
-              for (w = y.slice(x).replace(/\d+$/, ""), C = [], k = 2; k <= b; k++) C.push("".concat(h2).concat(w).concat(k));
-              L = 6, _ = 0, a2.label = 10;
+              if (y = (0, i.load)(g2), !((x = y(".pagination a[data-page]")).length > 0)) return [3, 13];
+              if (w = Math.max.apply(Math, x.map(function(e3, t3) {
+                return parseInt(y(t3).attr("data-page") || "1", 10);
+              }).get()), C = x.last().attr("href") || "", -1 === (_ = C.indexOf("?"))) return [3, 13];
+              for (k = C.slice(_).replace(/\d+$/, ""), N = [], L = 2; L <= w; L++) N.push("".concat(h2).concat(k).concat(L));
+              S = 6, j = 0, a2.label = 10;
             case 10:
-              return _ < C.length ? (N = C.slice(_, _ + L), [4, Promise.all(N.map(function(e3) {
-                return (0, n.fetchApi)(e3, { method: "POST", headers: I.requestHeaders, referrer: l2 }).then(function(e4) {
+              return j < N.length ? (A = N.slice(j, j + S), [4, Promise.all(A.map(function(e3) {
+                return (0, n.fetchApi)(e3, { method: "POST", headers: W.requestHeaders, referrer: l2 }).then(function(e4) {
                   return e4.text();
                 }).catch(function() {
                   return "";
                 });
               }))]) : [3, 13];
             case 11:
-              for (S = a2.sent(), j = 0, A = S; j < A.length; j++) (O = A[j]) && "0" !== O && (f2 += O);
+              for (O = a2.sent(), T = 0, P = O; T < P.length; T++) (q = P[T]) && "0" !== q && (g2 += q);
               a2.label = 12;
             case 12:
-              return _ += L, [3, 10];
+              return j += S, [3, 10];
             case 13:
               return [3, 16];
             case 14:
-              return T = c2(".rating-post-id").attr("value") || c2("#manga-chapters-holder").attr("data-id") || "", (P = new FormData()).append("action", "manga_get_chapters"), P.append("manga", T), [4, (0, n.fetchApi)("".concat(t2, "/wp-admin/admin-ajax.php"), { method: "POST", headers: this.requestHeaders, body: P }).then(function(e3) {
+              return D = c2(".rating-post-id").attr("value") || c2("#manga-chapters-holder").attr("data-id") || "", (H = new FormData()).append("action", "manga_get_chapters"), H.append("manga", D), [4, (0, n.fetchApi)("".concat(t2, "/wp-admin/admin-ajax.php"), { method: "POST", headers: this.requestHeaders, body: H }).then(function(e3) {
                 return e3.text();
               })];
             case 15:
-              f2 = a2.sent(), a2.label = 16;
+              g2 = a2.sent(), a2.label = 16;
             case 16:
-              return "0" !== f2 && f2 && (c2 = (0, i.load)(f2)), q = (0, s.default)().format("LL"), D = /* @__PURE__ */ __name(function(e3) {
+              return "0" !== g2 && g2 && (c2 = (0, i.load)(g2)), F = (0, s.default)().format("LL"), E = /* @__PURE__ */ __name(function(e3) {
                 var t3, a3 = c2(e3), r4 = a3.find("a"), n2 = r4.attr("href") || "";
                 if (!n2 || "#" === n2) return null;
                 var i2 = ((null === (t3 = e3.attribs) || void 0 === t3 ? void 0 : t3.class) || "").includes("premium-block");
-                if (i2 && I.hideLocked) return null;
+                if (i2 && W.hideLocked) return null;
                 var o2 = r4.text().trim();
                 i2 && (o2 = "\u{1F512} " + o2);
-                var s2 = a3.find("span.chapter-release-date").text().trim(), l3 = s2 ? I.parseData(s2) : q;
+                var s2 = a3.find("span.chapter-release-date").text().trim(), l3 = s2 ? W.parseData(s2) : F;
                 return { name: o2, path: n2.replace(/https?:\/\/.*?\//, ""), releaseTime: l3 || null };
-              }, "D"), (H = c2("li.parent.has-child")).length > 0 ? (H.each(function(e3, t3) {
+              }, "E"), (R = c2("li.parent.has-child")).length > 0 ? (R.each(function(e3, t3) {
                 var a3 = [];
                 c2(t3).find(".wp-manga-chapter").each(function(e4, t4) {
-                  var r4 = D(t4);
+                  var r4 = E(t4);
                   r4 && a3.push(r4);
-                }), d2.push.apply(d2, a3.reverse());
-              }), F = [], c2(".wp-manga-chapter").each(function(e3, t3) {
+                }), m2.push.apply(m2, a3.reverse());
+              }), G = [], c2(".wp-manga-chapter").each(function(e3, t3) {
                 if (!c2(t3).parents("li.parent.has-child").length) {
-                  var a3 = D(t3);
-                  a3 && F.push(a3);
+                  var a3 = E(t3);
+                  a3 && G.push(a3);
                 }
-              }), F.length > 0 && d2.push.apply(d2, F.reverse())) : (R = [], c2(".wp-manga-chapter").each(function(e3, t3) {
-                var a3 = D(t3);
-                a3 && R.push(a3);
-              }), d2.push.apply(d2, R.reverse())), d2.forEach(function(e3, t3) {
+              }), G.length > 0 && m2.push.apply(m2, G.reverse())) : (z = [], c2(".wp-manga-chapter").each(function(e3, t3) {
+                var a3 = E(t3);
+                a3 && z.push(a3);
+              }), m2.push.apply(m2, z.reverse())), m2.forEach(function(e3, t3) {
                 e3.chapterNumber = t3 + 1;
-              }), p2.chapters = d2, [2, p2];
+              }), p2.chapters = m2, [2, p2];
           }
         });
       });
     }, r2.prototype.parseChapter = function(e2) {
       return t(this, void 0, void 0, function() {
-        var t2, r3, n2, i2, o2;
+        var t2, r3, n2, o2, s2, l2, c2, u2, h2, p2, d2, v2, f2, m2 = this;
         return a(this, function(a2) {
           switch (a2.label) {
             case 0:
               return t2 = this.site.replace(/\/+$/, ""), r3 = e2.replace(/^\/+/, ""), [4, this.getCheerio("".concat(t2, "/").concat(r3), false)];
             case 1:
-              return n2 = a2.sent(), (i2 = n2(".text-left")).length || (i2 = n2(".text-right")), i2.length || (i2 = n2(".entry-content")), i2.length || (i2 = n2(".c-blog-post > div > div:nth-child(2)")), null === (o2 = this.options) || void 0 === o2 || o2.customJs, [2, this.translateDragontea(i2).html() || ""];
+              for (n2 = a2.sent(), o2 = /* @__PURE__ */ __name(function(e3, t3) {
+                var a3;
+                null === (a3 = m2.options) || void 0 === a3 || a3.customJs;
+              }, "o"), s2 = /* @__PURE__ */ __name(function(e3) {
+                return !!e3.text().trim() || e3.find("img").length > 0;
+              }, "s"), l2 = (null === (v2 = this.options) || void 0 === v2 ? void 0 : v2.customJs) ? n2.html() : "", u2 = (c2 = n2)(".__no-chapter-content__"), h2 = 0, p2 = [".text-left", ".text-right", ".text-content", ".text-chapter-content", "novel-chapter", ".reading-content", ".entry-content", ".c-blog-post > div > div:nth-child(2)"]; h2 < p2.length; h2++) if (d2 = c2(p2[h2]), s2(d2)) {
+                if (!(null === (f2 = this.options) || void 0 === f2 ? void 0 : f2.customJs) || (o2(), s2(d2))) {
+                  u2 = d2;
+                  break;
+                }
+                c2 = (0, i.load)(l2);
+              }
+              if (!u2.length) throw new Error("Chapter text not found on the page, try to open in webview.");
+              return [2, this.translateDragontea(u2).html() || ""];
           }
         });
       });

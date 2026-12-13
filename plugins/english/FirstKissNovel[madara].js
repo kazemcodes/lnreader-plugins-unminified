@@ -25892,7 +25892,7 @@ var LNReaderPlugin = (() => {
     return e2 && e2.__esModule ? e2 : { default: e2 };
   };
   Object.defineProperty(exports, "__esModule", { value: true }), exports.MadaraPlugin = void 0;
-  var n = (init_fetch2(), __toCommonJS(fetch_exports)), l = (init_browser(), __toCommonJS(browser_exports)), i = (init_novelStatus(), __toCommonJS(novelStatus_exports)), o = r(require_dayjs_min()), s = (init_storage2(), __toCommonJS(storage_exports)), u = /detik|segundo|second|วินาที/i, c = /menit|dakika|min|minute|minuto|นาที|دقائق/i, h = /jam|saat|heure|hora|hour|ชั่วโมง|giờ|ore|ساعة|小时/i, p = /hari|gün|jour|día|dia|day|วัน|ngày|giorni|أيام|天/i, v = /week|semana/i, d = /month|mes/i, f = /year|año/i, m = function() {
+  var n = (init_fetch2(), __toCommonJS(fetch_exports)), l = (init_browser(), __toCommonJS(browser_exports)), i = (init_novelStatus(), __toCommonJS(novelStatus_exports)), o = r(require_dayjs_min()), s = (init_storage2(), __toCommonJS(storage_exports)), u = /detik|segundo|second|วินาที/i, c = /menit|dakika|min|minute|minuto|นาที|دقائق/i, h = /jam|saat|heure|hora|hour|ชั่วโมง|giờ|ore|ساعة|小时/i, v = /hari|gün|jour|día|dia|day|วัน|ngày|giorni|أيام|天/i, p = /week|semana/i, d = /month|mes/i, m = /year|año/i, f = function() {
     function r2(e2) {
       var t2, a2, r3 = this;
       this.hideLocked = s.storage.get("hideLocked"), this.dateCache = /* @__PURE__ */ new Map(), this.parseData = function(e3) {
@@ -25904,18 +25904,18 @@ var LNReaderPlugin = (() => {
         if (u.test(e3)) n3 = l2.subtract(s2, "second").format("LL");
         else if (c.test(e3)) n3 = l2.subtract(s2, "minute").format("LL");
         else if (h.test(e3)) n3 = l2.subtract(s2, "hours").format("LL");
-        else if (p.test(e3)) n3 = l2.subtract(s2, "days").format("LL");
-        else if (v.test(e3)) n3 = l2.subtract(s2, "week").format("LL");
+        else if (v.test(e3)) n3 = l2.subtract(s2, "days").format("LL");
+        else if (p.test(e3)) n3 = l2.subtract(s2, "week").format("LL");
         else if (d.test(e3)) n3 = l2.subtract(s2, "month").format("LL");
-        else if (f.test(e3)) n3 = l2.subtract(s2, "year").format("LL");
+        else if (m.test(e3)) n3 = l2.subtract(s2, "year").format("LL");
         else {
-          var m2 = (0, o.default)(e3).format("LL");
-          n3 = "Invalid Date" !== m2 ? m2 : e3;
+          var f2 = (0, o.default)(e3).format("LL");
+          n3 = "Invalid Date" !== f2 ? f2 : e3;
         }
         return r3.dateCache.set(e3, n3), n3;
       }, this.id = e2.id, this.name = e2.sourceName, this.icon = "multisrc/madara/".concat(e2.id.toLowerCase(), "/icon.png"), this.site = e2.sourceSite;
       var n2 = (null === (t2 = e2.options) || void 0 === t2 ? void 0 : t2.versionIncrements) || 0;
-      this.version = "2.4.".concat(1 + n2), this.options = e2.options, this.filters = e2.filters, (null === (a2 = this.options) || void 0 === a2 ? void 0 : a2.hasLocked) && (this.pluginSettings = { hideLocked: { value: "", label: "Hide locked chapters", type: "Switch" } });
+      this.version = "2.5.".concat(n2), this.options = e2.options, this.filters = e2.filters, (null === (a2 = this.options) || void 0 === a2 ? void 0 : a2.hasLocked) && (this.pluginSettings = { hideLocked: { value: "", label: "Hide locked chapters", type: "Switch" } });
     }
     __name(r2, "r");
     return Object.defineProperty(r2.prototype, "requestHeaders", { get: /* @__PURE__ */ __name(function() {
@@ -26031,11 +26031,11 @@ var LNReaderPlugin = (() => {
       });
     }, r2.prototype.popularNovels = function(e2, r3) {
       return t(this, arguments, void 0, function(e3, t2) {
-        var r4, n2, l2, i2, o2, s2, u2, c2, h2 = t2.filters, p2 = t2.showLatestNovels;
+        var r4, n2, l2, i2, o2, s2, u2, c2, h2 = t2.filters, v2 = t2.showLatestNovels;
         return a(this, function(t3) {
           switch (t3.label) {
             case 0:
-              for (l2 in r4 = this.site.replace(/\/+$/, ""), n2 = "".concat(r4, "/page/").concat(e3, "/?s=&post_type=wp-manga"), h2 || (h2 = this.filters || {}), p2 && (n2 += "&m_orderby=latest"), h2) if ("object" == typeof h2[l2].value) for (i2 = 0, o2 = h2[l2].value; i2 < o2.length; i2++) s2 = o2[i2], n2 += "&".concat(l2, "=").concat(s2);
+              for (l2 in r4 = this.site.replace(/\/+$/, ""), n2 = "".concat(r4, "/page/").concat(e3, "/?s=&post_type=wp-manga"), h2 || (h2 = this.filters || {}), v2 && (n2 += "&m_orderby=latest"), h2) if ("object" == typeof h2[l2].value) for (i2 = 0, o2 = h2[l2].value; i2 < o2.length; i2++) s2 = o2[i2], n2 += "&".concat(l2, "=").concat(s2);
               else h2[l2].value && (n2 += "&".concat(l2, "=").concat(h2[l2].value));
               return [4, this.getCheerio(n2, 1 != e3)];
             case 1:
@@ -26047,11 +26047,11 @@ var LNReaderPlugin = (() => {
       });
     }, r2.prototype.parseNovel = function(e2) {
       return t(this, void 0, void 0, function() {
-        var t2, r3, s2, u2, c2, h2, p2, v2, d2, f2, m2, b2, g, y, x, w, C, k, S, L, A, _, N, j, M, T, O, D, H, P, q, F, R, G, E = this;
+        var t2, r3, s2, u2, c2, h2, v2, p2, d2, m2, f2, b2, g, y, x, w, C, S, k, L, _, N, A, j, O, M, T, H, D, P, q, F, R, G, E, U, I, z, W = this;
         return a(this, function(a2) {
           switch (a2.label) {
             case 0:
-              return t2 = this.site.replace(/\/+$/, ""), r3 = e2.replace(/^\/+/, ""), s2 = e2.startsWith("http") ? e2 : "".concat(t2, "/").concat(r3), c2 = null, h2 = "".concat(s2.replace(/\/+$/, ""), "/ajax/chapters/"), (null === (R = this.options) || void 0 === R ? void 0 : R.useNewChapterEndpoint) ? (c2 = (0, n.fetchApi)(h2, { method: "POST", headers: this.requestHeaders, referrer: s2 }).then(function(e3) {
+              return t2 = this.site.replace(/\/+$/, ""), r3 = e2.replace(/^\/+/, ""), s2 = e2.startsWith("http") ? e2 : "".concat(t2, "/").concat(r3), c2 = null, h2 = "".concat(s2.replace(/\/+$/, ""), "/ajax/chapters/"), (null === (U = this.options) || void 0 === U ? void 0 : U.useNewChapterEndpoint) ? (c2 = (0, n.fetchApi)(h2, { method: "POST", headers: this.requestHeaders, referrer: s2 }).then(function(e3) {
                 return e3.text();
               }).catch(function() {
                 return "";
@@ -26063,7 +26063,7 @@ var LNReaderPlugin = (() => {
             case 3:
               u2 = a2.sent(), a2.label = 4;
             case 4:
-              return u2(".manga-title-badges, #manga-title span").remove(), (p2 = { path: e2, name: u2(".post-title h1").text().trim() || u2("#manga-title h1").text().trim() || u2(".manga-title").text().trim() || "" }).cover = this.extractCover(u2(".summary_image > a > img")), u2(".post-content_item, .post-content").each(function() {
+              return u2(".manga-title-badges, #manga-title span").remove(), (v2 = { path: e2, name: u2(".post-title h1").text().trim() || u2("#manga-title h1").text().trim() || u2(".manga-title").text().trim() || u2("h1.nhv-novel-title").text().trim() || "" }).cover = this.extractCover(u2(".summary_image > a > img")), v2.cover || (v2.cover = this.extractCover(u2(".nhv-novel-cover img"))), u2(".post-content_item, .post-content").each(function() {
                 var e3 = u2(this).find("h5").text().trim(), t3 = u2(this).find(".summary-content") || u2(this).find(".summary_content");
                 switch (e3) {
                   case "Genre(s)":
@@ -26074,9 +26074,9 @@ var LNReaderPlugin = (() => {
                   case "G\xE9nero(s)":
                   case "Kategori":
                   case "\u0627\u0644\u062A\u0635\u0646\u064A\u0641\u0627\u062A":
-                    p2.genres ? p2.genres += ", " + t3.find("a").map(function(e4, t4) {
+                    v2.genres ? v2.genres += ", " + t3.find("a").map(function(e4, t4) {
                       return u2(t4).text();
-                    }).get().join(", ") : p2.genres = t3.find("a").map(function(e4, t4) {
+                    }).get().join(", ") : v2.genres = t3.find("a").map(function(e4, t4) {
                       return u2(t4).text();
                     }).get().join(", ");
                     break;
@@ -26085,23 +26085,28 @@ var LNReaderPlugin = (() => {
                   case "Autor(es)":
                   case "\u0627\u0644\u0645\u0624\u0644\u0641":
                   case "\u0627\u0644\u0645\u0624\u0644\u0641 (\u064A\u0646)":
-                    p2.author = t3.text().trim();
+                    v2.author = t3.text().trim();
                     break;
                   case "Translator(s)":
                   case "Translator":
                   case "Translators":
-                    p2.author || (p2.author = t3.text().trim());
+                    v2.author || (v2.author = t3.text().trim());
                     break;
                   case "Status":
                   case "Novel":
                   case "Estado":
                   case "Durum":
-                    p2.status = t3.text().trim().includes("OnGoing") || t3.text().trim().includes("\u0645\u0633\u062A\u0645\u0631\u0629") ? i.NovelStatus.Ongoing : i.NovelStatus.Completed;
+                    v2.status = t3.text().trim().includes("OnGoing") || t3.text().trim().includes("\u0645\u0633\u062A\u0645\u0631\u0629") ? i.NovelStatus.Ongoing : i.NovelStatus.Completed;
                     break;
                   case "Artist(s)":
-                    p2.artist = t3.text().trim();
+                    v2.artist = t3.text().trim();
                 }
-              }), p2.genres || (p2.genres = u2(".genres-content").text().trim()), p2.status || (p2.status = u2(".manga-status").text().trim().includes("OnGoing") ? i.NovelStatus.Ongoing : i.NovelStatus.Completed), p2.author || (p2.author = u2(".manga-author a").text().trim()), p2.rating || (p2.rating = parseFloat(u2(".post-rating span").text().trim())), p2.author || (p2.author = u2(".manga-authors").text().trim()), u2("div.summary__content .code-block,script,noscript").remove(), p2.summary = this.translateDragontea(u2("div.summary__content")).text().trim() || u2("#tab-manga-about").text().trim() || u2('.post-content_item h5:contains("Summary")').next().find("span").map(function(e3, t3) {
+              }), v2.author || (v2.author = u2('.nhv-novel-meta a[href*="cont-author"]').first().text().trim() || u2('a[href*="cont-author"]').first().text().trim()), v2.genres || (v2.genres = u2(".nhv-novel-genres a").map(function(e3, t3) {
+                return u2(t3).text();
+              }).get().join(", ")), p2 = u2(".nhv-novel-status").clone().children("span").remove().end().text().normalize("NFKC").split("").filter(function(e3) {
+                var t3 = e3.charCodeAt(0);
+                return 1600 !== t3 && 1648 !== t3 && !(t3 >= 1611 && t3 <= 1631);
+              }).join("").replace(/\s+/g, " ").trim(), !v2.status && p2 && (d2 = { "\u0645\u0633\u062A\u0645\u0631\u0629": i.NovelStatus.Ongoing, "\u0645\u062A\u0648\u0642\u0641\u0629": i.NovelStatus.OnHiatus, "\u0645\u0643\u062A\u0645\u0644\u0629": i.NovelStatus.Completed }, v2.status = null !== (I = d2[p2]) && void 0 !== I ? I : v2.status), v2.rating || (m2 = parseFloat(u2(".nhv-simple-rating__avg").text().trim()), isNaN(m2) || (v2.rating = m2)), v2.genres || (v2.genres = u2(".genres-content").text().trim()), v2.status || u2(".nhv-novel-status").text().trim() || (v2.status = u2(".manga-status").text().trim().includes("OnGoing") ? i.NovelStatus.Ongoing : i.NovelStatus.Completed), v2.author || (v2.author = u2(".manga-author a").text().trim()), v2.rating || (v2.rating = parseFloat(u2(".post-rating span").text().trim())), v2.author || (v2.author = u2(".manga-authors").text().trim()), u2("div.summary__content .code-block,script,noscript").remove(), v2.summary = this.translateDragontea(u2("div.summary__content")).text().trim() || u2("#tab-manga-about").text().trim() || u2('.post-content_item h5:contains("Summary")').next().find("span").map(function(e3, t3) {
                 return u2(t3).text();
               }).get().join("\n\n").trim() || u2('.post-content_item h5:contains("Summary")').next().find("p").map(function(e3, t3) {
                 return u2(t3).text();
@@ -26109,86 +26114,101 @@ var LNReaderPlugin = (() => {
                 return u2(t3).text();
               }).get().join("\n\n").trim() || u2(".manga-excerpt p").map(function(e3, t3) {
                 return u2(t3).text();
-              }).get().join("\n\n").trim(), v2 = [], d2 = "", (null === (G = this.options) || void 0 === G ? void 0 : G.useNewChapterEndpoint) ? c2 ? [4, c2] : [3, 6] : [3, 14];
+              }).get().join("\n\n").trim() || u2(".nhv-novel-synopsis p").map(function(e3, t3) {
+                return u2(t3).text();
+              }).get().join("\n\n").trim(), f2 = [], b2 = "", (null === (z = this.options) || void 0 === z ? void 0 : z.useNewChapterEndpoint) ? c2 ? [4, c2] : [3, 6] : [3, 14];
             case 5:
-              return f2 = a2.sent(), [3, 7];
+              return g = a2.sent(), [3, 7];
             case 6:
-              f2 = "", a2.label = 7;
+              g = "", a2.label = 7;
             case 7:
-              return (d2 = f2 || "") ? [3, 9] : [4, (0, n.fetchApi)(h2, { method: "POST", headers: this.requestHeaders, referrer: s2 }).then(function(e3) {
+              return (b2 = g || "") ? [3, 9] : [4, (0, n.fetchApi)(h2, { method: "POST", headers: this.requestHeaders, referrer: s2 }).then(function(e3) {
                 return e3.text();
               }).catch(function() {
                 return "";
               })];
             case 8:
-              d2 = a2.sent(), a2.label = 9;
+              b2 = a2.sent(), a2.label = 9;
             case 9:
-              if (m2 = (0, l.load)(d2), !((b2 = m2(".pagination a[data-page]")).length > 0)) return [3, 13];
-              if (g = Math.max.apply(Math, b2.map(function(e3, t3) {
-                return parseInt(m2(t3).attr("data-page") || "1", 10);
-              }).get()), y = b2.last().attr("href") || "", -1 === (x = y.indexOf("?"))) return [3, 13];
-              for (w = y.slice(x).replace(/\d+$/, ""), C = [], k = 2; k <= g; k++) C.push("".concat(h2).concat(w).concat(k));
-              S = 6, L = 0, a2.label = 10;
+              if (y = (0, l.load)(b2), !((x = y(".pagination a[data-page]")).length > 0)) return [3, 13];
+              if (w = Math.max.apply(Math, x.map(function(e3, t3) {
+                return parseInt(y(t3).attr("data-page") || "1", 10);
+              }).get()), C = x.last().attr("href") || "", -1 === (S = C.indexOf("?"))) return [3, 13];
+              for (k = C.slice(S).replace(/\d+$/, ""), L = [], _ = 2; _ <= w; _++) L.push("".concat(h2).concat(k).concat(_));
+              N = 6, A = 0, a2.label = 10;
             case 10:
-              return L < C.length ? (A = C.slice(L, L + S), [4, Promise.all(A.map(function(e3) {
-                return (0, n.fetchApi)(e3, { method: "POST", headers: E.requestHeaders, referrer: s2 }).then(function(e4) {
+              return A < L.length ? (j = L.slice(A, A + N), [4, Promise.all(j.map(function(e3) {
+                return (0, n.fetchApi)(e3, { method: "POST", headers: W.requestHeaders, referrer: s2 }).then(function(e4) {
                   return e4.text();
                 }).catch(function() {
                   return "";
                 });
               }))]) : [3, 13];
             case 11:
-              for (_ = a2.sent(), N = 0, j = _; N < j.length; N++) (M = j[N]) && "0" !== M && (d2 += M);
+              for (O = a2.sent(), M = 0, T = O; M < T.length; M++) (H = T[M]) && "0" !== H && (b2 += H);
               a2.label = 12;
             case 12:
-              return L += S, [3, 10];
+              return A += N, [3, 10];
             case 13:
               return [3, 16];
             case 14:
-              return T = u2(".rating-post-id").attr("value") || u2("#manga-chapters-holder").attr("data-id") || "", (O = new FormData()).append("action", "manga_get_chapters"), O.append("manga", T), [4, (0, n.fetchApi)("".concat(t2, "/wp-admin/admin-ajax.php"), { method: "POST", headers: this.requestHeaders, body: O }).then(function(e3) {
+              return D = u2(".rating-post-id").attr("value") || u2("#manga-chapters-holder").attr("data-id") || "", (P = new FormData()).append("action", "manga_get_chapters"), P.append("manga", D), [4, (0, n.fetchApi)("".concat(t2, "/wp-admin/admin-ajax.php"), { method: "POST", headers: this.requestHeaders, body: P }).then(function(e3) {
                 return e3.text();
               })];
             case 15:
-              d2 = a2.sent(), a2.label = 16;
+              b2 = a2.sent(), a2.label = 16;
             case 16:
-              return "0" !== d2 && d2 && (u2 = (0, l.load)(d2)), D = (0, o.default)().format("LL"), H = /* @__PURE__ */ __name(function(e3) {
+              return "0" !== b2 && b2 && (u2 = (0, l.load)(b2)), q = (0, o.default)().format("LL"), F = /* @__PURE__ */ __name(function(e3) {
                 var t3, a3 = u2(e3), r4 = a3.find("a"), n2 = r4.attr("href") || "";
                 if (!n2 || "#" === n2) return null;
                 var l2 = ((null === (t3 = e3.attribs) || void 0 === t3 ? void 0 : t3.class) || "").includes("premium-block");
-                if (l2 && E.hideLocked) return null;
+                if (l2 && W.hideLocked) return null;
                 var i2 = r4.text().trim();
                 l2 && (i2 = "\u{1F512} " + i2);
-                var o2 = a3.find("span.chapter-release-date").text().trim(), s3 = o2 ? E.parseData(o2) : D;
+                var o2 = a3.find("span.chapter-release-date").text().trim(), s3 = o2 ? W.parseData(o2) : q;
                 return { name: i2, path: n2.replace(/https?:\/\/.*?\//, ""), releaseTime: s3 || null };
-              }, "H"), (P = u2("li.parent.has-child")).length > 0 ? (P.each(function(e3, t3) {
+              }, "F"), (R = u2("li.parent.has-child")).length > 0 ? (R.each(function(e3, t3) {
                 var a3 = [];
                 u2(t3).find(".wp-manga-chapter").each(function(e4, t4) {
-                  var r4 = H(t4);
+                  var r4 = F(t4);
                   r4 && a3.push(r4);
-                }), v2.push.apply(v2, a3.reverse());
-              }), q = [], u2(".wp-manga-chapter").each(function(e3, t3) {
+                }), f2.push.apply(f2, a3.reverse());
+              }), G = [], u2(".wp-manga-chapter").each(function(e3, t3) {
                 if (!u2(t3).parents("li.parent.has-child").length) {
-                  var a3 = H(t3);
-                  a3 && q.push(a3);
+                  var a3 = F(t3);
+                  a3 && G.push(a3);
                 }
-              }), q.length > 0 && v2.push.apply(v2, q.reverse())) : (F = [], u2(".wp-manga-chapter").each(function(e3, t3) {
-                var a3 = H(t3);
-                a3 && F.push(a3);
-              }), v2.push.apply(v2, F.reverse())), v2.forEach(function(e3, t3) {
+              }), G.length > 0 && f2.push.apply(f2, G.reverse())) : (E = [], u2(".wp-manga-chapter").each(function(e3, t3) {
+                var a3 = F(t3);
+                a3 && E.push(a3);
+              }), f2.push.apply(f2, E.reverse())), f2.forEach(function(e3, t3) {
                 e3.chapterNumber = t3 + 1;
-              }), p2.chapters = v2, [2, p2];
+              }), v2.chapters = f2, [2, v2];
           }
         });
       });
     }, r2.prototype.parseChapter = function(e2) {
       return t(this, void 0, void 0, function() {
-        var t2, r3, n2, l2, i2;
+        var t2, r3, n2, i2, o2, s2, u2, c2, h2, v2, p2, d2, m2, f2 = this;
         return a(this, function(a2) {
           switch (a2.label) {
             case 0:
               return t2 = this.site.replace(/\/+$/, ""), r3 = e2.replace(/^\/+/, ""), [4, this.getCheerio("".concat(t2, "/").concat(r3), false)];
             case 1:
-              return n2 = a2.sent(), (l2 = n2(".text-left")).length || (l2 = n2(".text-right")), l2.length || (l2 = n2(".entry-content")), l2.length || (l2 = n2(".c-blog-post > div > div:nth-child(2)")), null === (i2 = this.options) || void 0 === i2 || i2.customJs, [2, this.translateDragontea(l2).html() || ""];
+              for (n2 = a2.sent(), i2 = /* @__PURE__ */ __name(function(e3, t3) {
+                var a3;
+                null === (a3 = f2.options) || void 0 === a3 || a3.customJs;
+              }, "i"), o2 = /* @__PURE__ */ __name(function(e3) {
+                return !!e3.text().trim() || e3.find("img").length > 0;
+              }, "o"), s2 = (null === (d2 = this.options) || void 0 === d2 ? void 0 : d2.customJs) ? n2.html() : "", c2 = (u2 = n2)(".__no-chapter-content__"), h2 = 0, v2 = [".text-left", ".text-right", ".text-content", ".text-chapter-content", "novel-chapter", ".reading-content", ".entry-content", ".c-blog-post > div > div:nth-child(2)"]; h2 < v2.length; h2++) if (p2 = u2(v2[h2]), o2(p2)) {
+                if (!(null === (m2 = this.options) || void 0 === m2 ? void 0 : m2.customJs) || (i2(), o2(p2))) {
+                  c2 = p2;
+                  break;
+                }
+                u2 = (0, l.load)(s2);
+              }
+              if (!c2.length) throw new Error("Chapter text not found on the page, try to open in webview.");
+              return [2, this.translateDragontea(c2).html() || ""];
           }
         });
       });
@@ -26208,8 +26228,8 @@ var LNReaderPlugin = (() => {
       });
     }, r2;
   }();
-  exports.MadaraPlugin = m;
-  var b = new m({ id: "1stkissnovel", sourceSite: "https://1stkissnovel.org/", sourceName: "FirstKissNovel", options: { useNewChapterEndpoint: true }, filters: { "genre[]": { type: "Checkbox", label: "Genre", value: [], options: [{ label: "Action", value: "action" }, { label: "Adult", value: "adult" }, { label: "Adventure", value: "adventure" }, { label: "Anime", value: "anime" }, { label: "Apocalypse", value: "apocalypse" }, { label: "Boy's Love", value: "boys-love" }, { label: "Comedy", value: "comedy" }, { label: "Completed", value: "completed" }, { label: "Cooking", value: "cooking" }, { label: "Demons", value: "demons" }, { label: "Detective", value: "detective" }, { label: "Drama", value: "drama" }, { label: "Ecchi", value: "ecchi" }, { label: "Fan-Fiction", value: "fan-fiction" }, { label: "Fantasy", value: "fantasy" }, { label: "Food", value: "food" }, { label: "Game", value: "game" }, { label: "Gender Bender", value: "gender-bender" }, { label: "Girls Love", value: "girls-love" }, { label: "Harem", value: "harem" }, { label: "Historical", value: "historical" }, { label: "Horror", value: "horror" }, { label: "Humor", value: "humor" }, { label: "Isekai", value: "isekai" }, { label: "Josei", value: "josei" }, { label: "Magic", value: "magic" }, { label: "Magical", value: "magical" }, { label: "Manhua", value: "manhua" }, { label: "Manhwa", value: "manhwa" }, { label: "Martial Arts", value: "martial-arts" }, { label: "Mature", value: "mature" }, { label: "Mecha", value: "mecha" }, { label: "Medical", value: "medical" }, { label: "Military", value: "military" }, { label: "Moder", value: "moder" }, { label: "Modern", value: "modern" }, { label: "Murim", value: "murim" }, { label: "Music", value: "music" }, { label: "Mystery", value: "mystery" }, { label: "Psychological", value: "psychological" }, { label: "Reverse", value: "reverse" }, { label: "Reverse harem", value: "reverse-harem" }, { label: "Romance", value: "romance" }, { label: "School Life", value: "school-life" }, { label: "Sci-fi", value: "sci-fi" }, { label: "Seinen", value: "seinen" }, { label: "Shoujo", value: "shoujo" }, { label: "Shoujo Ai", value: "shoujo-ai" }, { label: "Shounen", value: "shounen" }, { label: "Shounen Ai", value: "shounen-ai" }, { label: "Slice of Life", value: "slice-of-life" }, { label: "Smut", value: "smut" }, { label: "Sports", value: "sports" }, { label: "Super power", value: "super-power" }, { label: "Superhero", value: "superhero" }, { label: "Supernatural", value: "supernatural" }, { label: "Thriller", value: "thriller" }, { label: "Tragedy", value: "tragedy" }, { label: "Urban Life", value: "urban-life" }, { label: "Vampire", value: "vampire" }, { label: "Webtoons", value: "webtoons" }, { label: "Wuxia", value: "wuxia" }, { label: "Xianxia", value: "xianxia" }, { label: "Xuanhuan", value: "xuanhuan" }, { label: "Yaoi", value: "yaoi" }, { label: "Yuri", value: "yuri" }] }, op: { type: "Switch", label: "having all selected genres", value: false }, author: { type: "Text", label: "Author", value: "" }, artist: { type: "Text", label: "Artist", value: "" }, release: { type: "Text", label: "Year of Released", value: "" }, adult: { type: "Picker", label: "Adult content", value: "", options: [{ label: "All", value: "" }, { label: "None adult content", value: "0" }, { label: "Only adult content", value: "1" }] }, "status[]": { type: "Checkbox", label: "Status", value: [], options: [{ label: "OnGoing", value: "on-going" }, { label: "Completed", value: "end" }, { label: "Canceled", value: "canceled" }, { label: "On Hold", value: "on-hold" }, { label: "Upcoming", value: "upcoming" }] }, m_orderby: { type: "Picker", label: "Order by", value: "", options: [{ label: "Relevance", value: "" }, { label: "Latest", value: "latest" }, { label: "A-Z", value: "alphabet" }, { label: "Rating", value: "rating" }, { label: "Trending", value: "trending" }, { label: "Most Views", value: "views" }, { label: "New", value: "new-manga" }] } } });
+  exports.MadaraPlugin = f;
+  var b = new f({ id: "1stkissnovel", sourceSite: "https://1stkissnovel.org/", sourceName: "FirstKissNovel", options: { useNewChapterEndpoint: true }, filters: { "genre[]": { type: "Checkbox", label: "Genre", value: [], options: [{ label: "Action", value: "action" }, { label: "Adult", value: "adult" }, { label: "Adventure", value: "adventure" }, { label: "Anime", value: "anime" }, { label: "Apocalypse", value: "apocalypse" }, { label: "Boy's Love", value: "boys-love" }, { label: "Comedy", value: "comedy" }, { label: "Completed", value: "completed" }, { label: "Cooking", value: "cooking" }, { label: "Demons", value: "demons" }, { label: "Detective", value: "detective" }, { label: "Drama", value: "drama" }, { label: "Ecchi", value: "ecchi" }, { label: "Fan-Fiction", value: "fan-fiction" }, { label: "Fantasy", value: "fantasy" }, { label: "Food", value: "food" }, { label: "Game", value: "game" }, { label: "Gender Bender", value: "gender-bender" }, { label: "Girls Love", value: "girls-love" }, { label: "Harem", value: "harem" }, { label: "Historical", value: "historical" }, { label: "Horror", value: "horror" }, { label: "Humor", value: "humor" }, { label: "Isekai", value: "isekai" }, { label: "Josei", value: "josei" }, { label: "Magic", value: "magic" }, { label: "Magical", value: "magical" }, { label: "Manhua", value: "manhua" }, { label: "Manhwa", value: "manhwa" }, { label: "Martial Arts", value: "martial-arts" }, { label: "Mature", value: "mature" }, { label: "Mecha", value: "mecha" }, { label: "Medical", value: "medical" }, { label: "Military", value: "military" }, { label: "Moder", value: "moder" }, { label: "Modern", value: "modern" }, { label: "Murim", value: "murim" }, { label: "Music", value: "music" }, { label: "Mystery", value: "mystery" }, { label: "Psychological", value: "psychological" }, { label: "Reverse", value: "reverse" }, { label: "Reverse harem", value: "reverse-harem" }, { label: "Romance", value: "romance" }, { label: "School Life", value: "school-life" }, { label: "Sci-fi", value: "sci-fi" }, { label: "Seinen", value: "seinen" }, { label: "Shoujo", value: "shoujo" }, { label: "Shoujo Ai", value: "shoujo-ai" }, { label: "Shounen", value: "shounen" }, { label: "Shounen Ai", value: "shounen-ai" }, { label: "Slice of Life", value: "slice-of-life" }, { label: "Smut", value: "smut" }, { label: "Sports", value: "sports" }, { label: "Super power", value: "super-power" }, { label: "Superhero", value: "superhero" }, { label: "Supernatural", value: "supernatural" }, { label: "Thriller", value: "thriller" }, { label: "Tragedy", value: "tragedy" }, { label: "Urban Life", value: "urban-life" }, { label: "Vampire", value: "vampire" }, { label: "Webtoons", value: "webtoons" }, { label: "Wuxia", value: "wuxia" }, { label: "Xianxia", value: "xianxia" }, { label: "Xuanhuan", value: "xuanhuan" }, { label: "Yaoi", value: "yaoi" }, { label: "Yuri", value: "yuri" }] }, op: { type: "Switch", label: "having all selected genres", value: false }, author: { type: "Text", label: "Author", value: "" }, artist: { type: "Text", label: "Artist", value: "" }, release: { type: "Text", label: "Year of Released", value: "" }, adult: { type: "Picker", label: "Adult content", value: "", options: [{ label: "All", value: "" }, { label: "None adult content", value: "0" }, { label: "Only adult content", value: "1" }] }, "status[]": { type: "Checkbox", label: "Status", value: [], options: [{ label: "OnGoing", value: "on-going" }, { label: "Completed", value: "end" }, { label: "Canceled", value: "canceled" }, { label: "On Hold", value: "on-hold" }, { label: "Upcoming", value: "upcoming" }] }, m_orderby: { type: "Picker", label: "Order by", value: "", options: [{ label: "Relevance", value: "" }, { label: "Latest", value: "latest" }, { label: "A-Z", value: "alphabet" }, { label: "Rating", value: "rating" }, { label: "Trending", value: "trending" }, { label: "Most Views", value: "views" }, { label: "New", value: "new-manga" }] } } });
   exports.default = b;
 })();
 

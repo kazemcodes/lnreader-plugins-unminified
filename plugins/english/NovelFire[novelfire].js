@@ -25665,7 +25665,7 @@ var LNReaderPlugin = (() => {
       if (404 === e3.status && (null == t3 ? void 0 : t3.notFoundCode)) throw i2(t3.notFoundCode, { status: e3.status, message: t3.message, url: e3.url || void 0 });
       throw s2(e3.status, null == t3 ? void 0 : t3.message, e3.url || void 0);
     }, e2.isChallengeHtml = u2, e2.assertNoChallenge = function(t3, r3, a3, n3) {
-      if (l2(a3)) throw i2(e2.PluginError.InvalidResponse, { message: n3 || "Site redirected to an app store; content is unavailable on the web.", url: a3 });
+      if (o2(a3)) throw i2(e2.PluginError.InvalidResponse, { message: n3 || "Site redirected to an app store; content is unavailable on the web.", url: a3 });
       if (u2(t3, r3, a3)) throw i2(e2.PluginError.Captcha, { status: 403, message: n3, url: a3 || r3 });
     }, e2.isPluginError = function(e3) {
       if (!(e3 instanceof Error)) return false;
@@ -25675,31 +25675,31 @@ var LNReaderPlugin = (() => {
     var t2 = Object.keys(e2.PluginError).map(function(t3) {
       return e2.PluginError[t3];
     }), r2 = { 401: e2.PluginError.AuthRequired, 403: e2.PluginError.Cloudflare, 404: e2.PluginError.NotFound, 429: e2.PluginError.RateLimited, 503: e2.PluginError.Cloudflare }, a2 = ["bot verification", "you are being redirected...", "un instant...", "one moment...", "just a moment...", "redirecting...", "attention required! | cloudflare"], n2 = /^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;
-    function l2(e3) {
+    function o2(e3) {
       return Boolean(e3 && n2.test(e3));
     }
-    __name(l2, "l");
-    function o2(e3) {
+    __name(o2, "o");
+    function l2(e3) {
       var t3 = e3.match(/^https?:\/\/([^/?#]+)/i), r3 = (t3 ? t3[1] : "").toLowerCase().replace(/^www\./, "");
       if (!r3) return "";
       var a3 = r3.split(".");
       return a3.length > 1 && a3.pop(), a3.join(".");
     }
-    __name(o2, "o");
+    __name(l2, "l");
     function i2(e3, t3) {
       var r3 = (null == t3 ? void 0 : t3.message) || e3, a3 = new Error(r3);
       return a3.name = "PluginError", a3.code = e3, void 0 !== (null == t3 ? void 0 : t3.status) && (a3.status = t3.status), (null == t3 ? void 0 : t3.url) && (a3.url = t3.url), a3;
     }
     __name(i2, "i");
     function s2(t3, a3, n3) {
-      var l3, o3 = null !== (l3 = r2[t3]) && void 0 !== l3 ? l3 : e2.PluginError.NetworkError, s3 = o3 === e2.PluginError.NetworkError && t3 ? "Could not reach site (".concat(t3, "), please try to open in webview.") : o3;
-      return i2(o3, { status: t3, message: a3 || s3, url: n3 });
+      var o3, l3 = null !== (o3 = r2[t3]) && void 0 !== o3 ? o3 : e2.PluginError.NetworkError, s3 = l3 === e2.PluginError.NetworkError && t3 ? "Could not reach site (".concat(t3, "), please try to open in webview.") : l3;
+      return i2(l3, { status: t3, message: a3 || s3, url: n3 });
     }
     __name(s2, "s");
     function u2(e3, t3, r3) {
-      if (l2(r3)) return false;
+      if (o2(r3)) return false;
       if (t3 && r3) {
-        var n3 = o2(t3), i3 = o2(r3);
+        var n3 = l2(t3), i3 = l2(r3);
         if (n3 && i3 && n3 !== i3) return true;
       }
       var s3 = e3.match(/<title[^>]*>([^<]*)<\/title>/i), u3 = s3 ? s3[1].trim().toLowerCase() : "";
@@ -25721,20 +25721,20 @@ var LNReaderPlugin = (() => {
     __name(a2, "a");
     e(t2, r2), t2.prototype = null === r2 ? Object.create(r2) : (a2.prototype = r2.prototype, new a2());
   }), a = function(e2, t2, r2, a2) {
-    return new (r2 || (r2 = Promise))(function(n2, l2) {
-      function o2(e3) {
+    return new (r2 || (r2 = Promise))(function(n2, o2) {
+      function l2(e3) {
         try {
           s2(a2.next(e3));
         } catch (e4) {
-          l2(e4);
+          o2(e4);
         }
       }
-      __name(o2, "o");
+      __name(l2, "l");
       function i2(e3) {
         try {
           s2(a2.throw(e3));
         } catch (e4) {
-          l2(e4);
+          o2(e4);
         }
       }
       __name(i2, "i");
@@ -25742,24 +25742,24 @@ var LNReaderPlugin = (() => {
         var t3;
         e3.done ? n2(e3.value) : (t3 = e3.value, t3 instanceof r2 ? t3 : new r2(function(e4) {
           e4(t3);
-        })).then(o2, i2);
+        })).then(l2, i2);
       }
       __name(s2, "s");
       s2((a2 = a2.apply(e2, t2 || [])).next());
     });
   }, n = function(e2, t2) {
-    var r2, a2, n2, l2 = { label: 0, sent: /* @__PURE__ */ __name(function() {
+    var r2, a2, n2, o2 = { label: 0, sent: /* @__PURE__ */ __name(function() {
       if (1 & n2[0]) throw n2[1];
       return n2[1];
-    }, "sent"), trys: [], ops: [] }, o2 = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
-    return o2.next = i2(0), o2.throw = i2(1), o2.return = i2(2), "function" == typeof Symbol && (o2[Symbol.iterator] = function() {
+    }, "sent"), trys: [], ops: [] }, l2 = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
+    return l2.next = i2(0), l2.throw = i2(1), l2.return = i2(2), "function" == typeof Symbol && (l2[Symbol.iterator] = function() {
       return this;
-    }), o2;
+    }), l2;
     function i2(i3) {
       return function(s2) {
         return function(i4) {
           if (r2) throw new TypeError("Generator is already executing.");
-          for (; o2 && (o2 = 0, i4[0] && (l2 = 0)), l2; ) try {
+          for (; l2 && (l2 = 0, i4[0] && (o2 = 0)), o2; ) try {
             if (r2 = 1, a2 && (n2 = 2 & i4[0] ? a2.return : i4[0] ? a2.throw || ((n2 = a2.return) && n2.call(a2), 0) : a2.next) && !(n2 = n2.call(a2, i4[1])).done) return n2;
             switch (a2 = 0, n2 && (i4 = [2 & i4[0], n2.value]), i4[0]) {
               case 0:
@@ -25767,34 +25767,34 @@ var LNReaderPlugin = (() => {
                 n2 = i4;
                 break;
               case 4:
-                return l2.label++, { value: i4[1], done: false };
+                return o2.label++, { value: i4[1], done: false };
               case 5:
-                l2.label++, a2 = i4[1], i4 = [0];
+                o2.label++, a2 = i4[1], i4 = [0];
                 continue;
               case 7:
-                i4 = l2.ops.pop(), l2.trys.pop();
+                i4 = o2.ops.pop(), o2.trys.pop();
                 continue;
               default:
-                if (!(n2 = l2.trys, (n2 = n2.length > 0 && n2[n2.length - 1]) || 6 !== i4[0] && 2 !== i4[0])) {
-                  l2 = 0;
+                if (!(n2 = o2.trys, (n2 = n2.length > 0 && n2[n2.length - 1]) || 6 !== i4[0] && 2 !== i4[0])) {
+                  o2 = 0;
                   continue;
                 }
                 if (3 === i4[0] && (!n2 || i4[1] > n2[0] && i4[1] < n2[3])) {
-                  l2.label = i4[1];
+                  o2.label = i4[1];
                   break;
                 }
-                if (6 === i4[0] && l2.label < n2[1]) {
-                  l2.label = n2[1], n2 = i4;
+                if (6 === i4[0] && o2.label < n2[1]) {
+                  o2.label = n2[1], n2 = i4;
                   break;
                 }
-                if (n2 && l2.label < n2[2]) {
-                  l2.label = n2[2], l2.ops.push(i4);
+                if (n2 && o2.label < n2[2]) {
+                  o2.label = n2[2], o2.ops.push(i4);
                   break;
                 }
-                n2[2] && l2.ops.pop(), l2.trys.pop();
+                n2[2] && o2.ops.pop(), o2.trys.pop();
                 continue;
             }
-            i4 = t2.call(e2, l2);
+            i4 = t2.call(e2, o2);
           } catch (e3) {
             i4 = [6, e3], a2 = 0;
           } finally {
@@ -25808,20 +25808,20 @@ var LNReaderPlugin = (() => {
     __name(i2, "i");
   };
   Object.defineProperty(exports, "__esModule", { value: true }), exports.NovelFirePlugin = void 0;
-  var l = (init_browser(), __toCommonJS(browser_exports)), o = (init_fetch2(), __toCommonJS(fetch_exports)), i = (init_novelStatus(), __toCommonJS(novelStatus_exports)), s = (init_storage2(), __toCommonJS(storage_exports)), u = (init_pluginError2(), __toCommonJS(pluginError_exports)) || t, c = /Some novel pages moved|Page Not Found 404|Chapter not found/i, v = /^(chapter|ch\.?)[\s-]*\d+/i, h = /^[–—\-\s:]+/, p = /[\u200B-\u200D\uFEFF]/g;
-  function d(e2, t2) {
-    var r2 = e2.replace(h, "").trim(), a2 = String(t2).trim(), n2 = a2.match(/\d+/), l2 = n2 ? n2[0] : "";
-    if (v.test(r2) || l2.length > 0 && r2.startsWith(l2) && (r2.length === l2.length || !/\d/.test(r2[l2.length]))) return r2;
-    var o2 = "number" == typeof t2 ? "Chapter ".concat(t2) : a2.startsWith("Ch") || a2.startsWith("Chapter") ? a2 : "Chapter ".concat(a2);
-    return r2 ? "".concat(o2, " ").concat(r2) : o2;
+  var o = (init_browser(), __toCommonJS(browser_exports)), l = (init_fetch2(), __toCommonJS(fetch_exports)), i = (init_novelStatus(), __toCommonJS(novelStatus_exports)), s = (init_storage2(), __toCommonJS(storage_exports)), u = (init_pluginError2(), __toCommonJS(pluginError_exports)) || t, c = /Some novel pages moved|Page Not Found 404|Chapter not found/i, v = /^(chapter|ch\.?)[\s-]*\d+/i, d = /^[–—\-\s:]+/, h = /[\u200B-\u200D\uFEFF]/g;
+  function p(e2, t2) {
+    var r2 = e2.replace(d, "").trim(), a2 = String(t2).trim(), n2 = a2.match(/\d+/), o2 = n2 ? n2[0] : "";
+    if (v.test(r2) || o2.length > 0 && r2.startsWith(o2) && (r2.length === o2.length || !/\d/.test(r2[o2.length]))) return r2;
+    var l2 = "number" == typeof t2 ? "Chapter ".concat(t2) : a2.startsWith("Ch") || a2.startsWith("Chapter") ? a2 : "Chapter ".concat(a2);
+    return r2 ? "".concat(l2, " ").concat(r2) : l2;
   }
-  __name(d, "d");
+  __name(p, "p");
   var g = function() {
     function e2(e3) {
       var t2, r2, a2;
       this.webStorageUtilized = true, this.novelList = /* @__PURE__ */ new Set(), this.draw = 0, this.pluginSettings = { pageLength: { value: "", label: "Page Mode (Change if Broken)", type: "Switch" }, singlePage: { value: "", label: "Force load all chapters on a single page (Slower & use more data)", type: "Switch" } }, this.singlePage = s.storage.get("singlePage"), this.pageLength = s.storage.get("pageLength"), this.id = e3.id, this.name = e3.sourceName, this.icon = "multisrc/novelfire/".concat(e3.id.toLowerCase(), "/icon.png"), this.site = e3.sourceSite;
-      var n2 = (null === (t2 = e3.options) || void 0 === t2 ? void 0 : t2.majorVer) || 1, l2 = (null === (r2 = e3.options) || void 0 === r2 ? void 0 : r2.minorVer) || 0, o2 = ((null === (a2 = e3.options) || void 0 === a2 ? void 0 : a2.versionIncrement) || 0) + 1;
-      this.version = "".concat(n2, ".").concat(l2, ".").concat(o2), this.options = e3.options, this.filters = e3.filters;
+      var n2 = (null === (t2 = e3.options) || void 0 === t2 ? void 0 : t2.majorVer) || 1, o2 = (null === (r2 = e3.options) || void 0 === r2 ? void 0 : r2.minorVer) || 0, l2 = ((null === (a2 = e3.options) || void 0 === a2 ? void 0 : a2.versionIncrement) || 0) + 1;
+      this.version = "".concat(n2, ".").concat(o2, ".").concat(l2), this.options = e3.options, this.filters = e3.filters;
     }
     __name(e2, "e");
     return e2.prototype.getCheerio = function(e3, t2) {
@@ -25830,9 +25830,9 @@ var LNReaderPlugin = (() => {
         return void 0 === r2 && (r2 = u.PluginError.NovelNotFound), n(this, function(n2) {
           switch (n2.label) {
             case 0:
-              return [4, (0, o.fetchApi)(e4)];
+              return [4, (0, l.fetchApi)(e4)];
             case 1:
-              return a2 = n2.sent(), (0, u.checkResponse)(a2, { search: t3, notFoundCode: r2 }), s2 = l.load, [4, a2.text()];
+              return a2 = n2.sent(), (0, u.checkResponse)(a2, { search: t3, notFoundCode: r2 }), s2 = o.load, [4, a2.text()];
             case 2:
               if (i2 = s2.apply(void 0, [n2.sent()]), /Page Not Found\s*404/i.test(i2("title").text())) throw (0, u.createPluginError)(r2, { url: e4 });
               if (i2("title").text().includes("Cloudflare")) throw (0, u.createPluginError)(u.PluginError.Cloudflare, { url: e4 });
@@ -25841,54 +25841,167 @@ var LNReaderPlugin = (() => {
         });
       });
     }, e2.prototype.parseNovels = function(e3, t2, r2) {
-      var a2, n2, l2;
+      var a2, n2, o2;
       void 0 === t2 && (t2 = ".novel-item"), void 0 === r2 && (r2 = false);
-      for (var o2 = [], i2 = 0, s2 = e3(t2).toArray(); i2 < s2.length; i2++) {
+      for (var l2 = [], i2 = 0, s2 = e3(t2).toArray(); i2 < s2.length; i2++) {
         var u2 = e3(s2[i2]), c2 = null !== (a2 = u2.find("a").attr("title")) && void 0 !== a2 ? a2 : u2.find("h4").text().trim(), v2 = null !== (n2 = u2.children("a").attr("href")) && void 0 !== n2 ? n2 : u2.find("h4 a").attr("href");
         if (v2) {
-          var h2 = new URL(v2, this.site).pathname.substring(1);
-          if (r2) this.novelList.add(h2);
+          var d2 = new URL(v2, this.site).pathname.substring(1);
+          if (r2) this.novelList.add(d2);
           else {
-            if (this.novelList.has(h2)) continue;
-            this.novelList.add(h2);
+            if (this.novelList.has(d2)) continue;
+            this.novelList.add(d2);
           }
-          var p2 = u2.find(".novel-cover > img"), d2 = null !== (l2 = p2.attr("data-src")) && void 0 !== l2 ? l2 : p2.attr("src"), g2 = d2 ? new URL(d2, this.site).href : void 0;
-          o2.push({ name: c2, cover: g2, path: h2 });
+          var h2 = u2.find(".novel-cover > img"), p2 = null !== (o2 = h2.attr("data-src")) && void 0 !== o2 ? o2 : h2.attr("src"), g2 = p2 ? new URL(p2, this.site).href : void 0;
+          l2.push({ name: c2, cover: g2, path: d2 });
         }
       }
-      return o2;
+      return l2;
     }, e2.prototype.popularNovels = function(e3, t2) {
       return a(this, arguments, void 0, function(e4, t3) {
-        var r2, a2, l2 = t3.showLatestNovels, o2 = t3.filters;
+        var r2, a2, o2, l2 = t3.showLatestNovels, i2 = t3.filters;
         return n(this, function(t4) {
           switch (t4.label) {
             case 0:
-              return 1 === e4 && (this.novelList.clear(), this.draw = 0), r2 = this.buildSearchParams(e4, l2, o2), [4, this.getCheerio("".concat(this.site, "search-adv?").concat(r2.toString()), false)];
+              return 1 === e4 && (this.novelList.clear(), this.draw = 0), [4, this.buildSearchParams(e4, l2, i2)];
             case 1:
-              return a2 = t4.sent(), [2, this.parseNovels(a2, ".novel-item", 1 === e4)];
+              return r2 = t4.sent(), [4, this.getCheerio("".concat(this.site, "search-adv?").concat(r2.toString()), false)];
+            case 2:
+              return a2 = t4.sent(), this.assertChapterFilterApplied(a2, null === (o2 = null == i2 ? void 0 : i2.chapters) || void 0 === o2 ? void 0 : o2.value), [2, this.parseNovels(a2, ".novel-item", 1 === e4)];
           }
         });
       });
     }, e2.prototype.buildSearchParams = function(e3, t2, r2) {
-      for (var a2, n2, l2, o2, i2, s2, u2, c2, v2, h2, p2, d2 = new URLSearchParams(), g2 = 0, f2 = (null === (a2 = null == r2 ? void 0 : r2.language) || void 0 === a2 ? void 0 : a2.value) || []; g2 < f2.length; g2++) {
-        var b2 = f2[g2];
-        d2.append("country_id[]", b2);
+      return a(this, void 0, void 0, function() {
+        var a2, o2, l2, i2, s2, u2, c2, v2, d2, h2, p2, g2, f2, b2, m, w, y, P, C, S, N, x, E, k, _, A, F, L, R, I, T, O, M, j, U, q, V, B;
+        return n(this, function(n2) {
+          switch (n2.label) {
+            case 0:
+              return a2 = new URLSearchParams(), (null === (x = this.options) || void 0 === x ? void 0 : x.advSearchV2) ? ("string" == typeof (f2 = null === (E = null == r2 ? void 0 : r2.language) || void 0 === E ? void 0 : E.value) && "-1" !== f2 && a2.append("country_id", f2), (o2 = null === (k = null == r2 ? void 0 : r2.chapters) || void 0 === k ? void 0 : k.value) && "0" !== o2 && (l2 = String(o2).split(","), i2 = l2[0], s2 = l2[1], i2 && a2.append("chapter_min", i2), s2 && a2.append("chapter_max", s2)), a2.append("content_rating", (null === (_ = null == r2 ? void 0 : r2.content_rating) || void 0 === _ ? void 0 : _.value) || "-1"), a2.append("latest_release_date", (null === (A = null == r2 ? void 0 : r2.latest_release_date) || void 0 === A ? void 0 : A.value) || "-1"), u2 = null === (F = null == r2 ? void 0 : r2.tags) || void 0 === F ? void 0 : F.value, (c2 = Array.isArray(u2) ? u2.join(",") : u2) && String(c2).trim() ? (v2 = 0, [4, this.resolveTagIds(String(c2))]) : [3, 4]) : [3, 5];
+            case 1:
+              d2 = n2.sent(), n2.label = 2;
+            case 2:
+              if (!(v2 < d2.length)) return [3, 4];
+              h2 = d2[v2], a2.append("tags[]", h2), n2.label = 3;
+            case 3:
+              return v2++, [3, 2];
+            case 4:
+              return [3, 6];
+            case 5:
+              for (p2 = 0, g2 = (null === (L = null == r2 ? void 0 : r2.language) || void 0 === L ? void 0 : L.value) || []; p2 < g2.length; p2++) f2 = g2[p2], a2.append("country_id[]", f2);
+              for (a2.append("totalchapter", (null === (R = null == r2 ? void 0 : r2.chapters) || void 0 === R ? void 0 : R.value) || "0"), b2 = 0, m = (null === (I = null == r2 ? void 0 : r2.tags) || void 0 === I ? void 0 : I.value) || []; b2 < m.length; b2++) P = m[b2], a2.append("tags[]", P);
+              for (w = 0, y = (null === (T = null == r2 ? void 0 : r2.tags_excluded) || void 0 === T ? void 0 : T.value) || []; w < y.length; w++) P = y[w], a2.append("tags_excluded[]", P);
+              n2.label = 6;
+            case 6:
+              for (a2.append("ctgcon", (null === (O = null == r2 ? void 0 : r2.genre_operator) || void 0 === O ? void 0 : O.value) || "and"), C = 0, S = (null === (M = null == r2 ? void 0 : r2.genres) || void 0 === M ? void 0 : M.value) || []; C < S.length; C++) N = S[C], a2.append("categories[]", N);
+              return a2.append("ratcon", (null === (j = null == r2 ? void 0 : r2.rating_operator) || void 0 === j ? void 0 : j.value) || "min"), a2.append("rating", (null === (U = null == r2 ? void 0 : r2.rating) || void 0 === U ? void 0 : U.value) || "0"), a2.append("status", (null === (q = null == r2 ? void 0 : r2.status) || void 0 === q ? void 0 : q.value) || "-1"), a2.append("sort", t2 ? "date" : (null === (V = null == r2 ? void 0 : r2.sort) || void 0 === V ? void 0 : V.value) || "rank-top"), a2.append("tagcon", (null === (B = null == r2 ? void 0 : r2.tagcon) || void 0 === B ? void 0 : B.value) || "and"), a2.append("page", e3.toString()), [2, a2];
+          }
+        });
+      });
+    }, e2.prototype.assertChapterFilterApplied = function(e3, t2) {
+      var r2;
+      if ((null === (r2 = this.options) || void 0 === r2 ? void 0 : r2.advSearchV2) && t2 && "0" !== t2) {
+        var a2 = String(t2).split(",").map(Number), n2 = a2[0], o2 = a2[1];
+        if (Number.isFinite(n2) && Number.isFinite(o2)) {
+          var l2 = [];
+          if (e3(".novel-item .icon-book-open").each(function(t3, r3) {
+            var a3 = e3(r3).parent().text().match(/([\d,]+)\s*Chapters/i);
+            if (a3) {
+              var n3 = Number(a3[1].replace(/,/g, ""));
+              Number.isFinite(n3) && l2.push(n3);
+            }
+          }), !(l2.length < 3 || l2.some(function(e4) {
+            return e4 >= n2 && e4 <= o2;
+          }))) throw (0, u.createPluginError)(u.PluginError.InvalidResponse, { message: "Chapter filter was not applied by the source \u2014 the site may have changed." });
+        }
       }
-      d2.append("totalchapter", (null === (n2 = null == r2 ? void 0 : r2.chapters) || void 0 === n2 ? void 0 : n2.value) || "0");
-      for (var m = 0, w = (null === (l2 = null == r2 ? void 0 : r2.tags) || void 0 === l2 ? void 0 : l2.value) || []; m < w.length; m++) {
-        var y = w[m];
-        d2.append("tags[]", y);
+    }, e2.prototype.getTagIndex = function() {
+      return a(this, void 0, void 0, function() {
+        var e3, t2 = this;
+        return n(this, function(r2) {
+          switch (r2.label) {
+            case 0:
+              if (this.tagIndexPromise) return [2, this.tagIndexPromise];
+              this.tagIndexPromise = a(t2, void 0, void 0, function() {
+                var e4, t3, r3, a2, o2, i2, c2, v2, d2;
+                return n(this, function(n2) {
+                  switch (n2.label) {
+                    case 0:
+                      e4 = "".concat(this.id, "_tagIndex"), t3 = /* @__PURE__ */ __name(function() {
+                        return (0, u.createPluginError)(u.PluginError.InvalidResponse, { message: "Source returned an unexpected tag list." });
+                      }, "t");
+                      try {
+                        if ((r3 = JSON.parse(String(s.storage.get(e4) || "null"))) && Date.now() - Number(r3.at) < 6048e5 && Array.isArray(r3.tags) && r3.tags.length > 0) return [2, this.buildTagIndex(r3.tags)];
+                      } catch (e5) {
+                      }
+                      return [4, (0, l.fetchApi)("".concat(this.site, "ajax/getTags"))];
+                    case 1:
+                      a2 = n2.sent(), (0, u.checkResponse)(a2), n2.label = 2;
+                    case 2:
+                      return n2.trys.push([2, 4, , 5]), c2 = (i2 = JSON).parse, [4, a2.text()];
+                    case 3:
+                      return o2 = c2.apply(i2, [n2.sent()]), [3, 5];
+                    case 4:
+                      throw n2.sent(), t3();
+                    case 5:
+                      if (v2 = null == o2 ? void 0 : o2.data, !Array.isArray(v2)) throw t3();
+                      if (0 === (d2 = v2.flatMap(function(e5) {
+                        var t4 = e5, r4 = null == t4 ? void 0 : t4.id, a3 = "string" == typeof (null == t4 ? void 0 : t4.name) ? t4.name.trim() : "", n3 = "number" == typeof r4 || "string" == typeof r4 ? String(r4) : "";
+                        return n3 && a3 ? [{ id: n3, name: a3 }] : [];
+                      })).length) throw t3();
+                      return s.storage.set(e4, JSON.stringify({ at: Date.now(), tags: d2 })), [2, this.buildTagIndex(d2)];
+                  }
+                });
+              }), r2.label = 1;
+            case 1:
+              return r2.trys.push([1, 3, , 4]), [4, this.tagIndexPromise];
+            case 2:
+              return [2, r2.sent()];
+            case 3:
+              throw e3 = r2.sent(), this.tagIndexPromise = void 0, e3;
+            case 4:
+              return [2];
+          }
+        });
+      });
+    }, e2.prototype.buildTagIndex = function(e3) {
+      for (var t2 = {}, r2 = 0, a2 = e3; r2 < a2.length; r2++) {
+        var n2 = a2[r2], o2 = n2.name.toLowerCase();
+        o2 && !t2[o2] && (t2[o2] = n2.id);
       }
-      for (var P = 0, C = (null === (o2 = null == r2 ? void 0 : r2.tags_excluded) || void 0 === o2 ? void 0 : o2.value) || []; P < C.length; P++) {
-        y = C[P];
-        d2.append("tags_excluded[]", y);
-      }
-      d2.append("ctgcon", (null === (i2 = null == r2 ? void 0 : r2.genre_operator) || void 0 === i2 ? void 0 : i2.value) || "and");
-      for (var S = 0, N = (null === (s2 = null == r2 ? void 0 : r2.genres) || void 0 === s2 ? void 0 : s2.value) || []; S < N.length; S++) {
-        var E = N[S];
-        d2.append("categories[]", E);
-      }
-      return d2.append("ratcon", (null === (u2 = null == r2 ? void 0 : r2.rating_operator) || void 0 === u2 ? void 0 : u2.value) || "min"), d2.append("rating", (null === (c2 = null == r2 ? void 0 : r2.rating) || void 0 === c2 ? void 0 : c2.value) || "0"), d2.append("status", (null === (v2 = null == r2 ? void 0 : r2.status) || void 0 === v2 ? void 0 : v2.value) || "-1"), d2.append("sort", t2 ? "date" : (null === (h2 = null == r2 ? void 0 : r2.sort) || void 0 === h2 ? void 0 : h2.value) || "rank-top"), d2.append("tagcon", (null === (p2 = null == r2 ? void 0 : r2.tagcon) || void 0 === p2 ? void 0 : p2.value) || "and"), d2.append("page", e3.toString()), d2;
+      return { tags: e3, byName: t2 };
+    }, e2.prototype.resolveTagIds = function(e3) {
+      return a(this, void 0, void 0, function() {
+        var t2, r2, a2, o2, l2, i2, s2, c2;
+        return n(this, function(n2) {
+          switch (n2.label) {
+            case 0:
+              return t2 = e3.split(",").map(function(e4) {
+                return e4.trim();
+              }).filter(Boolean), 0 === t2.length ? [2, []] : [4, this.getTagIndex()];
+            case 1:
+              for (r2 = n2.sent(), a2 = [], o2 = [], l2 = 0, i2 = t2; l2 < i2.length; l2++) s2 = i2[l2], /^\d+$/.test(s2) ? a2.push(s2) : (c2 = r2.byName[s2.toLowerCase()]) ? a2.push(c2) : o2.push(s2);
+              if (o2.length > 0) throw (0, u.createPluginError)(u.PluginError.InvalidResponse, { message: "Unknown tag(s): ".concat(o2.join(", "), ". Pick one from the suggestions.") });
+              return [2, a2];
+          }
+        });
+      });
+    }, e2.prototype.getFilterSuggestions = function(e3, t2) {
+      return a(this, void 0, void 0, function() {
+        var r2, a2;
+        return n(this, function(n2) {
+          switch (n2.label) {
+            case 0:
+              return "tags" !== e3 ? [2, []] : [4, this.getTagIndex()];
+            case 1:
+              return r2 = n2.sent(), a2 = t2.trim().toLowerCase(), [2, (a2 ? r2.tags.filter(function(e4) {
+                return e4.name.toLowerCase().includes(a2);
+              }) : r2.tags).slice(0, 20).map(function(e4) {
+                return { label: e4.name, value: e4.name };
+              })];
+          }
+        });
+      });
     }, e2.prototype.finalizeChapters = function(e3) {
       var t2 = /* @__PURE__ */ new Set();
       return e3.filter(function(e4) {
@@ -25901,58 +26014,58 @@ var LNReaderPlugin = (() => {
       var r2 = t2.flatMap(function(t3) {
         var r3, a2 = Number(t3.n_sort);
         if (isNaN(a2)) return [];
-        var n2 = (t3.title || "").trim(), o2 = String(t3.slug || "").replace(/^chapter-[\d.]+-?/i, "").trim(), i2 = n2 || o2, s2 = (i2.includes("<") || i2.includes("&") ? (0, l.load)(i2).text() : i2).replace(p, "").trim();
-        return [{ name: s2 ? d(s2, a2) : "Chapter ".concat(a2), path: null !== (r3 = t3.path) && void 0 !== r3 ? r3 : "".concat(e3, "/chapter-").concat(a2), chapterNumber: a2 }];
+        var n2 = (t3.title || "").trim(), l2 = String(t3.slug || "").replace(/^chapter-[\d.]+-?/i, "").trim(), i2 = n2 || l2, s2 = (i2.includes("<") || i2.includes("&") ? (0, o.load)(i2).text() : i2).replace(h, "").trim();
+        return [{ name: s2 ? p(s2, a2) : "Chapter ".concat(a2), path: null !== (r3 = t3.path) && void 0 !== r3 ? r3 : "".concat(e3, "/chapter-").concat(a2), chapterNumber: a2 }];
       });
       return this.finalizeChapters(r2);
     }, e2.prototype.getAllChapters = function(e3, t2, r2) {
       return a(this, void 0, void 0, function() {
-        var a2, l2, i2, s2, c2, v2, h2, p2;
+        var a2, o2, i2, s2, c2, v2, d2, h2;
         return n(this, function(n2) {
           switch (n2.label) {
             case 0:
-              return a2 = this.pageLength ? 100 : -1, l2 = "".concat(this.site, "ajax/listChapterDataAjax"), i2 = -1 === a2 ? 0 : (parseInt(r2) - 1) * a2, this.draw++, s2 = new URLSearchParams({ draw: this.draw.toString(), "columns[0][data]": "n_sort", "columns[0][name]": "cmm_posts_detail.n_sort", "columns[0][searchable]": "true", "columns[0][orderable]": "true", "columns[0][search][value]": "", "columns[0][search][regex]": "false", "columns[1][data]": "bookmark_created_at", "columns[1][name]": "bookmark_chapters.created_at", "columns[1][searchable]": "false", "columns[1][orderable]": "true", "columns[1][search][value]": "", "columns[1][search][regex]": "false", "order[0][column]": "0", "order[0][dir]": "asc", "order[0][name]": "cmm_posts_detail.n_sort", start: i2.toString(), length: a2.toString(), "search[value]": "", "search[regex]": "false", post_id: t2, only_bookmark: "false", _: Date.now().toString() }), [4, (0, o.fetchApi)("".concat(l2, "?").concat(s2.toString()))];
+              return a2 = this.pageLength ? 100 : -1, o2 = "".concat(this.site, "ajax/listChapterDataAjax"), i2 = -1 === a2 ? 0 : (parseInt(r2) - 1) * a2, this.draw++, s2 = new URLSearchParams({ draw: this.draw.toString(), "columns[0][data]": "n_sort", "columns[0][name]": "cmm_posts_detail.n_sort", "columns[0][searchable]": "true", "columns[0][orderable]": "true", "columns[0][search][value]": "", "columns[0][search][regex]": "false", "columns[1][data]": "bookmark_created_at", "columns[1][name]": "bookmark_chapters.created_at", "columns[1][searchable]": "false", "columns[1][orderable]": "true", "columns[1][search][value]": "", "columns[1][search][regex]": "false", "order[0][column]": "0", "order[0][dir]": "asc", "order[0][name]": "cmm_posts_detail.n_sort", start: i2.toString(), length: a2.toString(), "search[value]": "", "search[regex]": "false", post_id: t2, only_bookmark: "false", _: Date.now().toString() }), [4, (0, l.fetchApi)("".concat(o2, "?").concat(s2.toString()))];
             case 1:
               if (429 === (c2 = n2.sent()).status) throw new f();
               return [4, c2.text()];
             case 2:
               if ((v2 = n2.sent()).includes("You are being rate limited")) throw new f();
-              if (v2.includes("Page Not Found 404")) throw (0, u.createPluginError)(u.PluginError.NovelNotFound, { message: "Chapter list not found; the novel may have been removed.", url: l2 });
+              if (v2.includes("Page Not Found 404")) throw (0, u.createPluginError)(u.PluginError.NovelNotFound, { message: "Chapter list not found; the novel may have been removed.", url: o2 });
               try {
-                h2 = JSON.parse(v2);
+                d2 = JSON.parse(v2);
               } catch (e4) {
-                throw (0, u.createPluginError)(u.PluginError.InvalidResponse, { message: "Source returned an unexpected response.", url: l2 });
+                throw (0, u.createPluginError)(u.PluginError.InvalidResponse, { message: "Source returned an unexpected response.", url: o2 });
               }
-              if (!Array.isArray(null == h2 ? void 0 : h2.data)) throw (0, u.createPluginError)(u.PluginError.InvalidResponse, { message: "Source returned an unexpected chapter list.", url: l2 });
-              if (0 === (p2 = this.buildChapterItems(e3, h2.data)).length && Number(h2.recordsTotal) > 0) throw (0, u.createPluginError)(u.PluginError.InvalidResponse, { message: "Source reported ".concat(h2.recordsTotal, " chapters but returned none."), url: l2 });
-              return [2, p2];
+              if (!Array.isArray(null == d2 ? void 0 : d2.data)) throw (0, u.createPluginError)(u.PluginError.InvalidResponse, { message: "Source returned an unexpected chapter list.", url: o2 });
+              if (0 === (h2 = this.buildChapterItems(e3, d2.data)).length && Number(d2.recordsTotal) > 0) throw (0, u.createPluginError)(u.PluginError.InvalidResponse, { message: "Source reported ".concat(d2.recordsTotal, " chapters but returned none."), url: o2 });
+              return [2, h2];
           }
         });
       });
     }, e2.prototype.getAllChaptersForce = function(e3, t2) {
       return a(this, void 0, void 0, function() {
-        var r2, a2, l2, o2, i2, s2, u2, c2, v2, h2, p2, d2, g2, b2, m, w, y, P, C, S = this;
+        var r2, a2, o2, l2, i2, s2, u2, c2, v2, d2, h2, p2, g2, b2, m, w, y, P, C, S = this;
         return n(this, function(n2) {
           switch (n2.label) {
             case 0:
               r2 = Array.from({ length: t2 }, function(e4, t3) {
                 return t3 + 1;
-              }), a2 = [], l2 = 5, o2 = 10, i2 = 3.5, s2 = [], u2 = 0, n2.label = 1;
+              }), a2 = [], o2 = 5, l2 = 10, i2 = 3.5, s2 = [], u2 = 0, n2.label = 1;
             case 1:
               if (!(u2 < r2.length)) return [3, 11];
-              c2 = r2.slice(u2, u2 + l2), v2 = c2[0], h2 = c2[c2.length - 1], p2 = 0, n2.label = 2;
+              c2 = r2.slice(u2, u2 + o2), v2 = c2[0], d2 = c2[c2.length - 1], h2 = 0, n2.label = 2;
             case 2:
-              if (!(p2 < o2)) return [3, 10];
+              if (!(h2 < l2)) return [3, 10];
               n2.label = 3;
             case 3:
               return n2.trys.push([3, 5, , 9]), [4, Promise.all(c2.map(function(t3) {
                 return S.parsePage(e3, t3.toString());
               }))];
             case 4:
-              return d2 = n2.sent(), s2.push.apply(s2, d2), [3, 10];
+              return p2 = n2.sent(), s2.push.apply(s2, p2), [3, 10];
             case 5:
               if (!((g2 = n2.sent()) instanceof f)) return [3, 7];
-              if (p2 += 1, console.warn("[pages=".concat(v2, "-").concat(h2, "] Source is rate limiting requests. Retry attempt ").concat(p2 + 1, " in ").concat(i2, " seconds...")), p2 === o2) throw g2;
+              if (h2 += 1, console.warn("[pages=".concat(v2, "-").concat(d2, "] Source is rate limiting requests. Retry attempt ").concat(h2 + 1, " in ").concat(i2, " seconds...")), h2 === l2) throw g2;
               return [4, new Promise(function(e4) {
                 return setTimeout(e4, 1e3 * i2);
               })];
@@ -25965,7 +26078,7 @@ var LNReaderPlugin = (() => {
             case 9:
               return [3, 2];
             case 10:
-              return u2 += l2, [3, 1];
+              return u2 += o2, [3, 1];
             case 11:
               for (b2 = 0, m = s2; b2 < m.length; b2++) if ((w = m[b2]).chapters) for (y = 0, P = w.chapters; y < P.length; y++) C = P[y], a2.push(C);
               return [2, a2];
@@ -25974,36 +26087,36 @@ var LNReaderPlugin = (() => {
       });
     }, e2.prototype.parseNovel = function(e3) {
       return a(this, void 0, void 0, function() {
-        var t2, r2, a2, l2, o2, c2, v2, h2, p2, d2, g2, f2, b2, m, w, y, P, C, S, N, E;
+        var t2, r2, a2, o2, l2, c2, v2, d2, h2, p2, g2, f2, b2, m, w, y, P, C, S, N, x;
         return n(this, function(n2) {
           switch (n2.label) {
             case 0:
               return this.draw = 0, [4, this.getCheerio(this.site + e3, false)];
             case 1:
-              if (t2 = n2.sent(), r2 = this.site, (a2 = t2("#novel-report").attr("report-post_id")) && s.storage.set("".concat(this.id, "_").concat(e3.split("/").pop()), a2), (l2 = { path: e3, totalPages: 1 }).name = null !== (P = null !== (y = t2(".novel-title").text().trim()) && void 0 !== y ? y : t2(".cover > img").attr("alt")) && void 0 !== P ? P : "No Titled Found", (o2 = null !== (C = t2(".cover > img").attr("data-src")) && void 0 !== C ? C : t2(".cover > img").attr("src")) && (l2.cover = new URL(o2, r2).href), l2.genres = t2(".categories .property-item").map(function(e4, r3) {
+              if (t2 = n2.sent(), r2 = this.site, (a2 = t2("#novel-report").attr("report-post_id")) && s.storage.set("".concat(this.id, "_").concat(e3.split("/").pop()), a2), (o2 = { path: e3, totalPages: 1 }).name = null !== (P = null !== (y = t2(".novel-title").text().trim()) && void 0 !== y ? y : t2(".cover > img").attr("alt")) && void 0 !== P ? P : "No Titled Found", (l2 = null !== (C = t2(".cover > img").attr("data-src")) && void 0 !== C ? C : t2(".cover > img").attr("src")) && (o2.cover = new URL(l2, r2).href), o2.genres = t2(".categories .property-item").map(function(e4, r3) {
                 return t2(r3).text();
-              }).toArray().join(","), (c2 = t2(".summary .content")).find(".expand").remove(), c2.find("br").replaceWith("\n"), c2.find("p").before("\n").after("\n\n"), l2.summary = (null === (S = c2.text().split("\n").map(function(e4) {
+              }).toArray().join(","), (c2 = t2(".summary .content")).find(".expand").remove(), c2.find("br").replaceWith("\n"), c2.find("p").before("\n").after("\n\n"), o2.summary = (null === (S = c2.text().split("\n").map(function(e4) {
                 return e4.trim();
-              }).join("\n")) || void 0 === S ? void 0 : S.replace(/\n{3,}/g, "\n\n").trim()) || "Summary Not Found", l2.author = t2(".author .property-item > span").text().trim(), v2 = t2(".header-stats .ongoing").text() || t2(".header-stats .completed").text() || "Unknown", h2 = { ongoing: i.NovelStatus.Ongoing, hiatus: i.NovelStatus.OnHiatus, dropped: i.NovelStatus.Cancelled, cancelled: i.NovelStatus.Cancelled, completed: i.NovelStatus.Completed, unknown: i.NovelStatus.Unknown }, l2.status = null !== (N = h2[v2.toLowerCase()]) && void 0 !== N ? N : i.NovelStatus.Unknown, l2.rating = parseFloat(t2(".nub").text().trim()), p2 = /* @__PURE__ */ __name(function(e4) {
+              }).join("\n")) || void 0 === S ? void 0 : S.replace(/\n{3,}/g, "\n\n").trim()) || "Summary Not Found", o2.author = t2(".author .property-item > span").text().trim(), v2 = t2(".header-stats .ongoing").text() || t2(".header-stats .completed").text() || "Unknown", d2 = { ongoing: i.NovelStatus.Ongoing, hiatus: i.NovelStatus.OnHiatus, dropped: i.NovelStatus.Cancelled, cancelled: i.NovelStatus.Cancelled, completed: i.NovelStatus.Completed, unknown: i.NovelStatus.Unknown }, o2.status = null !== (N = d2[v2.toLowerCase()]) && void 0 !== N ? N : i.NovelStatus.Unknown, o2.rating = parseFloat(t2(".nub").text().trim()), h2 = /* @__PURE__ */ __name(function(e4) {
                 return t2(".header-stats i.icon-".concat(e4)).parent().text().trim();
-              }, "p"), (d2 = null === (E = t2(".reviews-latest-container .latest").text().match(/([\d,]+)\s*readers?/i)) || void 0 === E ? void 0 : E[1]) && (l2.ratingCount = Number(d2.replace(/,/g, ""))), g2 = t2(".chapter-latest-container .update").text().replace(/^updated\s*/i, "").trim(), l2.info = [{ label: "Views", value: p2("eye") }, { label: "Bookmarks", value: p2("bookmark") }, { label: "Rank", value: t2(".rating .rank strong").text().replace(/rank/i, "").trim() }, { label: "Updated", value: g2 }].filter(function(e4) {
+              }, "h"), (p2 = null === (x = t2(".reviews-latest-container .latest").text().match(/([\d,]+)\s*readers?/i)) || void 0 === x ? void 0 : x[1]) && (o2.ratingCount = Number(p2.replace(/,/g, ""))), g2 = t2(".chapter-latest-container .update").text().replace(/^updated\s*/i, "").trim(), o2.info = [{ label: "Views", value: h2("eye") }, { label: "Bookmarks", value: h2("bookmark") }, { label: "Rank", value: t2(".rating .rank strong").text().replace(/rank/i, "").trim() }, { label: "Updated", value: g2 }].filter(function(e4) {
                 return e4.value;
-              }), f2 = t2(".header-stats i.icon-book-open").parent().text().trim(), b2 = this.pageLength ? 100 : -1, l2.totalPages = -1 === b2 ? 1 : Math.ceil(parseInt(f2) / b2) || 1, 1 === l2.totalPages && !a2) throw (0, u.createPluginError)(u.PluginError.InvalidResponse, { message: "Source novel page no longer exposes a chapter id; the site may have changed.", url: this.site + e3 });
-              return 1 === l2.totalPages && a2 ? (m = l2, [4, this.getAllChapters(e3, a2, "1")]) : [3, 3];
+              }), f2 = t2(".header-stats i.icon-book-open").parent().text().trim(), b2 = this.pageLength ? 100 : -1, o2.totalPages = -1 === b2 ? 1 : Math.ceil(parseInt(f2) / b2) || 1, 1 === o2.totalPages && !a2) throw (0, u.createPluginError)(u.PluginError.InvalidResponse, { message: "Source novel page no longer exposes a chapter id; the site may have changed.", url: this.site + e3 });
+              return 1 === o2.totalPages && a2 ? (m = o2, [4, this.getAllChapters(e3, a2, "1")]) : [3, 3];
             case 2:
               m.chapters = n2.sent(), n2.label = 3;
             case 3:
-              return 100 === b2 && this.singlePage ? (w = l2, [4, this.getAllChaptersForce(l2.path, l2.totalPages)]) : [3, 5];
+              return 100 === b2 && this.singlePage ? (w = o2, [4, this.getAllChaptersForce(o2.path, o2.totalPages)]) : [3, 5];
             case 4:
-              w.chapters = n2.sent(), l2.totalPages = 1, n2.label = 5;
+              w.chapters = n2.sent(), o2.totalPages = 1, n2.label = 5;
             case 5:
-              return [2, l2];
+              return [2, o2];
           }
         });
       });
     }, e2.prototype.parsePage = function(e3, t2) {
       return a(this, void 0, void 0, function() {
-        var r2, a2, l2, o2 = this;
+        var r2, a2, o2, l2 = this;
         return n(this, function(n2) {
           switch (n2.label) {
             case 0:
@@ -26018,10 +26131,10 @@ var LNReaderPlugin = (() => {
             case 4:
               return 100 !== (this.pageLength ? 100 : -1) ? [3, 6] : [4, this.getCheerio("".concat(this.site).concat(e3, "/chapters?page=").concat(t2), false, u.PluginError.NovelNotFound)];
             case 5:
-              return a2 = n2.sent(), l2 = [], a2(".chapter-list li").each(function(e4, t3) {
+              return a2 = n2.sent(), o2 = [], a2(".chapter-list li").each(function(e4, t3) {
                 var r3 = a2(t3), n3 = r3.find("a").attr("href"), i2 = r3.find(".chapter-no").text().match(/(\d+(?:\.\d+)?)/);
-                n3 && i2 && l2.push({ title: r3.find(".chapter-title").text().trim() || void 0, n_sort: Number(i2[1]), path: new URL(n3, o2.site).pathname.substring(1) });
-              }), [2, { chapters: this.buildChapterItems(e3, l2) }];
+                n3 && i2 && o2.push({ title: r3.find(".chapter-title").text().trim() || void 0, n_sort: Number(i2[1]), path: new URL(n3, l2.site).pathname.substring(1) });
+              }), [2, { chapters: this.buildChapterItems(e3, o2) }];
             case 6:
               return [2, { chapters: [] }];
           }
@@ -26029,24 +26142,24 @@ var LNReaderPlugin = (() => {
       });
     }, e2.prototype.parseChapter = function(e3) {
       return a(this, void 0, void 0, function() {
-        var t2, r2, a2, l2, o2, i2, s2, v2, h2, p2, d2, g2;
+        var t2, r2, a2, o2, l2, i2, s2, v2, d2, h2, p2, g2;
         return n(this, function(n2) {
           switch (n2.label) {
             case 0:
               return t2 = this.site + e3, [4, this.getCheerio(t2, false, u.PluginError.ChapterNotFound)];
             case 1:
-              return 0 !== (r2 = n2.sent())("#content").length ? [3, 3] : (a2 = r2("script").text().match(/window\.location\.href\s*=\s*["']([^"']+)["']/)) ? (l2 = a2[1].replace(/\\\//g, "/"), [4, this.getCheerio(l2, false, u.PluginError.ChapterNotFound)]) : [3, 3];
+              return 0 !== (r2 = n2.sent())("#content").length ? [3, 3] : (a2 = r2("script").text().match(/window\.location\.href\s*=\s*["']([^"']+)["']/)) ? (o2 = a2[1].replace(/\\\//g, "/"), [4, this.getCheerio(o2, false, u.PluginError.ChapterNotFound)]) : [3, 3];
             case 2:
               r2 = n2.sent(), n2.label = 3;
             case 3:
-              if (0 === (o2 = r2("#content")).length) throw (0, u.createPluginError)(u.PluginError.ChapterNotFound, { url: t2 });
-              if (c.test(o2.text())) throw (0, u.createPluginError)(u.PluginError.ChapterNotFound, { url: t2 });
-              for (i2 = o2.find(":not(p, h1, span, i, b, u, img, a, div, strong)"), s2 = 0, v2 = i2.toArray(); s2 < v2.length; s2++) h2 = v2[s2], (p2 = h2.name.toString()).length > 5 && p2.startsWith("nf") && r2(h2).remove();
-              if (o2.find('script, iframe, object, embed, ins, form, button, .free-support-top, .nf-ads, [id^="pf-"]').remove(), o2.find('a[href^="javascript:"]').each(function(e4, t3) {
+              if (0 === (l2 = r2("#content")).length) throw (0, u.createPluginError)(u.PluginError.ChapterNotFound, { url: t2 });
+              if (c.test(l2.text())) throw (0, u.createPluginError)(u.PluginError.ChapterNotFound, { url: t2 });
+              for (i2 = l2.find(":not(p, h1, span, i, b, u, img, a, div, strong)"), s2 = 0, v2 = i2.toArray(); s2 < v2.length; s2++) d2 = v2[s2], (h2 = d2.name.toString()).length > 5 && h2.startsWith("nf") && r2(d2).remove();
+              if (l2.find('script, iframe, object, embed, ins, form, button, .free-support-top, .nf-ads, [id^="pf-"]').remove(), l2.find('a[href^="javascript:"]').each(function(e4, t3) {
                 var a3 = r2(t3);
                 a3.replaceWith(a3.contents());
-              }), !(d2 = null === (g2 = o2.html()) || void 0 === g2 ? void 0 : g2.replace(/&nbsp;/g, " ").replace(/<!--[\s\S]*?-->/g, "").replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*')/gi, "").replace(/<p>\s*<\/p>/gi, "")) || 0 === d2.trim().length) throw (0, u.createPluginError)(u.PluginError.EmptyContent, { url: t2 });
-              return [2, d2];
+              }), !(p2 = null === (g2 = l2.html()) || void 0 === g2 ? void 0 : g2.replace(/&nbsp;/g, " ").replace(/<!--[\s\S]*?-->/g, "").replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*')/gi, "").replace(/<p>\s*<\/p>/gi, "")) || 0 === p2.trim().length) throw (0, u.createPluginError)(u.PluginError.EmptyContent, { url: t2 });
+              return [2, p2];
           }
         });
       });
@@ -26056,11 +26169,11 @@ var LNReaderPlugin = (() => {
         return n(this, function(n2) {
           switch (n2.label) {
             case 0:
-              return 1 === t2 && (this.novelList.clear(), this.draw = 0), (r2 = new URLSearchParams()).append("keyword", e3), r2.append("page", t2.toString()), a2 = "".concat(this.site, "search?").concat(r2.toString()), [4, (0, o.fetchApi)(a2)];
+              return 1 === t2 && (this.novelList.clear(), this.draw = 0), (r2 = new URLSearchParams()).append("keyword", e3), r2.append("page", t2.toString()), a2 = "".concat(this.site, "search?").concat(r2.toString()), [4, (0, l.fetchApi)(a2)];
             case 1:
               return i2 = n2.sent(), (0, u.checkResponse)(i2, { search: true }), [4, i2.text()];
             case 2:
-              return s2 = n2.sent(), c2 = (0, l.load)(s2), [2, this.parseNovels(c2, ".novel-list.chapters .novel-item", 1 === t2)];
+              return s2 = n2.sent(), c2 = (0, o.load)(s2), [2, this.parseNovels(c2, ".novel-list.chapters .novel-item", 1 === t2)];
           }
         });
       });

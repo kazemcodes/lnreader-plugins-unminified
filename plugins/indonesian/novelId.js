@@ -25509,7 +25509,7 @@ var LNReaderPlugin = (() => {
   var r = (init_fetch2(), __toCommonJS(fetch_exports)), i = (init_browser(), __toCommonJS(browser_exports)), n = (init_novelStatus(), __toCommonJS(novelStatus_exports)), a = function() {
     function a2() {
       var t2 = this;
-      this.id = "novelId", this.name = "NovelID", this.icon = "src/id/novelId/icon.png", this.site = "https://novelid.org", this.version = "1.0.1", this.resolveUrl = function(e2) {
+      this.id = "novelId", this.name = "NovelID", this.icon = "src/id/novelId/icon.png", this.site = "https://novelid.org", this.version = "1.0.2", this.resolveUrl = function(e2) {
         return new URL(e2, t2.site).href;
       };
     }
@@ -25534,13 +25534,13 @@ var LNReaderPlugin = (() => {
           }
         }
       }), r2;
-    }, a2.prototype.popularNovels = function(n2, a3) {
+    }, a2.prototype.popularNovels = function(n2) {
       return t(this, void 0, void 0, function() {
-        var t2, a4, o, s, c;
+        var t2, a3, o, s, c;
         return e(this, function(e2) {
           switch (e2.label) {
             case 0:
-              return t2 = Math.max(1, n2 || 1), a4 = 1 === t2 ? "".concat(this.site, "/") : "".concat(this.site, "/?page=").concat(t2), [4, (0, r.fetchApi)(a4)];
+              return t2 = Math.max(1, n2 || 1), a3 = 1 === t2 ? "".concat(this.site, "/") : "".concat(this.site, "/?page=").concat(t2), [4, (0, r.fetchApi)(a3)];
             case 1:
               return o = e2.sent(), c = i.load, [4, o.text()];
             case 2:
@@ -25581,15 +25581,15 @@ var LNReaderPlugin = (() => {
       });
     }, a2.prototype.parseNovel = function(a3) {
       return t(this, void 0, void 0, function() {
-        var t2, o, s, c, l, u, h, p, f, d, v, m, b, g, y, w, x, N, P, L, U, k, C;
+        var t2, o, s, c, l, u, h, p, f, d, v, m, b, g, y, w, x, N, P, L, U, C, k;
         return e(this, function(e2) {
           switch (e2.label) {
             case 0:
-              return t2 = null !== (k = this.absolutePath(a3)) && void 0 !== k ? k : a3, [4, (0, r.fetchApi)(new URL(t2, this.site).href)];
+              return t2 = null !== (C = this.absolutePath(a3)) && void 0 !== C ? C : a3, [4, (0, r.fetchApi)(new URL(t2, this.site).href)];
             case 1:
               return o = e2.sent(), c = i.load, [4, o.text()];
             case 2:
-              return s = c.apply(void 0, [e2.sent()]), l = s(".detail-title").first().text().trim() || "Untitled", u = null !== (C = s(".detail-top").attr("style")) && void 0 !== C ? C : "", h = u.match(/background-image\s*:\s*url\((['"]?)(.*?)\1\)/i), p = s(".detail-top img").first().attr("data-src") || s(".detail-top img").first().attr("src"), f = (null == h ? void 0 : h[2]) || p, d = s(".detail-author.web-author").first().text().replace(/^Nama Author\s*[:：]\s*/i, "").trim() || s(".detail-author.app-author").first().text().replace(/^Author\s*:\s*/i, "").trim(), v = s(".detail-tag-item").map(function(t3, e3) {
+              return s = c.apply(void 0, [e2.sent()]), l = s(".detail-title").first().text().trim() || "Untitled", u = null !== (k = s(".detail-top").attr("style")) && void 0 !== k ? k : "", h = u.match(/url\(([\s\S]*)\)/i), p = s(".detail-top img").first().attr("data-src") || s(".detail-top img").first().attr("src"), f = ((null == h ? void 0 : h[1]) || p || "").trim().replace(/^['"]|['"]$/g, ""), d = s(".detail-author.web-author").first().text().replace(/^Nama Author\s*[:：]\s*/i, "").trim() || s(".detail-author.app-author").first().text().replace(/^Author\s*:\s*/i, "").trim(), v = s(".detail-tag-item").map(function(t3, e3) {
                 return s(e3).text().trim();
               }).get().filter(Boolean), m = v.join(" ").toLowerCase(), b = m.includes("tamat") || m.includes("completed") ? n.NovelStatus.Completed : m.includes("ongoing") || m.includes("berjalan") ? n.NovelStatus.Ongoing : n.NovelStatus.Unknown, g = v.filter(function(t3) {
                 return !/^(tamat|ongoing|berjalan|completed)$/i.test(t3);

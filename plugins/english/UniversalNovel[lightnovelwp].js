@@ -25606,7 +25606,7 @@ var LNReaderPlugin = (() => {
       var t2, a2, l2;
       this.hideLocked = s.storage.get("hideLocked"), this.id = e2.id, this.name = e2.sourceName, this.icon = "multisrc/lightnovelwp/".concat(e2.id.toLowerCase(), "/icon.png"), this.site = e2.sourceSite;
       var r2 = (null === (t2 = e2.options) || void 0 === t2 ? void 0 : t2.versionIncrements) || 0;
-      this.version = "1.1.".concat(13 + r2), this.options = null !== (a2 = e2.options) && void 0 !== a2 ? a2 : {}, this.filters = e2.filters, (null === (l2 = this.options) || void 0 === l2 ? void 0 : l2.hasLocked) && (this.pluginSettings = { hideLocked: { value: "", label: "Hide locked chapters", type: "Switch" } });
+      this.version = "1.2.".concat(12 + r2), this.options = null !== (a2 = e2.options) && void 0 !== a2 ? a2 : {}, this.filters = e2.filters, (null === (l2 = this.options) || void 0 === l2 ? void 0 : l2.hasLocked) && (this.pluginSettings = { hideLocked: { value: "", label: "Hide locked chapters", type: "Switch" } });
     }
     __name(n2, "n");
     return n2.prototype.getHostname = function(e2) {
@@ -25668,7 +25668,7 @@ var LNReaderPlugin = (() => {
             case 1:
               return r2 = t2.sent(), s2 = { path: a2, name: "", genres: "", summary: "", author: "", artist: "", status: "", chapters: [] }, n3 = false, u2 = false, c = 0, v = false, h = false, p = false, d = false, f = false, b = false, m = false, g = 0, y = false, w = false, k = [], N = {}, x = this.hideLocked, S = new l.Parser({ onopentag: /* @__PURE__ */ __name(function(t3, a3) {
                 var l2;
-                !s2.cover && (null === (l2 = a3.class) || void 0 === l2 ? void 0 : l2.includes("ts-post-image")) ? (s2.name = a3.title, s2.cover = a3["data-src"] || a3.src) : "genxed" === a3.class || "sertogenre" === a3.class ? n3 = true : n3 && "a" === t3 ? u2 = true : "div" !== t3 || "entry-content" !== a3.class && "description" !== a3.itemprop ? "spe" === a3.class || "serl" === a3.class ? v = true : v && "span" === t3 ? h = true : "div" === t3 && "sertostat" === a3.class ? (v = true, h = true, f = true) : a3.class && a3.class.includes("eplister") ? b = true : b && "li" === t3 ? m = true : m ? "a" === t3 && void 0 === N.path ? N.path = a3.href.replace(e2, "").trim() : "epl-num" === a3.class ? g = 1 : "epl-title" === a3.class ? g = 2 : "epl-date" === a3.class ? g = 3 : "epl-price" === a3.class && (g = 4) : !c || "div" !== t3 && "script" !== t3 || c++ : c++;
+                !s2.cover && (null === (l2 = a3.class) || void 0 === l2 ? void 0 : l2.includes("ts-post-image")) ? (s2.name = a3.title, s2.cover = a3["data-src"] || a3.src) : "genxed" === a3.class || "sertogenre" === a3.class ? n3 = true : n3 && "a" === t3 ? u2 = true : "div" !== t3 || "entry-content" !== a3.class && "description" !== a3.itemprop ? "spe" === a3.class || "serl" === a3.class ? v = true : v && "span" === t3 ? h = true : "div" === t3 && "sertostat" === a3.class ? (v = true, h = true, f = true) : a3.class && a3.class.includes("eplister") ? b = true : b && "li" === t3 ? m = true : m ? "a" === t3 && void 0 === N.path ? N.path = a3.href.replace(e2, "").replace(/^https?:\/\/[^/]+/, "").trim() : "epl-num" === a3.class ? g = 1 : "epl-title" === a3.class ? g = 2 : "epl-date" === a3.class ? g = 3 : "epl-price" === a3.class && (g = 4) : !c || "div" !== t3 && "script" !== t3 || c++ : c++;
               }, "onopentag"), ontext: /* @__PURE__ */ __name(function(e3) {
                 var t3, a3;
                 if (n3) u2 && (s2.genres += e3 + ", ");
@@ -25768,7 +25768,8 @@ var LNReaderPlugin = (() => {
               } catch (e3) {
                 throw console.error("Error executing customJs:", e3), e3;
               }
-              return i2 = (0, a.load)(e2), (s2 = i2(".epcontent").first()).length ? (s2.find("script, style, noscript").remove(), n3 = this.site + l2, s2.find("img").each(function(e3, t3) {
+              if (i2 = (0, a.load)(e2), !(s2 = i2(".epcontent").first()).length) throw new Error("Chapter text not found on the page, try to open in webview.");
+              if (s2.find("script, style, noscript").remove(), n3 = this.site + l2, s2.find("img").each(function(e3, t3) {
                 var a2 = i2(t3), l3 = a2.attr("src");
                 if (l3 && !l3.startsWith("data:") || (l3 = a2.attr("data-lazy-src") || a2.attr("data-src") || l3), l3) {
                   if (!/^[a-z][a-z\d+.-]*:/i.test(l3)) try {
@@ -25792,7 +25793,8 @@ var LNReaderPlugin = (() => {
               }), o2 = [], s2.find("p, img").each(function(e3, t3) {
                 var a2 = i2(t3);
                 a2.is("img") ? a2.parents("p").length || o2.push(i2.html(a2)) : (a2.text().trim() || a2.find("img").length) && o2.push(i2.html(a2));
-              }), [2, o2.join("\n")]) : [2, ""];
+              }), !o2.length) throw new Error("Chapter text not found on the page, try to open in webview.");
+              return [2, o2.join("\n")];
           }
         });
       });

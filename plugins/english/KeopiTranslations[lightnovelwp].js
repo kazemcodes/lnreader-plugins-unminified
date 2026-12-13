@@ -25513,11 +25513,11 @@ var LNReaderPlugin = (() => {
   init_dirname();
   init_buffer2();
   init_process2();
-  var e = function(e2, t2, a2, s2) {
-    return new (a2 || (a2 = Promise))(function(r2, i2) {
+  var e = function(e2, t2, a2, r2) {
+    return new (a2 || (a2 = Promise))(function(s2, i2) {
       function o2(e3) {
         try {
-          l2(s2.next(e3));
+          l2(r2.next(e3));
         } catch (e4) {
           i2(e4);
         }
@@ -25525,7 +25525,7 @@ var LNReaderPlugin = (() => {
       __name(o2, "o");
       function n2(e3) {
         try {
-          l2(s2.throw(e3));
+          l2(r2.throw(e3));
         } catch (e4) {
           i2(e4);
         }
@@ -25533,17 +25533,17 @@ var LNReaderPlugin = (() => {
       __name(n2, "n");
       function l2(e3) {
         var t3;
-        e3.done ? r2(e3.value) : (t3 = e3.value, t3 instanceof a2 ? t3 : new a2(function(e4) {
+        e3.done ? s2(e3.value) : (t3 = e3.value, t3 instanceof a2 ? t3 : new a2(function(e4) {
           e4(t3);
         })).then(o2, n2);
       }
       __name(l2, "l");
-      l2((s2 = s2.apply(e2, t2 || [])).next());
+      l2((r2 = r2.apply(e2, t2 || [])).next());
     });
   }, t = function(e2, t2) {
-    var a2, s2, r2, i2 = { label: 0, sent: /* @__PURE__ */ __name(function() {
-      if (1 & r2[0]) throw r2[1];
-      return r2[1];
+    var a2, r2, s2, i2 = { label: 0, sent: /* @__PURE__ */ __name(function() {
+      if (1 & s2[0]) throw s2[1];
+      return s2[1];
     }, "sent"), trys: [], ops: [] }, o2 = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
     return o2.next = n2(0), o2.throw = n2(1), o2.return = n2(2), "function" == typeof Symbol && (o2[Symbol.iterator] = function() {
       return this;
@@ -25553,45 +25553,45 @@ var LNReaderPlugin = (() => {
         return function(n4) {
           if (a2) throw new TypeError("Generator is already executing.");
           for (; o2 && (o2 = 0, n4[0] && (i2 = 0)), i2; ) try {
-            if (a2 = 1, s2 && (r2 = 2 & n4[0] ? s2.return : n4[0] ? s2.throw || ((r2 = s2.return) && r2.call(s2), 0) : s2.next) && !(r2 = r2.call(s2, n4[1])).done) return r2;
-            switch (s2 = 0, r2 && (n4 = [2 & n4[0], r2.value]), n4[0]) {
+            if (a2 = 1, r2 && (s2 = 2 & n4[0] ? r2.return : n4[0] ? r2.throw || ((s2 = r2.return) && s2.call(r2), 0) : r2.next) && !(s2 = s2.call(r2, n4[1])).done) return s2;
+            switch (r2 = 0, s2 && (n4 = [2 & n4[0], s2.value]), n4[0]) {
               case 0:
               case 1:
-                r2 = n4;
+                s2 = n4;
                 break;
               case 4:
                 return i2.label++, { value: n4[1], done: false };
               case 5:
-                i2.label++, s2 = n4[1], n4 = [0];
+                i2.label++, r2 = n4[1], n4 = [0];
                 continue;
               case 7:
                 n4 = i2.ops.pop(), i2.trys.pop();
                 continue;
               default:
-                if (!(r2 = i2.trys, (r2 = r2.length > 0 && r2[r2.length - 1]) || 6 !== n4[0] && 2 !== n4[0])) {
+                if (!(s2 = i2.trys, (s2 = s2.length > 0 && s2[s2.length - 1]) || 6 !== n4[0] && 2 !== n4[0])) {
                   i2 = 0;
                   continue;
                 }
-                if (3 === n4[0] && (!r2 || n4[1] > r2[0] && n4[1] < r2[3])) {
+                if (3 === n4[0] && (!s2 || n4[1] > s2[0] && n4[1] < s2[3])) {
                   i2.label = n4[1];
                   break;
                 }
-                if (6 === n4[0] && i2.label < r2[1]) {
-                  i2.label = r2[1], r2 = n4;
+                if (6 === n4[0] && i2.label < s2[1]) {
+                  i2.label = s2[1], s2 = n4;
                   break;
                 }
-                if (r2 && i2.label < r2[2]) {
-                  i2.label = r2[2], i2.ops.push(n4);
+                if (s2 && i2.label < s2[2]) {
+                  i2.label = s2[2], i2.ops.push(n4);
                   break;
                 }
-                r2[2] && i2.ops.pop(), i2.trys.pop();
+                s2[2] && i2.ops.pop(), i2.trys.pop();
                 continue;
             }
             n4 = t2.call(e2, i2);
           } catch (e3) {
-            n4 = [6, e3], s2 = 0;
+            n4 = [6, e3], r2 = 0;
           } finally {
-            a2 = r2 = 0;
+            a2 = s2 = 0;
           }
           if (5 & n4[0]) throw n4[1];
           return { value: n4[0] ? n4[1] : void 0, done: true };
@@ -25601,26 +25601,26 @@ var LNReaderPlugin = (() => {
     __name(n2, "n");
   };
   Object.defineProperty(exports, "__esModule", { value: true }), exports.LightNovelWPPlugin = void 0;
-  var a = (init_browser(), __toCommonJS(browser_exports)), s = require_lib9(), r = (init_fetch2(), __toCommonJS(fetch_exports)), i = (init_novelStatus(), __toCommonJS(novelStatus_exports)), o = (init_storage2(), __toCommonJS(storage_exports)), n = function() {
+  var a = (init_browser(), __toCommonJS(browser_exports)), r = require_lib9(), s = (init_fetch2(), __toCommonJS(fetch_exports)), i = (init_novelStatus(), __toCommonJS(novelStatus_exports)), o = (init_storage2(), __toCommonJS(storage_exports)), n = function() {
     function n2(e2) {
-      var t2, a2, s2;
+      var t2, a2, r2;
       this.hideLocked = o.storage.get("hideLocked"), this.id = e2.id, this.name = e2.sourceName, this.icon = "multisrc/lightnovelwp/".concat(e2.id.toLowerCase(), "/icon.png"), this.site = e2.sourceSite;
-      var r2 = (null === (t2 = e2.options) || void 0 === t2 ? void 0 : t2.versionIncrements) || 0;
-      this.version = "1.1.".concat(13 + r2), this.options = null !== (a2 = e2.options) && void 0 !== a2 ? a2 : {}, this.filters = e2.filters, (null === (s2 = this.options) || void 0 === s2 ? void 0 : s2.hasLocked) && (this.pluginSettings = { hideLocked: { value: "", label: "Hide locked chapters", type: "Switch" } });
+      var s2 = (null === (t2 = e2.options) || void 0 === t2 ? void 0 : t2.versionIncrements) || 0;
+      this.version = "1.2.".concat(12 + s2), this.options = null !== (a2 = e2.options) && void 0 !== a2 ? a2 : {}, this.filters = e2.filters, (null === (r2 = this.options) || void 0 === r2 ? void 0 : r2.hasLocked) && (this.pluginSettings = { hideLocked: { value: "", label: "Hide locked chapters", type: "Switch" } });
     }
     __name(n2, "n");
     return n2.prototype.getHostname = function(e2) {
       var t2 = (e2 = e2.split("/")[2]).split(".");
       return t2.pop(), t2.join(".");
-    }, n2.prototype.safeFecth = function(a2, s2) {
+    }, n2.prototype.safeFecth = function(a2, r2) {
       return e(this, void 0, void 0, function() {
         var e2, i2, o2, n3, l2, c2, u, h;
         return t(this, function(t2) {
           switch (t2.label) {
             case 0:
-              return e2 = a2.split("://"), i2 = e2.shift(), o2 = e2[0].replace(/\/\//g, "/"), [4, (0, r.fetchApi)(i2 + "://" + o2)];
+              return e2 = a2.split("://"), i2 = e2.shift(), o2 = e2[0].replace(/\/\//g, "/"), [4, (0, s.fetchApi)(i2 + "://" + o2)];
             case 1:
-              if (!(n3 = t2.sent()).ok && 1 != s2) throw new Error("Could not reach site (" + n3.status + ") try to open in webview.");
+              if (!(n3 = t2.sent()).ok && 1 != r2) throw new Error("Could not reach site (" + n3.status + ") try to open in webview.");
               return [4, n3.text()];
             case 2:
               if (l2 = t2.sent(), c2 = null === (h = null === (u = l2.match(/<title>(.*?)<\/title>/)) || void 0 === u ? void 0 : u[1]) || void 0 === h ? void 0 : h.trim(), this.getHostname(a2) != this.getHostname(n3.url) || c2 && ("Bot Verification" == c2 || "You are being redirected..." == c2 || "Un instant..." == c2 || "Just a moment..." == c2 || "Redirecting..." == c2)) throw new Error("Captcha error, please open in webview (or the website has changed url)");
@@ -25631,28 +25631,28 @@ var LNReaderPlugin = (() => {
     }, n2.prototype.parseNovels = function(e2) {
       var t2 = this;
       e2 = (0, a.load)(e2).html();
-      var s2 = [];
+      var r2 = [];
       return (e2.match(/<article([^]*?)<\/article>/g) || []).forEach(function(e3) {
-        var a2 = e3.match(/<a href="([^"]*)".*? title="([^"]*)"/) || [], r2 = a2[1], i2 = a2[2];
-        if (i2 && r2) {
+        var a2 = e3.match(/<a href="([^"]*)".*? title="([^"]*)"/) || [], s2 = a2[1], i2 = a2[2];
+        if (i2 && s2) {
           var o2 = e3.match(/<img [^>]*?src="([^"]*)"[^>]*?(?: data-src="([^"]*)")?[^>]*>/) || [], n3 = void 0;
-          if (r2.includes(t2.site)) n3 = r2.replace(t2.site, "");
+          if (s2.includes(t2.site)) n3 = s2.replace(t2.site, "");
           else {
-            var l2 = r2.split("/");
+            var l2 = s2.split("/");
             l2.shift(), l2.shift(), l2.shift(), n3 = l2.join("/");
           }
-          s2.push({ name: i2, cover: o2[2] || o2[1], path: n3 });
+          r2.push({ name: i2, cover: o2[2] || o2[1], path: n3 });
         }
-      }), s2;
-    }, n2.prototype.popularNovels = function(a2, s2) {
+      }), r2;
+    }, n2.prototype.popularNovels = function(a2, r2) {
       return e(this, arguments, void 0, function(e2, a3) {
-        var s3, r2, i2, o2, n3, l2, c2, u, h, p = a3.filters, v = a3.showLatestNovels;
+        var r3, s2, i2, o2, n3, l2, c2, u, h, p = a3.filters, v = a3.showLatestNovels;
         return t(this, function(t2) {
           switch (t2.label) {
             case 0:
-              for (i2 in s3 = null !== (h = null === (u = this.options) || void 0 === u ? void 0 : u.seriesPath) && void 0 !== h ? h : "/series/", r2 = this.site + s3 + "?page=" + e2, p || (p = this.filters || {}), v && (r2 += "&order=latest"), p) if ("object" == typeof p[i2].value) for (o2 = 0, n3 = p[i2].value; o2 < n3.length; o2++) l2 = n3[o2], r2 += "&".concat(i2, "=").concat(l2);
-              else p[i2].value && (r2 += "&".concat(i2, "=").concat(p[i2].value));
-              return [4, this.safeFecth(r2, false)];
+              for (i2 in r3 = null !== (h = null === (u = this.options) || void 0 === u ? void 0 : u.seriesPath) && void 0 !== h ? h : "/series/", s2 = this.site + r3 + "?page=" + e2, p || (p = this.filters || {}), v && (s2 += "&order=latest"), p) if ("object" == typeof p[i2].value) for (o2 = 0, n3 = p[i2].value; o2 < n3.length; o2++) l2 = n3[o2], s2 += "&".concat(i2, "=").concat(l2);
+              else p[i2].value && (s2 += "&".concat(i2, "=").concat(p[i2].value));
+              return [4, this.safeFecth(s2, false)];
             case 1:
               return c2 = t2.sent(), [2, this.parseNovels(c2)];
           }
@@ -25660,25 +25660,25 @@ var LNReaderPlugin = (() => {
       });
     }, n2.prototype.parseNovel = function(a2) {
       return e(this, void 0, void 0, function() {
-        var e2, r2, o2, n3, c2, u, h, p, v, d, f, m, b, g, y, w, k, N, x, C, L;
+        var e2, s2, o2, n3, c2, u, h, p, v, d, f, m, b, g, w, y, k, N, x, C, L;
         return t(this, function(t2) {
           switch (t2.label) {
             case 0:
               return e2 = this.site, [4, this.safeFecth(e2 + a2, false)];
             case 1:
-              return r2 = t2.sent(), o2 = { path: a2, name: "", genres: "", summary: "", author: "", artist: "", status: "", chapters: [] }, n3 = false, c2 = false, u = 0, h = false, p = false, v = false, d = false, f = false, m = false, b = false, g = 0, y = false, w = false, k = [], N = {}, x = this.hideLocked, C = new s.Parser({ onopentag: /* @__PURE__ */ __name(function(t3, a3) {
-                var s2;
-                !o2.cover && (null === (s2 = a3.class) || void 0 === s2 ? void 0 : s2.includes("ts-post-image")) ? (o2.name = a3.title, o2.cover = a3["data-src"] || a3.src) : "genxed" === a3.class || "sertogenre" === a3.class ? n3 = true : n3 && "a" === t3 ? c2 = true : "div" !== t3 || "entry-content" !== a3.class && "description" !== a3.itemprop ? "spe" === a3.class || "serl" === a3.class ? h = true : h && "span" === t3 ? p = true : "div" === t3 && "sertostat" === a3.class ? (h = true, p = true, f = true) : a3.class && a3.class.includes("eplister") ? m = true : m && "li" === t3 ? b = true : b ? "a" === t3 && void 0 === N.path ? N.path = a3.href.replace(e2, "").trim() : "epl-num" === a3.class ? g = 1 : "epl-title" === a3.class ? g = 2 : "epl-date" === a3.class ? g = 3 : "epl-price" === a3.class && (g = 4) : !u || "div" !== t3 && "script" !== t3 || u++ : u++;
+              return s2 = t2.sent(), o2 = { path: a2, name: "", genres: "", summary: "", author: "", artist: "", status: "", chapters: [] }, n3 = false, c2 = false, u = 0, h = false, p = false, v = false, d = false, f = false, m = false, b = false, g = 0, w = false, y = false, k = [], N = {}, x = this.hideLocked, C = new r.Parser({ onopentag: /* @__PURE__ */ __name(function(t3, a3) {
+                var r2;
+                !o2.cover && (null === (r2 = a3.class) || void 0 === r2 ? void 0 : r2.includes("ts-post-image")) ? (o2.name = a3.title, o2.cover = a3["data-src"] || a3.src) : "genxed" === a3.class || "sertogenre" === a3.class ? n3 = true : n3 && "a" === t3 ? c2 = true : "div" !== t3 || "entry-content" !== a3.class && "description" !== a3.itemprop ? "spe" === a3.class || "serl" === a3.class ? h = true : h && "span" === t3 ? p = true : "div" === t3 && "sertostat" === a3.class ? (h = true, p = true, f = true) : a3.class && a3.class.includes("eplister") ? m = true : m && "li" === t3 ? b = true : b ? "a" === t3 && void 0 === N.path ? N.path = a3.href.replace(e2, "").replace(/^https?:\/\/[^/]+/, "").trim() : "epl-num" === a3.class ? g = 1 : "epl-title" === a3.class ? g = 2 : "epl-date" === a3.class ? g = 3 : "epl-price" === a3.class && (g = 4) : !u || "div" !== t3 && "script" !== t3 || u++ : u++;
               }, "onopentag"), ontext: /* @__PURE__ */ __name(function(e3) {
                 var t3, a3;
                 if (n3) c2 && (o2.genres += e3 + ", ");
                 else if (1 === u && e3.trim()) o2.summary += e3;
                 else if (h) {
                   if (p) {
-                    var s2 = e3.toLowerCase().replace(":", "").trim();
+                    var r2 = e3.toLowerCase().replace(":", "").trim();
                     if (v) o2.author += e3 || "Unknown";
                     else if (d) o2.artist += e3 || "Unknown";
-                    else if (f) switch (s2) {
+                    else if (f) switch (r2) {
                       case "\u0645\u0643\u062A\u0645\u0644\u0629":
                       case "completed":
                       case "compl\xE9t\xE9":
@@ -25707,7 +25707,7 @@ var LNReaderPlugin = (() => {
                       default:
                         o2.status = i.NovelStatus.Unknown;
                     }
-                    switch (s2) {
+                    switch (r2) {
                       case "\u0627\u0644\u0643\u0627\u062A\u0628":
                       case "author":
                       case "auteur":
@@ -25731,56 +25731,57 @@ var LNReaderPlugin = (() => {
                     }
                   }
                 } else if (m && b) {
-                  if (1 === g) e3.includes("\u{1F512}") ? (y = true, w = true) : w && (y = false), l(e3, N);
+                  if (1 === g) e3.includes("\u{1F512}") ? (w = true, y = true) : y && (w = false), l(e3, N);
                   else if (2 === g) N.name = (null === (a3 = null === (t3 = e3.match(RegExp("^".concat(o2.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "\\s*(.+)")))) || void 0 === t3 ? void 0 : t3[1]) || void 0 === a3 ? void 0 : a3.trim()) || e3.trim(), N.chapterNumber || l(e3, N);
                   else if (3 === g) N.releaseTime = e3;
                   else if (4 === g) {
-                    switch (s2 = e3.toLowerCase().trim()) {
+                    switch (r2 = e3.toLowerCase().trim()) {
                       case "free":
                       case "gratuit":
                       case "\u0645\u062C\u0627\u0646\u064A":
                       case "livre":
                       case "":
-                        y = false;
+                        w = false;
                         break;
                       default:
-                        y = true;
+                        w = true;
                     }
                   }
                 }
               }, "ontext"), onclosetag: /* @__PURE__ */ __name(function(e3) {
-                var t3, a3, s2;
-                n3 ? c2 ? c2 = false : (n3 = false, o2.genres = null === (t3 = o2.genres) || void 0 === t3 ? void 0 : t3.slice(0, -2)) : u ? "p" === e3 ? o2.summary += "\n\n" : "br" === e3 ? o2.summary += "\n" : "div" !== e3 && "script" !== e3 || u-- : h ? p ? "span" === e3 && (p = false, v && o2.author ? v = false : d && o2.artist ? d = false : f && "" !== o2.status && (f = false)) : "div" === e3 && (h = false, o2.author = null === (a3 = o2.author) || void 0 === a3 ? void 0 : a3.trim(), o2.artist = null === (s2 = o2.artist) || void 0 === s2 ? void 0 : s2.trim()) : m && (b ? 1 === g || 2 === g || 3 === g || 4 === g ? g = 0 : "li" === e3 && (b = false, N.chapterNumber || (N.chapterNumber = 0), y && (N.name = "\u{1F512} " + N.name), x && y || k.push(N), N = {}) : "ul" === e3 && (m = false));
-              }, "onclosetag") }), C.write(r2), C.end(), k.length && ((null === (L = this.options) || void 0 === L ? void 0 : L.reverseChapters) && k.reverse(), o2.chapters = k), o2.summary = o2.summary.trim(), [2, o2];
+                var t3, a3, r2;
+                n3 ? c2 ? c2 = false : (n3 = false, o2.genres = null === (t3 = o2.genres) || void 0 === t3 ? void 0 : t3.slice(0, -2)) : u ? "p" === e3 ? o2.summary += "\n\n" : "br" === e3 ? o2.summary += "\n" : "div" !== e3 && "script" !== e3 || u-- : h ? p ? "span" === e3 && (p = false, v && o2.author ? v = false : d && o2.artist ? d = false : f && "" !== o2.status && (f = false)) : "div" === e3 && (h = false, o2.author = null === (a3 = o2.author) || void 0 === a3 ? void 0 : a3.trim(), o2.artist = null === (r2 = o2.artist) || void 0 === r2 ? void 0 : r2.trim()) : m && (b ? 1 === g || 2 === g || 3 === g || 4 === g ? g = 0 : "li" === e3 && (b = false, N.chapterNumber || (N.chapterNumber = 0), w && (N.name = "\u{1F512} " + N.name), x && w || k.push(N), N = {}) : "ul" === e3 && (m = false));
+              }, "onclosetag") }), C.write(s2), C.end(), k.length && ((null === (L = this.options) || void 0 === L ? void 0 : L.reverseChapters) && k.reverse(), o2.chapters = k), o2.summary = o2.summary.trim(), [2, o2];
           }
         });
       });
-    }, n2.prototype.parseChapter = function(s2) {
+    }, n2.prototype.parseChapter = function(r2) {
       return e(this, void 0, void 0, function() {
-        var e2, r2, i2, o2, n3, l2, c2;
+        var e2, s2, i2, o2, n3, l2, c2;
         return t(this, function(t2) {
           switch (t2.label) {
             case 0:
-              return [4, this.safeFecth(this.site + s2, false)];
+              return [4, this.safeFecth(this.site + r2, false)];
             case 1:
               if (e2 = t2.sent(), null === (c2 = this.options) || void 0 === c2 ? void 0 : c2.customJs) try {
-                r2 = (0, a.load)(e2), e2 = r2.html();
+                s2 = (0, a.load)(e2), e2 = s2.html();
               } catch (e3) {
                 throw console.error("Error executing customJs:", e3), e3;
               }
-              return i2 = (0, a.load)(e2), (o2 = i2(".epcontent").first()).length ? (o2.find("script, style, noscript").remove(), n3 = this.site + s2, o2.find("img").each(function(e3, t3) {
-                var a2 = i2(t3), s3 = a2.attr("src");
-                if (s3 && !s3.startsWith("data:") || (s3 = a2.attr("data-lazy-src") || a2.attr("data-src") || s3), s3) {
-                  if (!/^[a-z][a-z\d+.-]*:/i.test(s3)) try {
-                    s3 = new URL(s3, n3).href;
+              if (i2 = (0, a.load)(e2), !(o2 = i2(".epcontent").first()).length) throw new Error("Chapter text not found on the page, try to open in webview.");
+              if (o2.find("script, style, noscript").remove(), n3 = this.site + r2, o2.find("img").each(function(e3, t3) {
+                var a2 = i2(t3), r3 = a2.attr("src");
+                if (r3 && !r3.startsWith("data:") || (r3 = a2.attr("data-lazy-src") || a2.attr("data-src") || r3), r3) {
+                  if (!/^[a-z][a-z\d+.-]*:/i.test(r3)) try {
+                    r3 = new URL(r3, n3).href;
                   } catch (e4) {
                     return;
                   }
-                  a2.attr("src", s3);
+                  a2.attr("src", r3);
                 }
               }), o2.find("*").each(function(e3, t3) {
-                for (var a2 = i2(t3), s3 = 0, r3 = Object.keys(t3.attribs); s3 < r3.length; s3++) {
-                  var o3 = r3[s3];
+                for (var a2 = i2(t3), r3 = 0, s3 = Object.keys(t3.attribs); r3 < s3.length; r3++) {
+                  var o3 = s3[r3];
                   if (/^on/i.test(o3)) a2.removeAttr(o3);
                   else if ("href" === o3 || "src" === o3) {
                     var n4 = t3.attribs[o3].split("").filter(function(e4) {
@@ -25792,19 +25793,20 @@ var LNReaderPlugin = (() => {
               }), l2 = [], o2.find("p, img").each(function(e3, t3) {
                 var a2 = i2(t3);
                 a2.is("img") ? a2.parents("p").length || l2.push(i2.html(a2)) : (a2.text().trim() || a2.find("img").length) && l2.push(i2.html(a2));
-              }), [2, l2.join("\n")]) : [2, ""];
+              }), !l2.length) throw new Error("Chapter text not found on the page, try to open in webview.");
+              return [2, l2.join("\n")];
           }
         });
       });
-    }, n2.prototype.searchNovels = function(a2, s2) {
+    }, n2.prototype.searchNovels = function(a2, r2) {
       return e(this, void 0, void 0, function() {
-        var e2, r2;
+        var e2, s2;
         return t(this, function(t2) {
           switch (t2.label) {
             case 0:
-              return e2 = this.site.replace(/\/?$/, "/") + "page/" + s2 + "/?s=" + encodeURIComponent(a2), [4, this.safeFecth(e2, true)];
+              return e2 = this.site.replace(/\/?$/, "/") + "page/" + r2 + "/?s=" + encodeURIComponent(a2), [4, this.safeFecth(e2, true)];
             case 1:
-              return r2 = t2.sent(), [2, this.parseNovels(r2)];
+              return s2 = t2.sent(), [2, this.parseNovels(s2)];
           }
         });
       });
