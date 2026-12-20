@@ -992,8 +992,8 @@ var LNReaderPlugin = (() => {
       if (valueOf != null && valueOf !== value) {
         return Buffer3.from(valueOf, encodingOrOffset, length);
       }
-      const b = fromObject(value);
-      if (b) return b;
+      const b2 = fromObject(value);
+      if (b2) return b2;
       if (typeof Symbol !== "undefined" && Symbol.toPrimitive != null && typeof value[Symbol.toPrimitive] === "function") {
         return Buffer3.from(value[Symbol.toPrimitive]("string"), encodingOrOffset, length);
       }
@@ -1125,22 +1125,22 @@ var LNReaderPlugin = (() => {
       return Buffer3.alloc(+length);
     }
     __name(SlowBuffer, "SlowBuffer");
-    Buffer3.isBuffer = /* @__PURE__ */ __name(function isBuffer(b) {
-      return b != null && b._isBuffer === true && b !== Buffer3.prototype;
+    Buffer3.isBuffer = /* @__PURE__ */ __name(function isBuffer(b2) {
+      return b2 != null && b2._isBuffer === true && b2 !== Buffer3.prototype;
     }, "isBuffer");
-    Buffer3.compare = /* @__PURE__ */ __name(function compare2(a2, b) {
+    Buffer3.compare = /* @__PURE__ */ __name(function compare2(a2, b2) {
       if (isInstance(a2, Uint8Array)) a2 = Buffer3.from(a2, a2.offset, a2.byteLength);
-      if (isInstance(b, Uint8Array)) b = Buffer3.from(b, b.offset, b.byteLength);
-      if (!Buffer3.isBuffer(a2) || !Buffer3.isBuffer(b)) {
+      if (isInstance(b2, Uint8Array)) b2 = Buffer3.from(b2, b2.offset, b2.byteLength);
+      if (!Buffer3.isBuffer(a2) || !Buffer3.isBuffer(b2)) {
         throw new TypeError('The "buf1", "buf2" arguments must be one of type Buffer or Uint8Array');
       }
-      if (a2 === b) return 0;
+      if (a2 === b2) return 0;
       let x = a2.length;
-      let y = b.length;
+      let y = b2.length;
       for (let i2 = 0, len = Math.min(x, y); i2 < len; ++i2) {
-        if (a2[i2] !== b[i2]) {
+        if (a2[i2] !== b2[i2]) {
           x = a2[i2];
-          y = b[i2];
+          y = b2[i2];
           break;
         }
       }
@@ -1291,10 +1291,10 @@ var LNReaderPlugin = (() => {
     }
     __name(slowToString, "slowToString");
     Buffer3.prototype._isBuffer = true;
-    function swap(b, n2, m) {
-      const i2 = b[n2];
-      b[n2] = b[m];
-      b[m] = i2;
+    function swap(b2, n2, m) {
+      const i2 = b2[n2];
+      b2[n2] = b2[m];
+      b2[m] = i2;
     }
     __name(swap, "swap");
     Buffer3.prototype.swap16 = /* @__PURE__ */ __name(function swap16() {
@@ -1338,10 +1338,10 @@ var LNReaderPlugin = (() => {
       return slowToString.apply(this, arguments);
     }, "toString");
     Buffer3.prototype.toLocaleString = Buffer3.prototype.toString;
-    Buffer3.prototype.equals = /* @__PURE__ */ __name(function equals2(b) {
-      if (!Buffer3.isBuffer(b)) throw new TypeError("Argument must be a Buffer");
-      if (this === b) return true;
-      return Buffer3.compare(this, b) === 0;
+    Buffer3.prototype.equals = /* @__PURE__ */ __name(function equals2(b2) {
+      if (!Buffer3.isBuffer(b2)) throw new TypeError("Argument must be a Buffer");
+      if (this === b2) return true;
+      return Buffer3.compare(this, b2) === 0;
     }, "equals");
     Buffer3.prototype.inspect = /* @__PURE__ */ __name(function inspect() {
       let str = "";
@@ -2599,21 +2599,21 @@ var LNReaderPlugin = (() => {
         var parts = null, chunk = [];
         var i3 = 0, j = 0, t2;
         while (start < end2) {
-          var b = buffer[start++];
+          var b2 = buffer[start++];
           switch (j) {
             case 0:
-              chunk[i3++] = b64[b >> 2];
-              t2 = (b & 3) << 4;
+              chunk[i3++] = b64[b2 >> 2];
+              t2 = (b2 & 3) << 4;
               j = 1;
               break;
             case 1:
-              chunk[i3++] = b64[t2 | b >> 4];
-              t2 = (b & 15) << 2;
+              chunk[i3++] = b64[t2 | b2 >> 4];
+              t2 = (b2 & 15) << 2;
               j = 2;
               break;
             case 2:
-              chunk[i3++] = b64[t2 | b >> 6];
-              chunk[i3++] = b64[b & 63];
+              chunk[i3++] = b64[t2 | b2 >> 6];
+              chunk[i3++] = b64[b2 & 63];
               j = 0;
               break;
           }
@@ -4009,45 +4009,45 @@ var LNReaderPlugin = (() => {
       LongPrototype.shru = LongPrototype.shiftRightUnsigned;
       LongPrototype.shr_u = LongPrototype.shiftRightUnsigned;
       LongPrototype.rotateLeft = /* @__PURE__ */ __name(function rotateLeft(numBits) {
-        var b;
+        var b2;
         if (isLong(numBits)) numBits = numBits.toInt();
         if ((numBits &= 63) === 0) return this;
         if (numBits === 32) return fromBits(this.high, this.low, this.unsigned);
         if (numBits < 32) {
-          b = 32 - numBits;
+          b2 = 32 - numBits;
           return fromBits(
-            this.low << numBits | this.high >>> b,
-            this.high << numBits | this.low >>> b,
+            this.low << numBits | this.high >>> b2,
+            this.high << numBits | this.low >>> b2,
             this.unsigned
           );
         }
         numBits -= 32;
-        b = 32 - numBits;
+        b2 = 32 - numBits;
         return fromBits(
-          this.high << numBits | this.low >>> b,
-          this.low << numBits | this.high >>> b,
+          this.high << numBits | this.low >>> b2,
+          this.low << numBits | this.high >>> b2,
           this.unsigned
         );
       }, "rotateLeft");
       LongPrototype.rotl = LongPrototype.rotateLeft;
       LongPrototype.rotateRight = /* @__PURE__ */ __name(function rotateRight(numBits) {
-        var b;
+        var b2;
         if (isLong(numBits)) numBits = numBits.toInt();
         if ((numBits &= 63) === 0) return this;
         if (numBits === 32) return fromBits(this.high, this.low, this.unsigned);
         if (numBits < 32) {
-          b = 32 - numBits;
+          b2 = 32 - numBits;
           return fromBits(
-            this.high << b | this.low >>> numBits,
-            this.low << b | this.high >>> numBits,
+            this.high << b2 | this.low >>> numBits,
+            this.low << b2 | this.high >>> numBits,
             this.unsigned
           );
         }
         numBits -= 32;
-        b = 32 - numBits;
+        b2 = 32 - numBits;
         return fromBits(
-          this.low << b | this.high >>> numBits,
-          this.high << b | this.low >>> numBits,
+          this.low << b2 | this.high >>> numBits,
+          this.high << b2 | this.low >>> numBits,
           this.unsigned
         );
       }, "rotateRight");
@@ -6909,8 +6909,8 @@ var LNReaderPlugin = (() => {
           return $1.toUpperCase();
         });
       }, "camelCase");
-      util.compareFieldsById = /* @__PURE__ */ __name(function compareFieldsById(a2, b) {
-        return a2.id - b.id;
+      util.compareFieldsById = /* @__PURE__ */ __name(function compareFieldsById(a2, b2) {
+        return a2.id - b2.id;
       }, "compareFieldsById");
       util.decorateType = /* @__PURE__ */ __name(function decorateType(ctor, typeName) {
         if (ctor.$type) {
@@ -9374,7 +9374,7 @@ var LNReaderPlugin = (() => {
         ).finish();
         const requestLength = BigInt(encodedrequest.length);
         const headers = new Uint8Array(
-          Array(5).fill(0).map((v, idx) => {
+          Array(5).fill(0).map((v2, idx) => {
             if (idx === 0) return 0;
             return Number(requestLength >> BigInt(8 * (5 - idx - 1)) & BYTE_MARK);
           })
@@ -9499,23 +9499,23 @@ var LNReaderPlugin = (() => {
       init_buffer2();
       init_process2();
       var __extends = exports4 && exports4.__extends || /* @__PURE__ */ function() {
-        var extendStatics = /* @__PURE__ */ __name(function(d, b) {
-          extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-            d2.__proto__ = b2;
-          } || function(d2, b2) {
-            for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+        var extendStatics = /* @__PURE__ */ __name(function(d, b2) {
+          extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b3) {
+            d2.__proto__ = b3;
+          } || function(d2, b3) {
+            for (var p in b3) if (Object.prototype.hasOwnProperty.call(b3, p)) d2[p] = b3[p];
           };
-          return extendStatics(d, b);
+          return extendStatics(d, b2);
         }, "extendStatics");
-        return function(d, b) {
-          if (typeof b !== "function" && b !== null)
-            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-          extendStatics(d, b);
+        return function(d, b2) {
+          if (typeof b2 !== "function" && b2 !== null)
+            throw new TypeError("Class extends value " + String(b2) + " is not a constructor or null");
+          extendStatics(d, b2);
           function __() {
             this.constructor = d;
           }
           __name(__, "__");
-          d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+          d.prototype = b2 === null ? Object.create(b2) : (__.prototype = b2.prototype, new __());
         };
       }();
       var __assign = exports4 && exports4.__assign || function() {
@@ -10233,10 +10233,10 @@ var LNReaderPlugin = (() => {
         if (k2 === void 0) k2 = k;
         o2[k2] = m[k];
       });
-      var __setModuleDefault = exports4 && exports4.__setModuleDefault || (Object.create ? function(o2, v) {
-        Object.defineProperty(o2, "default", { enumerable: true, value: v });
-      } : function(o2, v) {
-        o2["default"] = v;
+      var __setModuleDefault = exports4 && exports4.__setModuleDefault || (Object.create ? function(o2, v2) {
+        Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
+      } : function(o2, v2) {
+        o2["default"] = v2;
       });
       var __importStar = exports4 && exports4.__importStar || function(mod) {
         if (mod && mod.__esModule) return mod;
@@ -11027,10 +11027,10 @@ var LNReaderPlugin = (() => {
         if (k2 === void 0) k2 = k;
         o2[k2] = m[k];
       });
-      var __setModuleDefault = exports4 && exports4.__setModuleDefault || (Object.create ? function(o2, v) {
-        Object.defineProperty(o2, "default", { enumerable: true, value: v });
-      } : function(o2, v) {
-        o2["default"] = v;
+      var __setModuleDefault = exports4 && exports4.__setModuleDefault || (Object.create ? function(o2, v2) {
+        Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
+      } : function(o2, v2) {
+        o2["default"] = v2;
       });
       var __importStar = exports4 && exports4.__importStar || function(mod) {
         if (mod && mod.__esModule) return mod;
@@ -11628,9 +11628,9 @@ var LNReaderPlugin = (() => {
         };
       }
       __name(getAttribCheck, "getAttribCheck");
-      function combineFuncs(a2, b) {
+      function combineFuncs(a2, b2) {
         return function(elem) {
-          return a2(elem) || b(elem);
+          return a2(elem) || b2(elem);
         };
       }
       __name(combineFuncs, "combineFuncs");
@@ -11774,8 +11774,8 @@ var LNReaderPlugin = (() => {
         nodes = nodes.filter(function(node, i2, arr) {
           return !arr.includes(node, i2 + 1);
         });
-        nodes.sort(function(a2, b) {
-          var relative = compareDocumentPosition(a2, b);
+        nodes.sort(function(a2, b2) {
+          var relative = compareDocumentPosition(a2, b2);
           if (relative & DocumentPosition.PRECEDING) {
             return -1;
           } else if (relative & DocumentPosition.FOLLOWING) {
@@ -13544,45 +13544,45 @@ var LNReaderPlugin = (() => {
       var boolbase_1 = __importDefault(require_boolbase());
       function compile(parsed) {
         var a2 = parsed[0];
-        var b = parsed[1] - 1;
-        if (b < 0 && a2 <= 0)
+        var b2 = parsed[1] - 1;
+        if (b2 < 0 && a2 <= 0)
           return boolbase_1.default.falseFunc;
         if (a2 === -1)
           return function(index2) {
-            return index2 <= b;
+            return index2 <= b2;
           };
         if (a2 === 0)
           return function(index2) {
-            return index2 === b;
+            return index2 === b2;
           };
         if (a2 === 1)
-          return b < 0 ? boolbase_1.default.trueFunc : function(index2) {
-            return index2 >= b;
+          return b2 < 0 ? boolbase_1.default.trueFunc : function(index2) {
+            return index2 >= b2;
           };
         var absA = Math.abs(a2);
-        var bMod = (b % absA + absA) % absA;
+        var bMod = (b2 % absA + absA) % absA;
         return a2 > 1 ? function(index2) {
-          return index2 >= b && index2 % absA === bMod;
+          return index2 >= b2 && index2 % absA === bMod;
         } : function(index2) {
-          return index2 <= b && index2 % absA === bMod;
+          return index2 <= b2 && index2 % absA === bMod;
         };
       }
       __name(compile, "compile");
       exports4.compile = compile;
       function generate(parsed) {
         var a2 = parsed[0];
-        var b = parsed[1] - 1;
+        var b2 = parsed[1] - 1;
         var n2 = 0;
         if (a2 < 0) {
           var aPos_1 = -a2;
-          var minValue_1 = (b % aPos_1 + aPos_1) % aPos_1;
+          var minValue_1 = (b2 % aPos_1 + aPos_1) % aPos_1;
           return function() {
             var val2 = minValue_1 + aPos_1 * n2++;
-            return val2 > b ? null : val2;
+            return val2 > b2 ? null : val2;
           };
         }
         if (a2 === 0)
-          return b < 0 ? (
+          return b2 < 0 ? (
             // There are no result — always return `null`
             function() {
               return null;
@@ -13590,14 +13590,14 @@ var LNReaderPlugin = (() => {
           ) : (
             // Return `b` exactly once
             function() {
-              return n2++ === 0 ? b : null;
+              return n2++ === 0 ? b2 : null;
             }
           );
-        if (b < 0) {
-          b += a2 * Math.ceil(-b / a2);
+        if (b2 < 0) {
+          b2 += a2 * Math.ceil(-b2 / a2);
         }
         return function() {
-          return a2 * n2++ + b;
+          return a2 * n2++ + b2;
         };
       }
       __name(generate, "generate");
@@ -14275,10 +14275,10 @@ var LNReaderPlugin = (() => {
         if (k2 === void 0) k2 = k;
         o2[k2] = m[k];
       });
-      var __setModuleDefault = exports4 && exports4.__setModuleDefault || (Object.create ? function(o2, v) {
-        Object.defineProperty(o2, "default", { enumerable: true, value: v });
-      } : function(o2, v) {
-        o2["default"] = v;
+      var __setModuleDefault = exports4 && exports4.__setModuleDefault || (Object.create ? function(o2, v2) {
+        Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
+      } : function(o2, v2) {
+        o2["default"] = v2;
       });
       var __importStar = exports4 && exports4.__importStar || function(mod) {
         if (mod && mod.__esModule) return mod;
@@ -14382,15 +14382,15 @@ var LNReaderPlugin = (() => {
         }, (_a = options.rootFunc) !== null && _a !== void 0 ? _a : boolbase_1.default.trueFunc);
       }
       __name(compileRules, "compileRules");
-      function reduceRules(a2, b) {
-        if (b === boolbase_1.default.falseFunc || a2 === boolbase_1.default.trueFunc) {
+      function reduceRules(a2, b2) {
+        if (b2 === boolbase_1.default.falseFunc || a2 === boolbase_1.default.trueFunc) {
           return a2;
         }
-        if (a2 === boolbase_1.default.falseFunc || b === boolbase_1.default.trueFunc) {
-          return b;
+        if (a2 === boolbase_1.default.falseFunc || b2 === boolbase_1.default.trueFunc) {
+          return b2;
         }
         return /* @__PURE__ */ __name(function combine(elem) {
-          return a2(elem) || b(elem);
+          return a2(elem) || b2(elem);
         }, "combine");
       }
       __name(reduceRules, "reduceRules");
@@ -14417,10 +14417,10 @@ var LNReaderPlugin = (() => {
         if (k2 === void 0) k2 = k;
         o2[k2] = m[k];
       });
-      var __setModuleDefault = exports4 && exports4.__setModuleDefault || (Object.create ? function(o2, v) {
-        Object.defineProperty(o2, "default", { enumerable: true, value: v });
-      } : function(o2, v) {
-        o2["default"] = v;
+      var __setModuleDefault = exports4 && exports4.__setModuleDefault || (Object.create ? function(o2, v2) {
+        Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
+      } : function(o2, v2) {
+        o2["default"] = v2;
       });
       var __importStar = exports4 && exports4.__importStar || function(mod) {
         if (mod && mod.__esModule) return mod;
@@ -14440,8 +14440,8 @@ var LNReaderPlugin = (() => {
       var boolbase_1 = __importDefault(require_boolbase());
       var compile_js_1 = require_compile2();
       var subselects_js_1 = require_subselects();
-      var defaultEquals = /* @__PURE__ */ __name(function(a2, b) {
-        return a2 === b;
+      var defaultEquals = /* @__PURE__ */ __name(function(a2, b2) {
+        return a2 === b2;
       }, "defaultEquals");
       var defaultOptions = {
         adapter: DomUtils,
@@ -14648,10 +14648,10 @@ var LNReaderPlugin = (() => {
         if (k2 === void 0) k2 = k;
         o2[k2] = m[k];
       });
-      var __setModuleDefault = exports4 && exports4.__setModuleDefault || (Object.create ? function(o2, v) {
-        Object.defineProperty(o2, "default", { enumerable: true, value: v });
-      } : function(o2, v) {
-        o2["default"] = v;
+      var __setModuleDefault = exports4 && exports4.__setModuleDefault || (Object.create ? function(o2, v2) {
+        Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
+      } : function(o2, v2) {
+        o2["default"] = v2;
       });
       var __importStar = exports4 && exports4.__importStar || function(mod) {
         if (mod && mod.__esModule) return mod;
@@ -14834,8 +14834,8 @@ var LNReaderPlugin = (() => {
         if (results.length === 1) {
           return results[0];
         }
-        return DomUtils.uniqueSort(results.reduce(function(a2, b) {
-          return __spreadArray(__spreadArray([], a2, true), b, true);
+        return DomUtils.uniqueSort(results.reduce(function(a2, b2) {
+          return __spreadArray(__spreadArray([], a2, true), b2, true);
         }));
       }
       __name(select3, "select");
@@ -24845,10 +24845,10 @@ var LNReaderPlugin = (() => {
         if (k2 === void 0) k2 = k;
         o2[k2] = m[k];
       });
-      var __setModuleDefault = exports4 && exports4.__setModuleDefault || (Object.create ? function(o2, v) {
-        Object.defineProperty(o2, "default", { enumerable: true, value: v });
-      } : function(o2, v) {
-        o2["default"] = v;
+      var __setModuleDefault = exports4 && exports4.__setModuleDefault || (Object.create ? function(o2, v2) {
+        Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
+      } : function(o2, v2) {
+        o2["default"] = v2;
       });
       var __importStar = exports4 && exports4.__importStar || function(mod) {
         if (mod && mod.__esModule) return mod;
@@ -25284,10 +25284,10 @@ var LNReaderPlugin = (() => {
         if (k2 === void 0) k2 = k;
         o2[k2] = m[k];
       });
-      var __setModuleDefault = exports4 && exports4.__setModuleDefault || (Object.create ? function(o2, v) {
-        Object.defineProperty(o2, "default", { enumerable: true, value: v });
-      } : function(o2, v) {
-        o2["default"] = v;
+      var __setModuleDefault = exports4 && exports4.__setModuleDefault || (Object.create ? function(o2, v2) {
+        Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
+      } : function(o2, v2) {
+        o2["default"] = v2;
       });
       var __importStar = exports4 && exports4.__importStar || function(mod) {
         if (mod && mod.__esModule) return mod;
@@ -25406,9 +25406,9 @@ var LNReaderPlugin = (() => {
   function isBytes(a2) {
     return a2 instanceof Uint8Array || ArrayBuffer.isView(a2) && a2.constructor.name === "Uint8Array";
   }
-  function abool(b) {
-    if (typeof b !== "boolean")
-      throw new Error(`boolean expected, not ${b}`);
+  function abool(b2) {
+    if (typeof b2 !== "boolean")
+      throw new Error(`boolean expected, not ${b2}`);
   }
   function anumber(n2) {
     if (!Number.isSafeInteger(n2) || n2 < 0)
@@ -25512,10 +25512,10 @@ var LNReaderPlugin = (() => {
   function bytesToUtf8(bytes) {
     return new TextDecoder().decode(bytes);
   }
-  function overlapBytes(a2, b) {
-    return a2.buffer === b.buffer && // best we can do, may fail with an obscure Proxy
-    a2.byteOffset < b.byteOffset + b.byteLength && // a starts before b end
-    b.byteOffset < a2.byteOffset + a2.byteLength;
+  function overlapBytes(a2, b2) {
+    return a2.buffer === b2.buffer && // best we can do, may fail with an obscure Proxy
+    a2.byteOffset < b2.byteOffset + b2.byteLength && // a starts before b end
+    b2.byteOffset < a2.byteOffset + a2.byteLength;
   }
   function complexOverlapBytes(input, output) {
     if (overlapBytes(input, output) && input.byteOffset < output.byteOffset)
@@ -25542,12 +25542,12 @@ var LNReaderPlugin = (() => {
     const merged = Object.assign(defaults, opts);
     return merged;
   }
-  function equalBytes(a2, b) {
-    if (a2.length !== b.length)
+  function equalBytes(a2, b2) {
+    if (a2.length !== b2.length)
       return false;
     let diff = 0;
     for (let i2 = 0; i2 < a2.length; i2++)
-      diff |= a2[i2] ^ b[i2];
+      diff |= a2[i2] ^ b2[i2];
     return diff === 0;
   }
   function getOutput(expectedLength, out, onlyAligned = true) {
@@ -25912,10 +25912,10 @@ var LNReaderPlugin = (() => {
   function mul22(n2) {
     return n2 << 1 ^ POLY2 & -(n2 >> 7);
   }
-  function mul(a2, b) {
+  function mul(a2, b2) {
     let res = 0;
-    for (; b > 0; b >>= 1) {
-      res ^= a2 & -(b & 1);
+    for (; b2 > 0; b2 >>= 1) {
+      res ^= a2 & -(b2 & 1);
       a2 = mul22(a2);
     }
     return res;
@@ -26099,7 +26099,7 @@ var LNReaderPlugin = (() => {
       throw new Error("aec/(cbc-ecb): unpadded plaintext with disabled padding");
     if (!isAligned32(plaintext))
       plaintext = copyBytes(plaintext);
-    const b = u32(plaintext);
+    const b2 = u32(plaintext);
     if (pcks5) {
       let left = BLOCK_SIZE2 - remaining;
       if (!left)
@@ -26109,7 +26109,7 @@ var LNReaderPlugin = (() => {
     dst = getOutput(outLen, dst);
     complexOverlapBytes(plaintext, dst);
     const o2 = u32(dst);
-    return { b, o: o2, out: dst };
+    return { b: b2, o: o2, out: dst };
   }
   function validatePCKS(data2, pcks5) {
     if (!pcks5)
@@ -26180,21 +26180,21 @@ var LNReaderPlugin = (() => {
     }
     return block;
   }
-  function xorBlock(a2, b) {
-    if (a2.length !== b.length)
+  function xorBlock(a2, b2) {
+    if (a2.length !== b2.length)
       throw new Error("xorBlock: blocks must have same length");
     for (let i2 = 0; i2 < a2.length; i2++) {
-      a2[i2] = a2[i2] ^ b[i2];
+      a2[i2] = a2[i2] ^ b2[i2];
     }
     return a2;
   }
-  function xorend(a2, b) {
-    if (b.length > a2.length) {
+  function xorend(a2, b2) {
+    if (b2.length > a2.length) {
       throw new Error("xorend: len(B) must be less than or equal to len(A)");
     }
-    const offset = a2.length - b.length;
-    for (let i2 = 0; i2 < b.length; i2++) {
-      a2[offset + i2] = a2[offset + i2] ^ b[i2];
+    const offset = a2.length - b2.length;
+    for (let i2 = 0; i2 < b2.length; i2++) {
+      a2[offset + i2] = a2[offset + i2] ^ b2[i2];
     }
     return a2;
   }
@@ -26338,11 +26338,11 @@ var LNReaderPlugin = (() => {
         const pcks5 = !opts.disablePadding;
         return {
           encrypt(plaintext, dst) {
-            const { b, o: o2, out: _out } = validateBlockEncrypt(plaintext, pcks5, dst);
+            const { b: b2, o: o2, out: _out } = validateBlockEncrypt(plaintext, pcks5, dst);
             const xk = expandKeyLE(key);
             let i2 = 0;
-            for (; i2 + 4 <= b.length; ) {
-              const { s0, s1, s2, s3 } = encrypt(xk, b[i2 + 0], b[i2 + 1], b[i2 + 2], b[i2 + 3]);
+            for (; i2 + 4 <= b2.length; ) {
+              const { s0, s1, s2, s3 } = encrypt(xk, b2[i2 + 0], b2[i2 + 1], b2[i2 + 2], b2[i2 + 3]);
               o2[i2++] = s0, o2[i2++] = s1, o2[i2++] = s2, o2[i2++] = s3;
             }
             if (pcks5) {
@@ -26361,10 +26361,10 @@ var LNReaderPlugin = (() => {
             if (!isAligned32(ciphertext))
               toClean.push(ciphertext = copyBytes(ciphertext));
             complexOverlapBytes(ciphertext, dst);
-            const b = u32(ciphertext);
+            const b2 = u32(ciphertext);
             const o2 = u32(dst);
-            for (let i2 = 0; i2 + 4 <= b.length; ) {
-              const { s0, s1, s2, s3 } = decrypt(xk, b[i2 + 0], b[i2 + 1], b[i2 + 2], b[i2 + 3]);
+            for (let i2 = 0; i2 + 4 <= b2.length; ) {
+              const { s0, s1, s2, s3 } = decrypt(xk, b2[i2 + 0], b2[i2 + 1], b2[i2 + 2], b2[i2 + 3]);
               o2[i2++] = s0, o2[i2++] = s1, o2[i2++] = s2, o2[i2++] = s3;
             }
             clean(...toClean);
@@ -26377,7 +26377,7 @@ var LNReaderPlugin = (() => {
         return {
           encrypt(plaintext, dst) {
             const xk = expandKeyLE(key);
-            const { b, o: o2, out: _out } = validateBlockEncrypt(plaintext, pcks5, dst);
+            const { b: b2, o: o2, out: _out } = validateBlockEncrypt(plaintext, pcks5, dst);
             let _iv = iv;
             const toClean = [xk];
             if (!isAligned32(_iv))
@@ -26385,8 +26385,8 @@ var LNReaderPlugin = (() => {
             const n32 = u32(_iv);
             let s0 = n32[0], s1 = n32[1], s2 = n32[2], s3 = n32[3];
             let i2 = 0;
-            for (; i2 + 4 <= b.length; ) {
-              s0 ^= b[i2 + 0], s1 ^= b[i2 + 1], s2 ^= b[i2 + 2], s3 ^= b[i2 + 3];
+            for (; i2 + 4 <= b2.length; ) {
+              s0 ^= b2[i2 + 0], s1 ^= b2[i2 + 1], s2 ^= b2[i2 + 2], s3 ^= b2[i2 + 3];
               ({ s0, s1, s2, s3 } = encrypt(xk, s0, s1, s2, s3));
               o2[i2++] = s0, o2[i2++] = s1, o2[i2++] = s2, o2[i2++] = s3;
             }
@@ -26411,12 +26411,12 @@ var LNReaderPlugin = (() => {
             if (!isAligned32(ciphertext))
               toClean.push(ciphertext = copyBytes(ciphertext));
             complexOverlapBytes(ciphertext, dst);
-            const b = u32(ciphertext);
+            const b2 = u32(ciphertext);
             const o2 = u32(dst);
             let s0 = n32[0], s1 = n32[1], s2 = n32[2], s3 = n32[3];
-            for (let i2 = 0; i2 + 4 <= b.length; ) {
+            for (let i2 = 0; i2 + 4 <= b2.length; ) {
               const ps0 = s0, ps1 = s1, ps2 = s2, ps3 = s3;
-              s0 = b[i2 + 0], s1 = b[i2 + 1], s2 = b[i2 + 2], s3 = b[i2 + 3];
+              s0 = b2[i2 + 0], s1 = b2[i2 + 1], s2 = b2[i2 + 2], s3 = b2[i2 + 3];
               const { s0: o0, s1: o1, s2: o22, s3: o3 } = decrypt(xk, s0, s1, s2, s3);
               o2[i2++] = o0 ^ ps0, o2[i2++] = o1 ^ ps1, o2[i2++] = o22 ^ ps2, o2[i2++] = o3 ^ ps3;
             }
@@ -26903,24 +26903,24 @@ var LNReaderPlugin = (() => {
           // https://datatracker.ietf.org/doc/html/rfc5297.html#section-2.6
           encrypt(plaintext) {
             PLAIN_LIMIT(plaintext.length);
-            const v = s2v(k1, [...AAD, plaintext]);
-            const q = Uint8Array.from(v);
+            const v2 = s2v(k1, [...AAD, plaintext]);
+            const q = Uint8Array.from(v2);
             q[8] &= 127;
             q[12] &= 127;
             const c = ctr(k2, q).encrypt(plaintext);
-            return concatBytes(v, c);
+            return concatBytes(v2, c);
           },
           // https://datatracker.ietf.org/doc/html/rfc5297.html#section-2.7
           decrypt(ciphertext) {
             CIPHER_LIMIT(ciphertext.length);
-            const v = ciphertext.subarray(0, BLOCK_SIZE2);
+            const v2 = ciphertext.subarray(0, BLOCK_SIZE2);
             const c = ciphertext.subarray(BLOCK_SIZE2);
-            const q = Uint8Array.from(v);
+            const q = Uint8Array.from(v2);
             q[8] &= 127;
             q[12] &= 127;
             const p = ctr(k2, q).decrypt(c);
             const t2 = s2v(k1, [...AAD, p]);
-            if (equalBytes(t2, v)) {
+            if (equalBytes(t2, v2)) {
               return p;
             } else {
               throw new Error("invalid siv tag");
@@ -27066,107 +27066,335 @@ var LNReaderPlugin = (() => {
     }
   });
 
+  // src/types/constants.ts
+  var NovelStatus, PluginError;
+  var init_constants = __esm({
+    "src/types/constants.ts"() {
+      "use strict";
+      init_dirname();
+      init_buffer2();
+      init_process2();
+      NovelStatus = {
+        Unknown: "Unknown",
+        Ongoing: "Ongoing",
+        Completed: "Completed",
+        Licensed: "Licensed",
+        PublishingFinished: "Publishing Finished",
+        Cancelled: "Cancelled",
+        OnHiatus: "On Hiatus",
+        STUB: "STUB",
+        Inactive: "Inactive"
+      };
+      PluginError = {
+        Captcha: "Captcha error, please open in webview",
+        Cloudflare: "Cloudflare is blocking requests. Try again later.",
+        RateLimited: "Too many requests (429). Please try again later.",
+        NotFound: "Content not found (404), it may have been removed from this source.",
+        NovelNotFound: "Novel not found (404), it may have been removed from this source.",
+        ChapterNotFound: "Chapter not found (404), it may have been removed from this source.",
+        AuthRequired: "Authentication required. Please log in via WebView.",
+        EmptyContent: "No readable content was found.",
+        InvalidResponse: "Invalid response from source.",
+        NetworkError: "Could not reach site, please try to open in webview."
+      };
+    }
+  });
+
+  // src/lib/pluginError.ts
+  function isAppStoreRedirect(url) {
+    return Boolean(url && APP_STORE_URL_REGEX.test(url));
+  }
+  function getHostnameBase(url) {
+    const match = url.match(/^https?:\/\/([^/?#]+)/i);
+    const host = (match ? match[1] : "").toLowerCase().replace(/^www\./, "");
+    if (!host) return "";
+    const parts = host.split(".");
+    if (parts.length > 1) {
+      parts.pop();
+    }
+    return parts.join(".");
+  }
+  function createPluginError(code, options) {
+    const message = options?.message || code;
+    const error = new Error(message);
+    error.name = "PluginError";
+    error.code = code;
+    if (options?.status !== void 0) {
+      error.status = options.status;
+    }
+    if (options?.url) {
+      error.url = options.url;
+    }
+    return error;
+  }
+  function httpError(status, message, url) {
+    const code = STATUS_TO_CODE[status] ?? PluginError.NetworkError;
+    const fallbackMessage = code === PluginError.NetworkError && status ? `Could not reach site (${status}), please try to open in webview.` : code;
+    return createPluginError(code, {
+      status,
+      message: message || fallbackMessage,
+      url
+    });
+  }
+  function checkResponse(response, options) {
+    if (response.ok || options?.search && response.status === 404) {
+      return response;
+    }
+    if (response.status === 404 && options?.notFoundCode) {
+      throw createPluginError(options.notFoundCode, {
+        status: response.status,
+        message: options.message,
+        url: response.url || void 0
+      });
+    }
+    throw httpError(response.status, options?.message, response.url || void 0);
+  }
+  function isChallengeHtml(html3, requestUrl, responseUrl) {
+    if (isAppStoreRedirect(responseUrl)) {
+      return false;
+    }
+    if (requestUrl && responseUrl) {
+      const reqHost = getHostnameBase(requestUrl);
+      const resHost = getHostnameBase(responseUrl);
+      if (reqHost && resHost && reqHost !== resHost) {
+        return true;
+      }
+    }
+    const titleMatch = html3.match(/<title[^>]*>([^<]*)<\/title>/i);
+    const title2 = titleMatch ? titleMatch[1].trim().toLowerCase() : "";
+    if (!title2) return false;
+    return CHALLENGE_TITLES.indexOf(title2) !== -1 || /\bcloudflare\b/i.test(title2);
+  }
+  function assertNoChallenge(html3, requestUrl, responseUrl, message) {
+    if (isAppStoreRedirect(responseUrl)) {
+      throw createPluginError(PluginError.InvalidResponse, {
+        message: message || "Site redirected to an app store; content is unavailable on the web.",
+        url: responseUrl
+      });
+    }
+    if (isChallengeHtml(html3, requestUrl, responseUrl)) {
+      throw createPluginError(PluginError.Captcha, {
+        status: 403,
+        message,
+        url: responseUrl || requestUrl
+      });
+    }
+  }
+  function isPluginError(error) {
+    if (!(error instanceof Error)) return false;
+    const code = error.code;
+    return typeof code === "string" && PLUGIN_ERROR_CODES.indexOf(code) !== -1;
+  }
+  var PLUGIN_ERROR_CODES, STATUS_TO_CODE, CHALLENGE_TITLES, APP_STORE_URL_REGEX;
+  var init_pluginError = __esm({
+    "src/lib/pluginError.ts"() {
+      "use strict";
+      init_dirname();
+      init_buffer2();
+      init_process2();
+      init_constants();
+      PLUGIN_ERROR_CODES = Object.keys(PluginError).map(
+        (key) => PluginError[key]
+      );
+      STATUS_TO_CODE = {
+        401: PluginError.AuthRequired,
+        403: PluginError.Cloudflare,
+        404: PluginError.NotFound,
+        429: PluginError.RateLimited,
+        503: PluginError.Cloudflare
+      };
+      CHALLENGE_TITLES = [
+        "bot verification",
+        "you are being redirected...",
+        "un instant...",
+        "one moment...",
+        "just a moment...",
+        "redirecting...",
+        "attention required! | cloudflare"
+      ];
+      APP_STORE_URL_REGEX = /^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;
+      __name(isAppStoreRedirect, "isAppStoreRedirect");
+      __name(getHostnameBase, "getHostnameBase");
+      __name(createPluginError, "createPluginError");
+      __name(httpError, "httpError");
+      __name(checkResponse, "checkResponse");
+      __name(isChallengeHtml, "isChallengeHtml");
+      __name(assertNoChallenge, "assertNoChallenge");
+      __name(isPluginError, "isPluginError");
+    }
+  });
+
+  // src/libs/pluginError.ts
+  var pluginError_exports = {};
+  __export(pluginError_exports, {
+    PluginError: () => PluginError,
+    assertNoChallenge: () => assertNoChallenge,
+    checkResponse: () => checkResponse,
+    createPluginError: () => createPluginError,
+    httpError: () => httpError,
+    isChallengeHtml: () => isChallengeHtml,
+    isPluginError: () => isPluginError
+  });
+  var init_pluginError2 = __esm({
+    "src/libs/pluginError.ts"() {
+      "use strict";
+      init_dirname();
+      init_buffer2();
+      init_process2();
+      init_pluginError();
+    }
+  });
+
   // .js/plugins/english/wtrlab.js
   init_dirname();
   init_buffer2();
   init_process2();
   var e = function() {
-    return e = Object.assign || function(e2) {
+    var e2 = {};
+    Object.defineProperty(e2, "__esModule", { value: true }), e2.PluginError = e2.NovelStatus = void 0, e2.createPluginError = o2, e2.httpError = u2, e2.checkResponse = function(e3, l3) {
+      if (e3.ok || (null == l3 ? void 0 : l3.search) && 404 === e3.status) return e3;
+      if (404 === e3.status && (null == l3 ? void 0 : l3.notFoundCode)) throw o2(l3.notFoundCode, { status: e3.status, message: l3.message, url: e3.url || void 0 });
+      throw u2(e3.status, null == l3 ? void 0 : l3.message, e3.url || void 0);
+    }, e2.isChallengeHtml = s2, e2.assertNoChallenge = function(l3, a3, t3, r3) {
+      if (n2(t3)) throw o2(e2.PluginError.InvalidResponse, { message: r3 || "Site redirected to an app store; content is unavailable on the web.", url: t3 });
+      if (s2(l3, a3, t3)) throw o2(e2.PluginError.Captcha, { status: 403, message: r3, url: t3 || a3 });
+    }, e2.isPluginError = function(e3) {
+      if (!(e3 instanceof Error)) return false;
+      var a3 = e3.code;
+      return "string" == typeof a3 && -1 !== l2.indexOf(a3);
+    }, e2.NovelStatus = { Unknown: "Unknown", Ongoing: "Ongoing", Completed: "Completed", Licensed: "Licensed", PublishingFinished: "Publishing Finished", Cancelled: "Cancelled", OnHiatus: "On Hiatus", STUB: "STUB", Inactive: "Inactive" }, e2.PluginError = { Captcha: "Captcha error, please open in webview", Cloudflare: "Cloudflare is blocking requests. Try again later.", RateLimited: "Too many requests (429). Please try again later.", NotFound: "Content not found (404), it may have been removed from this source.", NovelNotFound: "Novel not found (404), it may have been removed from this source.", ChapterNotFound: "Chapter not found (404), it may have been removed from this source.", AuthRequired: "Authentication required. Please log in via WebView.", EmptyContent: "No readable content was found.", InvalidResponse: "Invalid response from source.", NetworkError: "Could not reach site, please try to open in webview." };
+    var l2 = Object.keys(e2.PluginError).map(function(l3) {
+      return e2.PluginError[l3];
+    }), a2 = { 401: e2.PluginError.AuthRequired, 403: e2.PluginError.Cloudflare, 404: e2.PluginError.NotFound, 429: e2.PluginError.RateLimited, 503: e2.PluginError.Cloudflare }, t2 = ["bot verification", "you are being redirected...", "un instant...", "one moment...", "just a moment...", "redirecting...", "attention required! | cloudflare"], r2 = /^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;
+    function n2(e3) {
+      return Boolean(e3 && r2.test(e3));
+    }
+    __name(n2, "n");
+    function i2(e3) {
+      var l3 = e3.match(/^https?:\/\/([^/?#]+)/i), a3 = (l3 ? l3[1] : "").toLowerCase().replace(/^www\./, "");
+      if (!a3) return "";
+      var t3 = a3.split(".");
+      return t3.length > 1 && t3.pop(), t3.join(".");
+    }
+    __name(i2, "i");
+    function o2(e3, l3) {
+      var a3 = (null == l3 ? void 0 : l3.message) || e3, t3 = new Error(a3);
+      return t3.name = "PluginError", t3.code = e3, void 0 !== (null == l3 ? void 0 : l3.status) && (t3.status = l3.status), (null == l3 ? void 0 : l3.url) && (t3.url = l3.url), t3;
+    }
+    __name(o2, "o");
+    function u2(l3, t3, r3) {
+      var n3, i3 = null !== (n3 = a2[l3]) && void 0 !== n3 ? n3 : e2.PluginError.NetworkError, u3 = i3 === e2.PluginError.NetworkError && l3 ? "Could not reach site (".concat(l3, "), please try to open in webview.") : i3;
+      return o2(i3, { status: l3, message: t3 || u3, url: r3 });
+    }
+    __name(u2, "u");
+    function s2(e3, l3, a3) {
+      if (n2(a3)) return false;
+      if (l3 && a3) {
+        var r3 = i2(l3), o3 = i2(a3);
+        if (r3 && o3 && r3 !== o3) return true;
+      }
+      var u3 = e3.match(/<title[^>]*>([^<]*)<\/title>/i), s3 = u3 ? u3[1].trim().toLowerCase() : "";
+      return !!s3 && (-1 !== t2.indexOf(s3) || /\bcloudflare\b/i.test(s3));
+    }
+    __name(s2, "s");
+    return e2;
+  }(), l = function() {
+    return l = Object.assign || function(e2) {
       for (var l2, a2 = 1, t2 = arguments.length; a2 < t2; a2++) for (var r2 in l2 = arguments[a2]) Object.prototype.hasOwnProperty.call(l2, r2) && (e2[r2] = l2[r2]);
       return e2;
-    }, e.apply(this, arguments);
-  }, l = function(e2, l2, a2, t2) {
+    }, l.apply(this, arguments);
+  }, a = function(e2, l2, a2, t2) {
     return new (a2 || (a2 = Promise))(function(r2, n2) {
       function i2(e3) {
         try {
-          o2(t2.next(e3));
+          u2(t2.next(e3));
         } catch (e4) {
           n2(e4);
         }
       }
       __name(i2, "i");
-      function u2(e3) {
+      function o2(e3) {
         try {
-          o2(t2.throw(e3));
+          u2(t2.throw(e3));
         } catch (e4) {
           n2(e4);
         }
       }
-      __name(u2, "u");
-      function o2(e3) {
+      __name(o2, "o");
+      function u2(e3) {
         var l3;
         e3.done ? r2(e3.value) : (l3 = e3.value, l3 instanceof a2 ? l3 : new a2(function(e4) {
           e4(l3);
-        })).then(i2, u2);
+        })).then(i2, o2);
       }
-      __name(o2, "o");
-      o2((t2 = t2.apply(e2, l2 || [])).next());
+      __name(u2, "u");
+      u2((t2 = t2.apply(e2, l2 || [])).next());
     });
-  }, a = function(e2, l2) {
+  }, t = function(e2, l2) {
     var a2, t2, r2, n2 = { label: 0, sent: /* @__PURE__ */ __name(function() {
       if (1 & r2[0]) throw r2[1];
       return r2[1];
     }, "sent"), trys: [], ops: [] }, i2 = Object.create(("function" == typeof Iterator ? Iterator : Object).prototype);
-    return i2.next = u2(0), i2.throw = u2(1), i2.return = u2(2), "function" == typeof Symbol && (i2[Symbol.iterator] = function() {
+    return i2.next = o2(0), i2.throw = o2(1), i2.return = o2(2), "function" == typeof Symbol && (i2[Symbol.iterator] = function() {
       return this;
     }), i2;
-    function u2(u3) {
-      return function(o2) {
-        return function(u4) {
+    function o2(o3) {
+      return function(u2) {
+        return function(o4) {
           if (a2) throw new TypeError("Generator is already executing.");
-          for (; i2 && (i2 = 0, u4[0] && (n2 = 0)), n2; ) try {
-            if (a2 = 1, t2 && (r2 = 2 & u4[0] ? t2.return : u4[0] ? t2.throw || ((r2 = t2.return) && r2.call(t2), 0) : t2.next) && !(r2 = r2.call(t2, u4[1])).done) return r2;
-            switch (t2 = 0, r2 && (u4 = [2 & u4[0], r2.value]), u4[0]) {
+          for (; i2 && (i2 = 0, o4[0] && (n2 = 0)), n2; ) try {
+            if (a2 = 1, t2 && (r2 = 2 & o4[0] ? t2.return : o4[0] ? t2.throw || ((r2 = t2.return) && r2.call(t2), 0) : t2.next) && !(r2 = r2.call(t2, o4[1])).done) return r2;
+            switch (t2 = 0, r2 && (o4 = [2 & o4[0], r2.value]), o4[0]) {
               case 0:
               case 1:
-                r2 = u4;
+                r2 = o4;
                 break;
               case 4:
-                return n2.label++, { value: u4[1], done: false };
+                return n2.label++, { value: o4[1], done: false };
               case 5:
-                n2.label++, t2 = u4[1], u4 = [0];
+                n2.label++, t2 = o4[1], o4 = [0];
                 continue;
               case 7:
-                u4 = n2.ops.pop(), n2.trys.pop();
+                o4 = n2.ops.pop(), n2.trys.pop();
                 continue;
               default:
-                if (!(r2 = n2.trys, (r2 = r2.length > 0 && r2[r2.length - 1]) || 6 !== u4[0] && 2 !== u4[0])) {
+                if (!(r2 = n2.trys, (r2 = r2.length > 0 && r2[r2.length - 1]) || 6 !== o4[0] && 2 !== o4[0])) {
                   n2 = 0;
                   continue;
                 }
-                if (3 === u4[0] && (!r2 || u4[1] > r2[0] && u4[1] < r2[3])) {
-                  n2.label = u4[1];
+                if (3 === o4[0] && (!r2 || o4[1] > r2[0] && o4[1] < r2[3])) {
+                  n2.label = o4[1];
                   break;
                 }
-                if (6 === u4[0] && n2.label < r2[1]) {
-                  n2.label = r2[1], r2 = u4;
+                if (6 === o4[0] && n2.label < r2[1]) {
+                  n2.label = r2[1], r2 = o4;
                   break;
                 }
                 if (r2 && n2.label < r2[2]) {
-                  n2.label = r2[2], n2.ops.push(u4);
+                  n2.label = r2[2], n2.ops.push(o4);
                   break;
                 }
                 r2[2] && n2.ops.pop(), n2.trys.pop();
                 continue;
             }
-            u4 = l2.call(e2, n2);
+            o4 = l2.call(e2, n2);
           } catch (e3) {
-            u4 = [6, e3], t2 = 0;
+            o4 = [6, e3], t2 = 0;
           } finally {
             a2 = r2 = 0;
           }
-          if (5 & u4[0]) throw u4[1];
-          return { value: u4[0] ? u4[1] : void 0, done: true };
-        }([u3, o2]);
+          if (5 & o4[0]) throw o4[1];
+          return { value: o4[0] ? o4[1] : void 0, done: true };
+        }([o3, u2]);
       };
     }
-    __name(u2, "u");
+    __name(o2, "o");
   };
   Object.defineProperty(exports, "__esModule", { value: true });
-  var t = (init_fetch2(), __toCommonJS(fetch_exports)), r = (init_filterInputs(), __toCommonJS(filterInputs_exports)), n = (init_browser(), __toCommonJS(browser_exports)), i = (init_aes3(), __toCommonJS(aes_exports)), u = (init_storage2(), __toCommonJS(storage_exports));
-  function o(e2, l2) {
+  var r = (init_fetch2(), __toCommonJS(fetch_exports)), n = (init_filterInputs(), __toCommonJS(filterInputs_exports)), i = (init_browser(), __toCommonJS(browser_exports)), o = (init_aes3(), __toCommonJS(aes_exports)), u = (init_storage2(), __toCommonJS(storage_exports)), s = (init_pluginError2(), __toCommonJS(pluginError_exports)) || e;
+  function v(e2, l2) {
     return void 0 === l2 && (l2 = false), e2 ? e2.replace(/%\{(?:"([^"]*)":\s*"?([A-Za-z0-9+/=_-]+)"?|([^|{}%\u0000-\u001F\u007F\u2028\u2029]+?)\s*\|\s*([A-Za-z0-9+/=_-]+))\}/g, function(e3, a2, t2, r2, n2) {
-      var i2, u2, o2 = (null !== (i2 = null != a2 ? a2 : r2) && void 0 !== i2 ? i2 : "").trim(), s2 = function(e4) {
+      var i2, o2, u2 = (null !== (i2 = null != a2 ? a2 : r2) && void 0 !== i2 ? i2 : "").trim(), s2 = function(e4) {
         try {
           var l3 = e4.replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "");
           if (!/^[A-Za-z0-9+/]*$/.test(l3) || l3.length % 4 == 1) return "";
@@ -27181,171 +27409,225 @@ var LNReaderPlugin = (() => {
         } catch (e5) {
           return "";
         }
-      }((null !== (u2 = null != t2 ? t2 : n2) && void 0 !== u2 ? u2 : "").trim()), v = s2 || o2;
-      return v ? l2 ? function(e4) {
+      }((null !== (o2 = null != t2 ? t2 : n2) && void 0 !== o2 ? o2 : "").trim()), v2 = s2 || u2;
+      return v2 ? l2 ? function(e4) {
         return e4.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-      }(v) : v : e3;
+      }(v2) : v2 : e3;
     }) : "";
   }
-  __name(o, "o");
-  var s = function() {
-    function s2() {
-      this.id = "WTRLAB", this.name = "WTR-LAB", this.site = "https://wtr-lab.com/", this.version = "1.2.6", this.icon = "src/en/wtrlab/icon.png", this.sourceLang = "en/", this.baggage = "", this.trace = "", this.pluginSettings = { signInUrl: { value: "", label: 'Sign-in link \u2014 request "Continue with Email" on wtr-lab, then paste the full link from that email here (the plugin reads the token out of it and redeems it). Clear this field once AI chapters load; links are single-use and short-lived.', type: "Text" }, sessionCookie: { value: "", label: "Session cookie (fallback) \u2014 usually leave EMPTY. Android replaces this header with its own stored cookies whenever it has any, so the sign-in link above is the reliable route.", type: "Text" }, preferredMode: { value: "ai", label: "Preferred translation", type: "Select", options: [{ label: "AI", value: "ai" }, { label: "Web+", value: "webplus" }, { label: "Web", value: "web" }, { label: "Custom \u2014 set the id below", value: "custom" }] }, customMode: { value: "", label: 'Custom translation id \u2014 only used when "Custom" is selected above. This is the value wtr-lab sends as "translate" in its /api/reader/get request.', type: "Text" }, fallbackToWeb: { value: true, label: "Fall back to Web when the preferred translation is unavailable", type: "Switch" }, showModeNotice: { value: true, label: "Show which translation was used at the top of each chapter", type: "Switch" } }, this.signInAttempted = false, this.filters = { search: { value: "", label: "Search", type: r.FilterTypes.TextInput }, orderBy: { value: "update", label: "Order by", options: [{ label: "Update Date", value: "update" }, { label: "Addition Date", value: "date" }, { label: "Random", value: "random" }, { label: "Weekly View", value: "weekly_rank" }, { label: "Monthly View", value: "monthly_rank" }, { label: "All-Time View", value: "view" }, { label: "Name", value: "name" }, { label: "Reader", value: "reader" }, { label: "Chapter", value: "chapter" }, { label: "Rating", value: "rating" }, { label: "Review Count", value: "total_rate" }, { label: "Vote Count", value: "vote" }], type: r.FilterTypes.Picker }, order: { value: "desc", label: "Order", options: [{ label: "Descending", value: "desc" }, { label: "Ascending", value: "asc" }], type: r.FilterTypes.Picker }, status: { value: "all", label: "Status", options: [{ label: "All", value: "all" }, { label: "Ongoing", value: "ongoing" }, { label: "Completed", value: "completed" }, { label: "Hiatus", value: "hiatus" }, { label: "Dropped", value: "dropped" }], type: r.FilterTypes.Picker }, release_status: { value: "all", label: "Release Status", options: [{ label: "All", value: "all" }, { label: "Released", value: "released" }, { label: "On Voting", value: "voting" }], type: r.FilterTypes.Picker }, addition_age: { value: "all", label: "Addition Age", options: [{ label: "All", value: "all" }, { label: "< 2 Days", value: "day" }, { label: "< 1 Week", value: "week" }, { label: "< 1 Month", value: "month" }], type: r.FilterTypes.Picker }, min_chapters: { value: "", label: "Minimum Chapters", type: r.FilterTypes.TextInput }, min_rating: { value: "", label: "Minimum Rating (0.0-5.0)", type: r.FilterTypes.TextInput }, min_review_count: { value: "", label: "Minimum Review Count", type: r.FilterTypes.TextInput }, genre_operator: { value: "and", label: "Genre (And/Or)", options: [{ label: "And", value: "and" }, { label: "Or", value: "or" }], type: r.FilterTypes.Picker }, genres: { label: "Genres", type: r.FilterTypes.ExcludableCheckboxGroup, value: { include: [], exclude: [] }, options: [{ label: "Action", value: "1" }, { label: "Adult", value: "2" }, { label: "Adventure", value: "3" }, { label: "Comedy", value: "4" }, { label: "Drama", value: "5" }, { label: "Ecchi", value: "6" }, { label: "Erciyuan", value: "7" }, { label: "Fan-Fiction", value: "8" }, { label: "Fantasy", value: "9" }, { label: "Game", value: "10" }, { label: "Gender-Bender", value: "11" }, { label: "Harem", value: "12" }, { label: "Historical", value: "13" }, { label: "Horror", value: "14" }, { label: "Josei", value: "15" }, { label: "Martial-Arts", value: "16" }, { label: "Mature", value: "17" }, { label: "Mecha", value: "18" }, { label: "Military", value: "19" }, { label: "Mystery", value: "20" }, { label: "Psychological", value: "21" }, { label: "Romance", value: "22" }, { label: "School-Life", value: "23" }, { label: "Sci-Fi", value: "24" }, { label: "Seinen", value: "25" }, { label: "Shoujo", value: "26" }, { label: "Shoujo-Ai", value: "27" }, { label: "Shounen", value: "28" }, { label: "Shounen-Ai", value: "29" }, { label: "Slice-Of-Life", value: "30" }, { label: "Smut", value: "31" }, { label: "Sports", value: "32" }, { label: "Supernatural", value: "33" }, { label: "Tragedy", value: "34" }, { label: "Urban-Life", value: "35" }, { label: "Wuxia", value: "36" }, { label: "Xianxia", value: "37" }, { label: "Xuanhuan", value: "38" }, { label: "Yaoi", value: "39" }, { label: "Yuri", value: "40" }] }, tag_operator: { value: "and", label: "Tag (And/Or)", options: [{ label: "And", value: "and" }, { label: "Or", value: "or" }], type: r.FilterTypes.Picker }, tags: { label: "Tags", type: r.FilterTypes.ExcludableCheckboxGroup, value: { include: [], exclude: [] }, options: [{ label: "Abandoned Children", value: "1" }, { label: "Ability Steal", value: "2" }, { label: "Absent Parents", value: "3" }, { label: "Abusive Characters", value: "4" }, { label: "Academy", value: "5" }, { label: "Accelerated Growth", value: "6" }, { label: "Acting", value: "7" }, { label: "Adapted from Manga", value: "8" }, { label: "Adapted from Manhua", value: "9" }, { label: "Adapted to Anime", value: "10" }, { label: "Adapted to Drama", value: "11" }, { label: "Adapted to Drama CD", value: "12" }, { label: "Adapted to Game", value: "13" }, { label: "Adapted to Manga", value: "14" }, { label: "Adapted to Manhua", value: "15" }, { label: "Adapted to Manhwa", value: "16" }, { label: "Adapted to Movie", value: "17" }, { label: "Adapted to Visual Novel", value: "18" }, { label: "Adopted Children", value: "19" }, { label: "Adopted Protagonist", value: "20" }, { label: "Adultery", value: "21" }, { label: "Adventurers", value: "22" }, { label: "Affair", value: "23" }, { label: "Age Progression", value: "24" }, { label: "Age Regression", value: "25" }, { label: "Aggressive Characters", value: "26" }, { label: "Alchemy", value: "27" }, { label: "Aliens", value: "28" }, { label: "All-Girls School", value: "29" }, { label: "Alternate World", value: "30" }, { label: "Amnesia", value: "31" }, { label: "Amusement Park", value: "32" }, { label: "Anal", value: "33" }, { label: "Ancient China", value: "34" }, { label: "Ancient Times", value: "35" }, { label: "Androgynous Characters", value: "36" }, { label: "Androids", value: "37" }, { label: "Angels", value: "38" }, { label: "Animal Characteristics", value: "39" }, { label: "Animal Rearing", value: "40" }, { label: "Anti-Magic", value: "41" }, { label: "Anti-social Protagonist", value: "42" }, { label: "Antihero Protagonist", value: "43" }, { label: "Antique Shop", value: "44" }, { label: "Apartment Life", value: "45" }, { label: "Apathetic Protagonist", value: "46" }, { label: "Apocalypse", value: "47" }, { label: "Appearance Changes", value: "48" }, { label: "Appearance Different from Actual Age", value: "49" }, { label: "Archery", value: "50" }, { label: "Aristocracy", value: "51" }, { label: "Arms Dealers", value: "52" }, { label: "Army", value: "53" }, { label: "Army Building", value: "54" }, { label: "Arranged Marriage", value: "55" }, { label: "Array", value: "822" }, { label: "Arrogant Characters", value: "56" }, { label: "Artifact Crafting", value: "57" }, { label: "Artifacts", value: "58" }, { label: "Artificial Intelligence", value: "59" }, { label: "Artists", value: "60" }, { label: "Assassins", value: "61" }, { label: "Astrologers", value: "62" }, { label: "Autism", value: "63" }, { label: "Automatons", value: "64" }, { label: "Average-looking Protagonist", value: "65" }, { label: "Award-winning Work", value: "66" }, { label: "Awkward Protagonist", value: "67" }, { label: "Bands", value: "68" }, { label: "Based on a Movie", value: "69" }, { label: "Based on a Song", value: "70" }, { label: "Based on a TV Show", value: "71" }, { label: "Based on a Video Game", value: "72" }, { label: "Based on a Visual Novel", value: "73" }, { label: "Based on an Anime", value: "74" }, { label: "Basketball", value: "809" }, { label: "Battle Academy", value: "75" }, { label: "Battle Competition", value: "76" }, { label: "BDSM", value: "77" }, { label: "Beast Companions", value: "78" }, { label: "Beastkin", value: "79" }, { label: "Beasts", value: "80" }, { label: "Beautiful Female Lead", value: "81" }, { label: "Bestiality", value: "82" }, { label: "Betrayal", value: "83" }, { label: "Bickering Couple", value: "84" }, { label: "Biochip", value: "85" }, { label: "Bisexual Protagonist", value: "86" }, { label: "Black Belly", value: "87" }, { label: "Blackmail", value: "88" }, { label: "Blacksmith", value: "89" }, { label: "Bleach", value: "770" }, { label: "Blind Dates", value: "90" }, { label: "Blind Protagonist", value: "91" }, { label: "Blood Manipulation", value: "92" }, { label: "Bloodlines", value: "93" }, { label: "Body Swap", value: "94" }, { label: "Body Tempering", value: "95" }, { label: "Body-double", value: "96" }, { label: "Bodyguards", value: "97" }, { label: "Books", value: "98" }, { label: "Bookworm", value: "99" }, { label: "Boss-Subordinate Relationship", value: "100" }, { label: "Brainwashing", value: "101" }, { label: "Breast Fetish", value: "102" }, { label: "Broken Engagement", value: "103" }, { label: "Brother Complex", value: "104" }, { label: "Brotherhood", value: "105" }, { label: "Buddhism", value: "106" }, { label: "Bullying", value: "107" }, { label: "Business Management", value: "108" }, { label: "Business Wars", value: "806" }, { label: "Businessmen", value: "109" }, { label: "Butlers", value: "110" }, { label: "Calm Protagonist", value: "111" }, { label: "Cannibalism", value: "112" }, { label: "Card Games", value: "113" }, { label: "Carefree Protagonist", value: "114" }, { label: "Caring Protagonist", value: "115" }, { label: "Cautious Protagonist", value: "116" }, { label: "Celebrities", value: "117" }, { label: "Character Growth", value: "118" }, { label: "Charismatic Protagonist", value: "119" }, { label: "Charming Protagonist", value: "120" }, { label: "Chat Rooms", value: "121" }, { label: "Cheats", value: "122" }, { label: "Chefs", value: "123" }, { label: "Child Abuse", value: "124" }, { label: "Child Protagonist", value: "125" }, { label: "Childcare", value: "126" }, { label: "Childhood Friends", value: "127" }, { label: "Childhood Love", value: "128" }, { label: "Childhood Promise", value: "129" }, { label: "Childish Protagonist", value: "130" }, { label: "Chuunibyou", value: "131" }, { label: "Clan Building", value: "132" }, { label: "Class Awakening", value: "827" }, { label: "Classic", value: "133" }, { label: "Clever Protagonist", value: "134" }, { label: "Clingy Lover", value: "135" }, { label: "Clones", value: "136" }, { label: "Clubs", value: "137" }, { label: "Clumsy Love Interests", value: "138" }, { label: "Co-Workers", value: "139" }, { label: "Cohabitation", value: "140" }, { label: "Cold Love Interests", value: "141" }, { label: "Cold Protagonist", value: "142" }, { label: "Collection of Short Stories", value: "143" }, { label: "College/University", value: "144" }, { label: "Coma", value: "145" }, { label: "Comedic Undertone", value: "146" }, { label: "Coming of Age", value: "147" }, { label: "Complex Family Relationships", value: "148" }, { label: "Conditional Power", value: "149" }, { label: "Conferred Gods", value: "800" }, { label: "Confident Protagonist", value: "150" }, { label: "Confinement", value: "151" }, { label: "Conflicting Loyalties", value: "152" }, { label: "Contracts", value: "153" }, { label: "Cooking", value: "154" }, { label: "Copy", value: "807" }, { label: "Corruption", value: "155" }, { label: "Cosmic Wars", value: "156" }, { label: "Cosplay", value: "157" }, { label: "Couple Growth", value: "158" }, { label: "Court Official", value: "159" }, { label: "Cousins", value: "160" }, { label: "Cowardly Protagonist", value: "161" }, { label: "Crafting", value: "162" }, { label: "Crime", value: "163" }, { label: "Criminals", value: "164" }, { label: "Cross-dressing", value: "165" }, { label: "Crossover", value: "166" }, { label: "Cruel Characters", value: "167" }, { label: "Cryostasis", value: "168" }, { label: "Cultivation", value: "169" }, { label: "Cunnilingus", value: "170" }, { label: "Cunning Protagonist", value: "171" }, { label: "Curious Protagonist", value: "172" }, { label: "Curses", value: "173" }, { label: "Cute Children", value: "174" }, { label: "Cute Protagonist", value: "175" }, { label: "Cute Story", value: "176" }, { label: "Cyberpunk 2077", value: "783" }, { label: "Dancers", value: "177" }, { label: "Dao Companion", value: "178" }, { label: "Dao Comprehension", value: "179" }, { label: "Daoism", value: "180" }, { label: "Dark", value: "181" }, { label: "Dark Fantasy", value: "789" }, { label: "DC Universe", value: "778" }, { label: "Dead Protagonist", value: "182" }, { label: "Death", value: "183" }, { label: "Death of Loved Ones", value: "184" }, { label: "Debts", value: "185" }, { label: "Delinquents", value: "186" }, { label: "Delusions", value: "187" }, { label: "Demi-Humans", value: "188" }, { label: "Demon Lord", value: "189" }, { label: "Demon Slayer", value: "812" }, { label: "Demonic Cultivation Technique", value: "190" }, { label: "Demons", value: "191" }, { label: "Dense Protagonist", value: "192" }, { label: "Depictions of Cruelty", value: "193" }, { label: "Depression", value: "194" }, { label: "Destiny", value: "195" }, { label: "Detective Conan", value: "804" }, { label: "Detectives", value: "196" }, { label: "Determined Protagonist", value: "197" }, { label: "Devoted Love Interests", value: "198" }, { label: "Devouring", value: "797" }, { label: "Different Social Status", value: "199" }, { label: "Disabilities", value: "200" }, { label: "Discrimination", value: "201" }, { label: "Disfigurement", value: "202" }, { label: "Dishonest Protagonist", value: "203" }, { label: "Distrustful Protagonist", value: "204" }, { label: "Divination", value: "205" }, { label: "Divine Protection", value: "206" }, { label: "Divorce", value: "207" }, { label: "DnD", value: "794" }, { label: "Doctors", value: "208" }, { label: "Dolls/Puppets", value: "209" }, { label: "Domestic Affairs", value: "210" }, { label: "Doting Love Interests", value: "211" }, { label: "Doting Older Siblings", value: "212" }, { label: "Doting Parents", value: "213" }, { label: "Douluo Dalu", value: "772" }, { label: "Dragon Ball", value: "773" }, { label: "Dragon Riders", value: "214" }, { label: "Dragon Slayers", value: "215" }, { label: "Dragons", value: "216" }, { label: "Dreams", value: "217" }, { label: "Drugs", value: "218" }, { label: "Druids", value: "219" }, { label: "Dungeon Master", value: "220" }, { label: "Dungeons", value: "221" }, { label: "Dwarfs", value: "222" }, { label: "Dystopia", value: "223" }, { label: "e-Sports", value: "224" }, { label: "Early Romance", value: "225" }, { label: "Earth Invasion", value: "226" }, { label: "Easy Going Life", value: "227" }, { label: "Eavesdropping", value: "798" }, { label: "Economics", value: "228" }, { label: "Editors", value: "229" }, { label: "Eidetic Memory", value: "230" }, { label: "Elderly Protagonist", value: "231" }, { label: "Elemental Magic", value: "232" }, { label: "Elves", value: "233" }, { label: "Emotionally Weak Protagonist", value: "234" }, { label: "Empires", value: "235" }, { label: "Enemies Become Allies", value: "236" }, { label: "Enemies Become Lovers", value: "237" }, { label: "Engagement", value: "238" }, { label: "Engineer", value: "239" }, { label: "Enlightenment", value: "240" }, { label: "Episodic", value: "241" }, { label: "Eunuch", value: "242" }, { label: "European Ambience", value: "243" }, { label: "Evil Gods", value: "244" }, { label: "Evil Organizations", value: "245" }, { label: "Evil Protagonist", value: "246" }, { label: "Evil Religions", value: "247" }, { label: "Evolution", value: "248" }, { label: "Exhibitionism", value: "249" }, { label: "Exorcism", value: "250" }, { label: "Eye Powers", value: "251" }, { label: "Fairies", value: "252" }, { label: "Fairy Tail", value: "814" }, { label: "Faith Dependent Deities", value: "808" }, { label: "Fallen Angels", value: "253" }, { label: "Fallen Nobility", value: "254" }, { label: "Familial Love", value: "255" }, { label: "Familiars", value: "256" }, { label: "Family", value: "257" }, { label: "Family Business", value: "258" }, { label: "Family Conflict", value: "259" }, { label: "Famous Parents", value: "260" }, { label: "Famous Protagonist", value: "261" }, { label: "Fanaticism", value: "262" }, { label: "Fanfiction", value: "263" }, { label: "Fantasy Creatures", value: "264" }, { label: "Fantasy World", value: "265" }, { label: "Farming", value: "266" }, { label: "Fast Cultivation", value: "267" }, { label: "Fast Learner", value: "268" }, { label: "Fat Protagonist", value: "269" }, { label: "Fat to Fit", value: "270" }, { label: "Fated Lovers", value: "271" }, { label: "Fearless Protagonist", value: "272" }, { label: "Fellatio", value: "273" }, { label: "Female Master", value: "274" }, { label: "Female Protagonist", value: "275" }, { label: "Female to Male", value: "276" }, { label: "Feng Shui", value: "277" }, { label: "Firearms", value: "278" }, { label: "First Love", value: "279" }, { label: "First-time Intercourse", value: "280" }, { label: "Flashbacks", value: "281" }, { label: "Fleet Battles", value: "282" }, { label: "Folklore", value: "283" }, { label: "Football", value: "780" }, { label: "Forced into a Relationship", value: "284" }, { label: "Forced Living Arrangements", value: "285" }, { label: "Forced Marriage", value: "286" }, { label: "Forgetful Protagonist", value: "287" }, { label: "Former Hero", value: "288" }, { label: "Fox Spirits", value: "289" }, { label: "Friends Become Enemies", value: "290" }, { label: "Friendship", value: "291" }, { label: "Frieren", value: "816" }, { label: "Fujoshi", value: "292" }, { label: "Futanari", value: "293" }, { label: "Futuristic Setting", value: "294" }, { label: "Galge", value: "295" }, { label: "Gambling", value: "296" }, { label: "Game Creator", value: "784" }, { label: "Game Elements", value: "297" }, { label: "Game of Thrones", value: "813" }, { label: "Game Ranking System", value: "298" }, { label: "Gamers", value: "299" }, { label: "Gangs", value: "300" }, { label: "Gao Wu", value: "781" }, { label: "Gate to Another World", value: "301" }, { label: "Genderless Protagonist", value: "302" }, { label: "Generals", value: "303" }, { label: "Genetic Modifications", value: "304" }, { label: "Genies", value: "305" }, { label: "Genius Protagonist", value: "306" }, { label: "Genshin Impact", value: "815" }, { label: "Ghosts", value: "307" }, { label: "Gladiators", value: "308" }, { label: "Glasses-wearing Love Interests", value: "309" }, { label: "Glasses-wearing Protagonist", value: "310" }, { label: "Goblins", value: "311" }, { label: "God Protagonist", value: "312" }, { label: "God-human Relationship", value: "313" }, { label: "Goddesses", value: "314" }, { label: "Godly Powers", value: "315" }, { label: "Gods", value: "316" }, { label: "Golems", value: "317" }, { label: "Gore", value: "318" }, { label: "Grave Keepers", value: "319" }, { label: "Grinding", value: "320" }, { label: "Guardian Relationship", value: "321" }, { label: "Guilds", value: "322" }, { label: "Gunfighters", value: "323" }, { label: "Hackers", value: "324" }, { label: "Half-human Protagonist", value: "325" }, { label: "Handjob", value: "326" }, { label: "Handsome Male Lead", value: "327" }, { label: "Hard-Working Protagonist", value: "328" }, { label: "Harem-seeking Protagonist", value: "329" }, { label: "Harry Potter", value: "768" }, { label: "Harsh Training", value: "330" }, { label: "Hated Protagonist", value: "331" }, { label: "Healers", value: "332" }, { label: "Heartwarming", value: "333" }, { label: "Heaven", value: "334" }, { label: "Heavenly Defying Comprehension", value: "803" }, { label: "Heavenly Tribulation", value: "335" }, { label: "Hell", value: "336" }, { label: "Helpful Protagonist", value: "337" }, { label: "Herbalist", value: "338" }, { label: "Heroes", value: "339" }, { label: "Heterochromia", value: "340" }, { label: "Hidden Abilities", value: "341" }, { label: "Hiding True Abilities", value: "342" }, { label: "Hiding True Identity", value: "343" }, { label: "Hikikomori", value: "344" }, { label: "Hollywood", value: "779" }, { label: "Homunculus", value: "345" }, { label: "Honest Protagonist", value: "346" }, { label: "Hong Kong", value: "821" }, { label: "Honghuang", value: "801" }, { label: "Honkai", value: "818" }, { label: "Hospital", value: "347" }, { label: "Hot-blooded Protagonist", value: "348" }, { label: "Human Experimentation", value: "349" }, { label: "Human Weapon", value: "350" }, { label: "Human-Nonhuman Relationship", value: "351" }, { label: "Humanoid Protagonist", value: "352" }, { label: "Hunter x Hunter", value: "777" }, { label: "Hunters", value: "353" }, { label: "Hypnotism", value: "354" }, { label: "Identity Crisis", value: "355" }, { label: "Imaginary Friend", value: "356" }, { label: "Immortals", value: "357" }, { label: "Imperial Harem", value: "358" }, { label: "Incest", value: "359" }, { label: "Incubus", value: "360" }, { label: "Indecisive Protagonist", value: "361" }, { label: "Industrialization", value: "362" }, { label: "Inferiority Complex", value: "363" }, { label: "Inheritance", value: "364" }, { label: "Inscriptions", value: "365" }, { label: "Insects", value: "366" }, { label: "Interconnected Storylines", value: "367" }, { label: "Interdimensional Travel", value: "368" }, { label: "Introverted Protagonist", value: "369" }, { label: "Investigations", value: "370" }, { label: "Invisibility", value: "371" }, { label: "Jack of All Trades", value: "372" }, { label: "Jealousy", value: "373" }, { label: "Jiangshi", value: "374" }, { label: "Jobless Class", value: "375" }, { label: "Journey to the West", value: "796" }, { label: "JSDF", value: "376" }, { label: "Jujutsu Kaisen", value: "776" }, { label: "Kidnappings", value: "377" }, { label: "Kimetsu no Yaiba", value: "805" }, { label: "Kind Love Interests", value: "378" }, { label: "Kingdom Building", value: "379" }, { label: "Kingdoms", value: "380" }, { label: "Knights", value: "381" }, { label: "Kuudere", value: "382" }, { label: "Lack of Common Sense", value: "383" }, { label: "Language Barrier", value: "384" }, { label: "Late Romance", value: "385" }, { label: "Lawyers", value: "386" }, { label: "Lazy Protagonist", value: "387" }, { label: "Leadership", value: "388" }, { label: "League of Legends", value: "791" }, { label: "Legends", value: "389" }, { label: "Level System", value: "390" }, { label: "Library", value: "391" }, { label: "Life Script", value: "824" }, { label: "Limited Lifespan", value: "392" }, { label: "Live Streaming", value: "782" }, { label: "Living Abroad", value: "393" }, { label: "Living Alone", value: "394" }, { label: "Loli", value: "395" }, { label: "Loneliness", value: "396" }, { label: "Loner Protagonist", value: "397" }, { label: "Long Separations", value: "398" }, { label: "Long-distance Relationship", value: "399" }, { label: "Lord", value: "823" }, { label: "Lord of the Mysteries", value: "799" }, { label: "Lost Civilizations", value: "400" }, { label: "Lottery", value: "401" }, { label: "Love at First Sight", value: "402" }, { label: "Love Interest Falls in Love First", value: "403" }, { label: "Love Rivals", value: "404" }, { label: "Love Triangles", value: "405" }, { label: "Lovers Reunited", value: "406" }, { label: "Low-key Protagonist", value: "407" }, { label: "Loyal Subordinates", value: "408" }, { label: "Lucky Protagonist", value: "409" }, { label: "Magic", value: "410" }, { label: "Magic Beasts", value: "411" }, { label: "Magic Formations", value: "412" }, { label: "Magical Girls", value: "413" }, { label: "Magical Space", value: "414" }, { label: "Magical Technology", value: "415" }, { label: "Maids", value: "416" }, { label: "Male Protagonist", value: "417" }, { label: "Male to Female", value: "418" }, { label: "Male Yandere", value: "419" }, { label: "Management", value: "420" }, { label: "Mangaka", value: "421" }, { label: "Manipulative Characters", value: "422" }, { label: "Manly Gay Couple", value: "423" }, { label: "Marriage", value: "424" }, { label: "Marriage of Convenience", value: "425" }, { label: "Martial Spirits", value: "426" }, { label: "Marvel", value: "766" }, { label: "Masochistic Characters", value: "427" }, { label: "Master-Disciple Relationship", value: "428" }, { label: "Master-Servant Relationship", value: "429" }, { label: "Masturbation", value: "430" }, { label: "Matriarchy", value: "431" }, { label: "Mature Protagonist", value: "432" }, { label: "Medical Knowledge", value: "433" }, { label: "Medieval", value: "434" }, { label: "Mercenaries", value: "435" }, { label: "Merchants", value: "436" }, { label: "Military", value: "437" }, { label: "Mind Break", value: "438" }, { label: "Mind Control", value: "439" }, { label: "Minecraft", value: "790" }, { label: "Misandry", value: "440" }, { label: "Mismatched Couple", value: "441" }, { label: "Misunderstandings", value: "442" }, { label: "MMORPG", value: "443" }, { label: "Mob Protagonist", value: "444" }, { label: "Models", value: "445" }, { label: "Modern Day", value: "446" }, { label: "Modern Knowledge", value: "447" }, { label: "Money Grubber", value: "448" }, { label: "Monster Girls", value: "449" }, { label: "Monster Society", value: "450" }, { label: "Monster Tamer", value: "451" }, { label: "Monsters", value: "452" }, { label: "More Children More Blessings", value: "825" }, { label: "Mortal Flow", value: "792" }, { label: "Movies", value: "453" }, { label: "Mpreg", value: "454" }, { label: "Multiple Identities", value: "455" }, { label: "Multiple Personalities", value: "456" }, { label: "Multiple POV", value: "457" }, { label: "Multiple Protagonists", value: "458" }, { label: "Multiple Realms", value: "459" }, { label: "Multiple Reincarnated Individuals", value: "460" }, { label: "Multiple Timelines", value: "461" }, { label: "Multiple Transported Individuals", value: "462" }, { label: "Murders", value: "463" }, { label: "Music", value: "464" }, { label: "Mutated Creatures", value: "465" }, { label: "Mutations", value: "466" }, { label: "Mute Character", value: "467" }, { label: "Mysterious Family Background", value: "468" }, { label: "Mysterious Illness", value: "469" }, { label: "Mysterious Past", value: "470" }, { label: "Mystery Solving", value: "471" }, { label: "Mythical Beasts", value: "472" }, { label: "Mythology", value: "473" }, { label: "Naive Protagonist", value: "474" }, { label: "Narcissistic Protagonist", value: "475" }, { label: "Naruto", value: "769" }, { label: "Nationalism", value: "476" }, { label: "Near-Death Experience", value: "477" }, { label: "Necromancer", value: "478" }, { label: "Neet", value: "479" }, { label: "Netorare", value: "480" }, { label: "Netorase", value: "481" }, { label: "Netori", value: "482" }, { label: "Nightmares", value: "483" }, { label: "Ninjas", value: "484" }, { label: "Nobles", value: "485" }, { label: "Non-humanoid Protagonist", value: "486" }, { label: "Non-linear Storytelling", value: "487" }, { label: "Nudity", value: "488" }, { label: "Nurses", value: "489" }, { label: "Obsessive Love", value: "490" }, { label: "Office Romance", value: "491" }, { label: "Older Love Interests", value: "492" }, { label: "Omegaverse", value: "493" }, { label: "One Piece", value: "767" }, { label: "Oneshot", value: "494" }, { label: "Online Romance", value: "495" }, { label: "Onmyouji", value: "496" }, { label: "Orcs", value: "497" }, { label: "Organized Crime", value: "498" }, { label: "Orgy", value: "499" }, { label: "Orphans", value: "500" }, { label: "Otaku", value: "501" }, { label: "Otome Game", value: "502" }, { label: "Outcasts", value: "503" }, { label: "Outdoor Intercourse", value: "504" }, { label: "Outer Space", value: "505" }, { label: "Overlord", value: "826" }, { label: "Overpowered Protagonist", value: "506" }, { label: "Overprotective Siblings", value: "507" }, { label: "Pacifist Protagonist", value: "508" }, { label: "Paizuri", value: "509" }, { label: "Parallel Worlds", value: "510" }, { label: "Parasites", value: "511" }, { label: "Parent Complex", value: "512" }, { label: "Parody", value: "513" }, { label: "Part-Time Job", value: "514" }, { label: "Past Plays a Big Role", value: "515" }, { label: "Past Trauma", value: "516" }, { label: "Persistent Love Interests", value: "517" }, { label: "Personality Changes", value: "518" }, { label: "Perverted Protagonist", value: "519" }, { label: "Pets", value: "520" }, { label: "Pharmacist", value: "521" }, { label: "Philosophical", value: "522" }, { label: "Phobias", value: "523" }, { label: "Phoenixes", value: "524" }, { label: "Photography", value: "525" }, { label: "Pill Based Cultivation", value: "526" }, { label: "Pill Concocting", value: "527" }, { label: "Pilots", value: "528" }, { label: "Pirates", value: "529" }, { label: "Playboys", value: "530" }, { label: "Playful Protagonist", value: "531" }, { label: "Poetry", value: "532" }, { label: "Poisons", value: "533" }, { label: "Pokemon", value: "771" }, { label: "Police", value: "534" }, { label: "Polite Protagonist", value: "535" }, { label: "Politics", value: "536" }, { label: "Polyandry", value: "537" }, { label: "Polygamy", value: "538" }, { label: "Poor Protagonist", value: "539" }, { label: "Poor to Rich", value: "540" }, { label: "Popular Love Interests", value: "541" }, { label: "Possession", value: "542" }, { label: "Possessive Characters", value: "543" }, { label: "Post-apocalyptic", value: "544" }, { label: "Power Couple", value: "545" }, { label: "Power Struggle", value: "546" }, { label: "Pragmatic Protagonist", value: "547" }, { label: "Precognition", value: "548" }, { label: "Pregnancy", value: "549" }, { label: "Pretend Lovers", value: "550" }, { label: "Previous Life Talent", value: "551" }, { label: "Priestesses", value: "552" }, { label: "Priests", value: "553" }, { label: "Prison", value: "554" }, { label: "Proactive Protagonist", value: "555" }, { label: "Proficiency", value: "793" }, { label: "Programmer", value: "556" }, { label: "Prophecies", value: "557" }, { label: "Prostitutes", value: "558" }, { label: "Protagonist Falls in Love First", value: "559" }, { label: "Protagonist Strong from the Start", value: "560" }, { label: "Protagonist with Multiple Bodies", value: "561" }, { label: "Psychic Powers", value: "562" }, { label: "Psychopaths", value: "563" }, { label: "Puppeteers", value: "564" }, { label: "Quiet Characters", value: "565" }, { label: "Quirky Characters", value: "566" }, { label: "R-15", value: "567" }, { label: "R-18", value: "568" }, { label: "Race Change", value: "569" }, { label: "Racism", value: "570" }, { label: "Rape", value: "571" }, { label: "Rape Victim Becomes Lover", value: "572" }, { label: "Reality-Game Fusion", value: "830" }, { label: "Rebellion", value: "573" }, { label: "Reborn", value: "829" }, { label: "Reborn as the Villain", value: "831" }, { label: "Reincarnated as a Monster", value: "574" }, { label: "Reincarnated as an Object", value: "575" }, { label: "Reincarnated in a Game World", value: "576" }, { label: "Reincarnated in Another World", value: "577" }, { label: "Reincarnation", value: "578" }, { label: "Religions", value: "579" }, { label: "Reluctant Protagonist", value: "580" }, { label: "Reporters", value: "581" }, { label: "Restaurant", value: "582" }, { label: "Resurrection", value: "583" }, { label: "Returning from Another World", value: "584" }, { label: "Revenge", value: "585" }, { label: "Reverse Harem", value: "586" }, { label: "Reverse Rape", value: "587" }, { label: "Reversible Couple", value: "588" }, { label: "Rich to Poor", value: "589" }, { label: "Righteous Protagonist", value: "590" }, { label: "Rivalry", value: "591" }, { label: "Romantic Subplot", value: "592" }, { label: "Roommates", value: "593" }, { label: "Royalty", value: "594" }, { label: "Ruthless Protagonist", value: "595" }, { label: "Sadistic Characters", value: "596" }, { label: "Saints", value: "597" }, { label: "Salaryman", value: "598" }, { label: "Samurai", value: "599" }, { label: "Saving the World", value: "600" }, { label: "Schemes And Conspiracies", value: "601" }, { label: "Schizophrenia", value: "602" }, { label: "Scientists", value: "603" }, { label: "Sculptors", value: "604" }, { label: "Sealed Power", value: "605" }, { label: "Second Chance", value: "606" }, { label: "Secret Crush", value: "607" }, { label: "Secret Identity", value: "608" }, { label: "Secret Organizations", value: "609" }, { label: "Secret Relationship", value: "610" }, { label: "Secretive Protagonist", value: "611" }, { label: "Secrets", value: "612" }, { label: "Sect Development", value: "613" }, { label: "Seduction", value: "614" }, { label: "Seeing Things Other Humans Can't", value: "615" }, { label: "Selfish Protagonist", value: "616" }, { label: "Selfless Protagonist", value: "617" }, { label: "Seme Protagonist", value: "618" }, { label: "Senpai-Kouhai Relationship", value: "619" }, { label: "Sentient Objects", value: "620" }, { label: "Sentimental Protagonist", value: "621" }, { label: "Serial Killers", value: "622" }, { label: "Servants", value: "623" }, { label: "Seven Deadly Sins", value: "624" }, { label: "Seven Virtues", value: "625" }, { label: "Sex Friends", value: "626" }, { label: "Sex Slaves", value: "627" }, { label: "Sexual Abuse", value: "628" }, { label: "Sexual Cultivation Technique", value: "629" }, { label: "Shameless Protagonist", value: "630" }, { label: "Shapeshifters", value: "631" }, { label: "Sharing A Body", value: "632" }, { label: "Sharp-tongued Characters", value: "633" }, { label: "Shield User", value: "634" }, { label: "Shikigami", value: "635" }, { label: "Short Story", value: "636" }, { label: "Shota", value: "637" }, { label: "Shoujo-Ai Subplot", value: "638" }, { label: "Shounen-Ai Subplot", value: "639" }, { label: "Showbiz", value: "640" }, { label: "Shy Characters", value: "641" }, { label: "Sibling Rivalry", value: "642" }, { label: "Sibling's Care", value: "643" }, { label: "Siblings", value: "644" }, { label: "Siblings Not Related by Blood", value: "645" }, { label: "Sickly Characters", value: "646" }, { label: "Sign In", value: "811" }, { label: "Sign Language", value: "647" }, { label: "Siheyuan", value: "820" }, { label: "Simulator", value: "786" }, { label: "Singers", value: "648" }, { label: "Single Female Lead", value: "787" }, { label: "Single Parent", value: "649" }, { label: "Sister Complex", value: "650" }, { label: "Skill Assimilation", value: "651" }, { label: "Skill Books", value: "652" }, { label: "Skill Creation", value: "653" }, { label: "Slave Harem", value: "654" }, { label: "Slave Protagonist", value: "655" }, { label: "Slaves", value: "656" }, { label: "Sleeping", value: "657" }, { label: "Slow Growth at Start", value: "658" }, { label: "Slow Romance", value: "659" }, { label: "Smart Couple", value: "660" }, { label: "Social Outcasts", value: "661" }, { label: "Soldiers", value: "662" }, { label: "Soul Power", value: "663" }, { label: "Souls", value: "664" }, { label: "Spatial Manipulation", value: "665" }, { label: "Spear Wielder", value: "666" }, { label: "Special Abilities", value: "667" }, { label: "Spies", value: "668" }, { label: "Spirit Advisor", value: "669" }, { label: "Spirit Users", value: "670" }, { label: "Spirits", value: "671" }, { label: "Spiritual Energy Revival", value: "828" }, { label: "Stalkers", value: "672" }, { label: "Star Wars", value: "817" }, { label: "Stockholm Syndrome", value: "673" }, { label: "Stoic Characters", value: "674" }, { label: "Store Owner", value: "675" }, { label: "Straight Seme", value: "676" }, { label: "Straight Uke", value: "677" }, { label: "Strategic Battles", value: "678" }, { label: "Strategist", value: "679" }, { label: "Strength-based Social Hierarchy", value: "680" }, { label: "Strong Love Interests", value: "681" }, { label: "Strong to Stronger", value: "682" }, { label: "Stubborn Protagonist", value: "683" }, { label: "Student Council", value: "684" }, { label: "Student-Teacher Relationship", value: "685" }, { label: "Succubus", value: "686" }, { label: "Sudden Strength Gain", value: "687" }, { label: "Sudden Wealth", value: "688" }, { label: "Suicides", value: "689" }, { label: "Summoned Hero", value: "690" }, { label: "Summoning Magic", value: "691" }, { label: "Survival", value: "692" }, { label: "Survival Game", value: "693" }, { label: "Swallowed Star", value: "785" }, { label: "Sword And Magic", value: "694" }, { label: "Sword Wielder", value: "695" }, { label: "System", value: "696" }, { label: "Teachers", value: "697" }, { label: "Teamwork", value: "698" }, { label: "Technological Gap", value: "699" }, { label: "Tentacles", value: "700" }, { label: "Terminal Illness", value: "701" }, { label: "Territory Management", value: "802" }, { label: "Terrorists", value: "702" }, { label: "Thieves", value: "703" }, { label: "Three Kingdoms", value: "795" }, { label: "Threesome", value: "704" }, { label: "Thriller", value: "705" }, { label: "Time Loop", value: "706" }, { label: "Time Manipulation", value: "707" }, { label: "Time Paradox", value: "708" }, { label: "Time Skip", value: "709" }, { label: "Time Travel", value: "710" }, { label: "Timid Protagonist", value: "711" }, { label: "Tomboyish Female Lead", value: "712" }, { label: "Torture", value: "713" }, { label: "Toys", value: "714" }, { label: "Tragic Past", value: "715" }, { label: "Transformation Ability", value: "716" }, { label: "Transmigration", value: "717" }, { label: "Transplanted Memories", value: "718" }, { label: "Transported into a Game World", value: "719" }, { label: "Transported Modern Structure", value: "720" }, { label: "Transported to Another World", value: "721" }, { label: "Trap", value: "722" }, { label: "Tribal Society", value: "723" }, { label: "Trickster", value: "724" }, { label: "Tsundere", value: "725" }, { label: "Twins", value: "726" }, { label: "Twisted Personality", value: "727" }, { label: "Ugly Protagonist", value: "728" }, { label: "Ugly to Beautiful", value: "729" }, { label: "Unconditional Love", value: "730" }, { label: "Undead Protagonist", value: "810" }, { label: "Underestimated Protagonist", value: "731" }, { label: "Unique Cultivation Technique", value: "732" }, { label: "Unique Weapon User", value: "733" }, { label: "Unique Weapons", value: "734" }, { label: "Unlimited Flow", value: "735" }, { label: "Unlucky Protagonist", value: "736" }, { label: "Unreliable Narrator", value: "737" }, { label: "Unrequited Love", value: "738" }, { label: "Valkyries", value: "739" }, { label: "Vampires", value: "740" }, { label: "Villainess Noble Girls", value: "741" }, { label: "Virtual Reality", value: "742" }, { label: "Vocaloid", value: "743" }, { label: "Voice Actors", value: "744" }, { label: "Voyeurism", value: "745" }, { label: "Waiters", value: "746" }, { label: "War Records", value: "747" }, { label: "Warhammer", value: "775" }, { label: "Wars", value: "748" }, { label: "Weak Protagonist", value: "749" }, { label: "Weak to Strong", value: "750" }, { label: "Wealthy Characters", value: "751" }, { label: "Werebeasts", value: "752" }, { label: "Western Names", value: "788" }, { label: "Wishes", value: "753" }, { label: "Witcher", value: "819" }, { label: "Witches", value: "754" }, { label: "Wizards", value: "755" }, { label: "World Hopping", value: "756" }, { label: "World Travel", value: "757" }, { label: "World Tree", value: "758" }, { label: "Writers", value: "759" }, { label: "Yandere", value: "760" }, { label: "Youkai", value: "761" }, { label: "Younger Brothers", value: "762" }, { label: "Younger Love Interests", value: "763" }, { label: "Younger Sisters", value: "764" }, { label: "Yu-Gi-Oh!", value: "774" }, { label: "Zombies", value: "765" }] }, folders: { value: "", label: "Library Folders", options: [{ label: "No Filter", value: "" }, { label: "Reading", value: "1" }, { label: "Read Later", value: "2" }, { label: "Completed", value: "3" }, { label: "Trash", value: "5" }], type: r.FilterTypes.Picker }, library_exclude: { value: "", label: "Library Exclude", options: [{ label: "None", value: "" }, { label: "Exclude All", value: "history" }, { label: "Exclude Trash", value: "trash" }, { label: "Exclude Library & Trash", value: "in_library" }], type: r.FilterTypes.Picker } };
+  __name(v, "v");
+  var b = function() {
+    function e2() {
+      this.id = "WTRLAB", this.name = "WTR-LAB", this.site = "https://wtr-lab.com/", this.version = "1.2.7", this.icon = "src/en/wtrlab/icon.png", this.sourceLang = "en/", this.baggage = "", this.trace = "", this.pluginSettings = { signInUrl: { value: "", label: 'Sign-in link \u2014 request "Continue with Email" on wtr-lab, then paste the full link from that email here (the plugin reads the token out of it and redeems it). Clear this field once AI chapters load; links are single-use and short-lived.', type: "Text" }, sessionCookie: { value: "", label: "Session cookie (fallback) \u2014 usually leave EMPTY. Android replaces this header with its own stored cookies whenever it has any, so the sign-in link above is the reliable route.", type: "Text" }, preferredMode: { value: "ai", label: "Preferred translation", type: "Select", options: [{ label: "AI", value: "ai" }, { label: "Web+", value: "webplus" }, { label: "Web", value: "web" }, { label: "Custom \u2014 set the id below", value: "custom" }] }, customMode: { value: "", label: 'Custom translation id \u2014 only used when "Custom" is selected above. This is the value wtr-lab sends as "translate" in its /api/reader/get request.', type: "Text" }, fallbackToWeb: { value: true, label: "Fall back to Web when the preferred translation is unavailable", type: "Switch" }, showModeNotice: { value: true, label: "Show which translation was used at the top of each chapter", type: "Switch" } }, this.blockedUntil = 0, this.blockedError = null, this.nextChapterFetchAt = 0, this.signInAttempted = false, this.sessionNote = null, this.encKey = null, this.encKeyPending = null, this.filters = { search: { value: "", label: "Search", type: n.FilterTypes.TextInput }, orderBy: { value: "update", label: "Order by", options: [{ label: "Update Date", value: "update" }, { label: "Addition Date", value: "date" }, { label: "Random", value: "random" }, { label: "Weekly View", value: "weekly_rank" }, { label: "Monthly View", value: "monthly_rank" }, { label: "All-Time View", value: "view" }, { label: "Name", value: "name" }, { label: "Reader", value: "reader" }, { label: "Chapter", value: "chapter" }, { label: "Rating", value: "rating" }, { label: "Review Count", value: "total_rate" }, { label: "Vote Count", value: "vote" }], type: n.FilterTypes.Picker }, order: { value: "desc", label: "Order", options: [{ label: "Descending", value: "desc" }, { label: "Ascending", value: "asc" }], type: n.FilterTypes.Picker }, status: { value: "all", label: "Status", options: [{ label: "All", value: "all" }, { label: "Ongoing", value: "ongoing" }, { label: "Completed", value: "completed" }, { label: "Hiatus", value: "hiatus" }, { label: "Dropped", value: "dropped" }], type: n.FilterTypes.Picker }, release_status: { value: "all", label: "Release Status", options: [{ label: "All", value: "all" }, { label: "Released", value: "released" }, { label: "On Voting", value: "voting" }], type: n.FilterTypes.Picker }, addition_age: { value: "all", label: "Addition Age", options: [{ label: "All", value: "all" }, { label: "< 2 Days", value: "day" }, { label: "< 1 Week", value: "week" }, { label: "< 1 Month", value: "month" }], type: n.FilterTypes.Picker }, min_chapters: { value: "", label: "Minimum Chapters", type: n.FilterTypes.TextInput }, min_rating: { value: "", label: "Minimum Rating (0.0-5.0)", type: n.FilterTypes.TextInput }, min_review_count: { value: "", label: "Minimum Review Count", type: n.FilterTypes.TextInput }, genre_operator: { value: "and", label: "Genre (And/Or)", options: [{ label: "And", value: "and" }, { label: "Or", value: "or" }], type: n.FilterTypes.Picker }, genres: { label: "Genres", type: n.FilterTypes.ExcludableCheckboxGroup, value: { include: [], exclude: [] }, options: [{ label: "Action", value: "1" }, { label: "Adult", value: "2" }, { label: "Adventure", value: "3" }, { label: "Comedy", value: "4" }, { label: "Drama", value: "5" }, { label: "Ecchi", value: "6" }, { label: "Erciyuan", value: "7" }, { label: "Fan-Fiction", value: "8" }, { label: "Fantasy", value: "9" }, { label: "Game", value: "10" }, { label: "Gender-Bender", value: "11" }, { label: "Harem", value: "12" }, { label: "Historical", value: "13" }, { label: "Horror", value: "14" }, { label: "Josei", value: "15" }, { label: "Martial-Arts", value: "16" }, { label: "Mature", value: "17" }, { label: "Mecha", value: "18" }, { label: "Military", value: "19" }, { label: "Mystery", value: "20" }, { label: "Psychological", value: "21" }, { label: "Romance", value: "22" }, { label: "School-Life", value: "23" }, { label: "Sci-Fi", value: "24" }, { label: "Seinen", value: "25" }, { label: "Shoujo", value: "26" }, { label: "Shoujo-Ai", value: "27" }, { label: "Shounen", value: "28" }, { label: "Shounen-Ai", value: "29" }, { label: "Slice-Of-Life", value: "30" }, { label: "Smut", value: "31" }, { label: "Sports", value: "32" }, { label: "Supernatural", value: "33" }, { label: "Tragedy", value: "34" }, { label: "Urban-Life", value: "35" }, { label: "Wuxia", value: "36" }, { label: "Xianxia", value: "37" }, { label: "Xuanhuan", value: "38" }, { label: "Yaoi", value: "39" }, { label: "Yuri", value: "40" }] }, tag_operator: { value: "and", label: "Tag (And/Or)", options: [{ label: "And", value: "and" }, { label: "Or", value: "or" }], type: n.FilterTypes.Picker }, tags: { label: "Tags", type: n.FilterTypes.ExcludableCheckboxGroup, value: { include: [], exclude: [] }, options: [{ label: "Abandoned Children", value: "1" }, { label: "Ability Steal", value: "2" }, { label: "Absent Parents", value: "3" }, { label: "Abusive Characters", value: "4" }, { label: "Academy", value: "5" }, { label: "Accelerated Growth", value: "6" }, { label: "Acting", value: "7" }, { label: "Adapted from Manga", value: "8" }, { label: "Adapted from Manhua", value: "9" }, { label: "Adapted to Anime", value: "10" }, { label: "Adapted to Drama", value: "11" }, { label: "Adapted to Drama CD", value: "12" }, { label: "Adapted to Game", value: "13" }, { label: "Adapted to Manga", value: "14" }, { label: "Adapted to Manhua", value: "15" }, { label: "Adapted to Manhwa", value: "16" }, { label: "Adapted to Movie", value: "17" }, { label: "Adapted to Visual Novel", value: "18" }, { label: "Adopted Children", value: "19" }, { label: "Adopted Protagonist", value: "20" }, { label: "Adultery", value: "21" }, { label: "Adventurers", value: "22" }, { label: "Affair", value: "23" }, { label: "Age Progression", value: "24" }, { label: "Age Regression", value: "25" }, { label: "Aggressive Characters", value: "26" }, { label: "Alchemy", value: "27" }, { label: "Aliens", value: "28" }, { label: "All-Girls School", value: "29" }, { label: "Alternate World", value: "30" }, { label: "Amnesia", value: "31" }, { label: "Amusement Park", value: "32" }, { label: "Anal", value: "33" }, { label: "Ancient China", value: "34" }, { label: "Ancient Times", value: "35" }, { label: "Androgynous Characters", value: "36" }, { label: "Androids", value: "37" }, { label: "Angels", value: "38" }, { label: "Animal Characteristics", value: "39" }, { label: "Animal Rearing", value: "40" }, { label: "Anti-Magic", value: "41" }, { label: "Anti-social Protagonist", value: "42" }, { label: "Antihero Protagonist", value: "43" }, { label: "Antique Shop", value: "44" }, { label: "Apartment Life", value: "45" }, { label: "Apathetic Protagonist", value: "46" }, { label: "Apocalypse", value: "47" }, { label: "Appearance Changes", value: "48" }, { label: "Appearance Different from Actual Age", value: "49" }, { label: "Archery", value: "50" }, { label: "Aristocracy", value: "51" }, { label: "Arms Dealers", value: "52" }, { label: "Army", value: "53" }, { label: "Army Building", value: "54" }, { label: "Arranged Marriage", value: "55" }, { label: "Array", value: "822" }, { label: "Arrogant Characters", value: "56" }, { label: "Artifact Crafting", value: "57" }, { label: "Artifacts", value: "58" }, { label: "Artificial Intelligence", value: "59" }, { label: "Artists", value: "60" }, { label: "Assassins", value: "61" }, { label: "Astrologers", value: "62" }, { label: "Autism", value: "63" }, { label: "Automatons", value: "64" }, { label: "Average-looking Protagonist", value: "65" }, { label: "Award-winning Work", value: "66" }, { label: "Awkward Protagonist", value: "67" }, { label: "Bands", value: "68" }, { label: "Based on a Movie", value: "69" }, { label: "Based on a Song", value: "70" }, { label: "Based on a TV Show", value: "71" }, { label: "Based on a Video Game", value: "72" }, { label: "Based on a Visual Novel", value: "73" }, { label: "Based on an Anime", value: "74" }, { label: "Basketball", value: "809" }, { label: "Battle Academy", value: "75" }, { label: "Battle Competition", value: "76" }, { label: "BDSM", value: "77" }, { label: "Beast Companions", value: "78" }, { label: "Beastkin", value: "79" }, { label: "Beasts", value: "80" }, { label: "Beautiful Female Lead", value: "81" }, { label: "Bestiality", value: "82" }, { label: "Betrayal", value: "83" }, { label: "Bickering Couple", value: "84" }, { label: "Biochip", value: "85" }, { label: "Bisexual Protagonist", value: "86" }, { label: "Black Belly", value: "87" }, { label: "Blackmail", value: "88" }, { label: "Blacksmith", value: "89" }, { label: "Bleach", value: "770" }, { label: "Blind Dates", value: "90" }, { label: "Blind Protagonist", value: "91" }, { label: "Blood Manipulation", value: "92" }, { label: "Bloodlines", value: "93" }, { label: "Body Swap", value: "94" }, { label: "Body Tempering", value: "95" }, { label: "Body-double", value: "96" }, { label: "Bodyguards", value: "97" }, { label: "Books", value: "98" }, { label: "Bookworm", value: "99" }, { label: "Boss-Subordinate Relationship", value: "100" }, { label: "Brainwashing", value: "101" }, { label: "Breast Fetish", value: "102" }, { label: "Broken Engagement", value: "103" }, { label: "Brother Complex", value: "104" }, { label: "Brotherhood", value: "105" }, { label: "Buddhism", value: "106" }, { label: "Bullying", value: "107" }, { label: "Business Management", value: "108" }, { label: "Business Wars", value: "806" }, { label: "Businessmen", value: "109" }, { label: "Butlers", value: "110" }, { label: "Calm Protagonist", value: "111" }, { label: "Cannibalism", value: "112" }, { label: "Card Games", value: "113" }, { label: "Carefree Protagonist", value: "114" }, { label: "Caring Protagonist", value: "115" }, { label: "Cautious Protagonist", value: "116" }, { label: "Celebrities", value: "117" }, { label: "Character Growth", value: "118" }, { label: "Charismatic Protagonist", value: "119" }, { label: "Charming Protagonist", value: "120" }, { label: "Chat Rooms", value: "121" }, { label: "Cheats", value: "122" }, { label: "Chefs", value: "123" }, { label: "Child Abuse", value: "124" }, { label: "Child Protagonist", value: "125" }, { label: "Childcare", value: "126" }, { label: "Childhood Friends", value: "127" }, { label: "Childhood Love", value: "128" }, { label: "Childhood Promise", value: "129" }, { label: "Childish Protagonist", value: "130" }, { label: "Chuunibyou", value: "131" }, { label: "Clan Building", value: "132" }, { label: "Class Awakening", value: "827" }, { label: "Classic", value: "133" }, { label: "Clever Protagonist", value: "134" }, { label: "Clingy Lover", value: "135" }, { label: "Clones", value: "136" }, { label: "Clubs", value: "137" }, { label: "Clumsy Love Interests", value: "138" }, { label: "Co-Workers", value: "139" }, { label: "Cohabitation", value: "140" }, { label: "Cold Love Interests", value: "141" }, { label: "Cold Protagonist", value: "142" }, { label: "Collection of Short Stories", value: "143" }, { label: "College/University", value: "144" }, { label: "Coma", value: "145" }, { label: "Comedic Undertone", value: "146" }, { label: "Coming of Age", value: "147" }, { label: "Complex Family Relationships", value: "148" }, { label: "Conditional Power", value: "149" }, { label: "Conferred Gods", value: "800" }, { label: "Confident Protagonist", value: "150" }, { label: "Confinement", value: "151" }, { label: "Conflicting Loyalties", value: "152" }, { label: "Contracts", value: "153" }, { label: "Cooking", value: "154" }, { label: "Copy", value: "807" }, { label: "Corruption", value: "155" }, { label: "Cosmic Wars", value: "156" }, { label: "Cosplay", value: "157" }, { label: "Couple Growth", value: "158" }, { label: "Court Official", value: "159" }, { label: "Cousins", value: "160" }, { label: "Cowardly Protagonist", value: "161" }, { label: "Crafting", value: "162" }, { label: "Crime", value: "163" }, { label: "Criminals", value: "164" }, { label: "Cross-dressing", value: "165" }, { label: "Crossover", value: "166" }, { label: "Cruel Characters", value: "167" }, { label: "Cryostasis", value: "168" }, { label: "Cultivation", value: "169" }, { label: "Cunnilingus", value: "170" }, { label: "Cunning Protagonist", value: "171" }, { label: "Curious Protagonist", value: "172" }, { label: "Curses", value: "173" }, { label: "Cute Children", value: "174" }, { label: "Cute Protagonist", value: "175" }, { label: "Cute Story", value: "176" }, { label: "Cyberpunk 2077", value: "783" }, { label: "Dancers", value: "177" }, { label: "Dao Companion", value: "178" }, { label: "Dao Comprehension", value: "179" }, { label: "Daoism", value: "180" }, { label: "Dark", value: "181" }, { label: "Dark Fantasy", value: "789" }, { label: "DC Universe", value: "778" }, { label: "Dead Protagonist", value: "182" }, { label: "Death", value: "183" }, { label: "Death of Loved Ones", value: "184" }, { label: "Debts", value: "185" }, { label: "Delinquents", value: "186" }, { label: "Delusions", value: "187" }, { label: "Demi-Humans", value: "188" }, { label: "Demon Lord", value: "189" }, { label: "Demon Slayer", value: "812" }, { label: "Demonic Cultivation Technique", value: "190" }, { label: "Demons", value: "191" }, { label: "Dense Protagonist", value: "192" }, { label: "Depictions of Cruelty", value: "193" }, { label: "Depression", value: "194" }, { label: "Destiny", value: "195" }, { label: "Detective Conan", value: "804" }, { label: "Detectives", value: "196" }, { label: "Determined Protagonist", value: "197" }, { label: "Devoted Love Interests", value: "198" }, { label: "Devouring", value: "797" }, { label: "Different Social Status", value: "199" }, { label: "Disabilities", value: "200" }, { label: "Discrimination", value: "201" }, { label: "Disfigurement", value: "202" }, { label: "Dishonest Protagonist", value: "203" }, { label: "Distrustful Protagonist", value: "204" }, { label: "Divination", value: "205" }, { label: "Divine Protection", value: "206" }, { label: "Divorce", value: "207" }, { label: "DnD", value: "794" }, { label: "Doctors", value: "208" }, { label: "Dolls/Puppets", value: "209" }, { label: "Domestic Affairs", value: "210" }, { label: "Doting Love Interests", value: "211" }, { label: "Doting Older Siblings", value: "212" }, { label: "Doting Parents", value: "213" }, { label: "Douluo Dalu", value: "772" }, { label: "Dragon Ball", value: "773" }, { label: "Dragon Riders", value: "214" }, { label: "Dragon Slayers", value: "215" }, { label: "Dragons", value: "216" }, { label: "Dreams", value: "217" }, { label: "Drugs", value: "218" }, { label: "Druids", value: "219" }, { label: "Dungeon Master", value: "220" }, { label: "Dungeons", value: "221" }, { label: "Dwarfs", value: "222" }, { label: "Dystopia", value: "223" }, { label: "e-Sports", value: "224" }, { label: "Early Romance", value: "225" }, { label: "Earth Invasion", value: "226" }, { label: "Easy Going Life", value: "227" }, { label: "Eavesdropping", value: "798" }, { label: "Economics", value: "228" }, { label: "Editors", value: "229" }, { label: "Eidetic Memory", value: "230" }, { label: "Elderly Protagonist", value: "231" }, { label: "Elemental Magic", value: "232" }, { label: "Elves", value: "233" }, { label: "Emotionally Weak Protagonist", value: "234" }, { label: "Empires", value: "235" }, { label: "Enemies Become Allies", value: "236" }, { label: "Enemies Become Lovers", value: "237" }, { label: "Engagement", value: "238" }, { label: "Engineer", value: "239" }, { label: "Enlightenment", value: "240" }, { label: "Episodic", value: "241" }, { label: "Eunuch", value: "242" }, { label: "European Ambience", value: "243" }, { label: "Evil Gods", value: "244" }, { label: "Evil Organizations", value: "245" }, { label: "Evil Protagonist", value: "246" }, { label: "Evil Religions", value: "247" }, { label: "Evolution", value: "248" }, { label: "Exhibitionism", value: "249" }, { label: "Exorcism", value: "250" }, { label: "Eye Powers", value: "251" }, { label: "Fairies", value: "252" }, { label: "Fairy Tail", value: "814" }, { label: "Faith Dependent Deities", value: "808" }, { label: "Fallen Angels", value: "253" }, { label: "Fallen Nobility", value: "254" }, { label: "Familial Love", value: "255" }, { label: "Familiars", value: "256" }, { label: "Family", value: "257" }, { label: "Family Business", value: "258" }, { label: "Family Conflict", value: "259" }, { label: "Famous Parents", value: "260" }, { label: "Famous Protagonist", value: "261" }, { label: "Fanaticism", value: "262" }, { label: "Fanfiction", value: "263" }, { label: "Fantasy Creatures", value: "264" }, { label: "Fantasy World", value: "265" }, { label: "Farming", value: "266" }, { label: "Fast Cultivation", value: "267" }, { label: "Fast Learner", value: "268" }, { label: "Fat Protagonist", value: "269" }, { label: "Fat to Fit", value: "270" }, { label: "Fated Lovers", value: "271" }, { label: "Fearless Protagonist", value: "272" }, { label: "Fellatio", value: "273" }, { label: "Female Master", value: "274" }, { label: "Female Protagonist", value: "275" }, { label: "Female to Male", value: "276" }, { label: "Feng Shui", value: "277" }, { label: "Firearms", value: "278" }, { label: "First Love", value: "279" }, { label: "First-time Intercourse", value: "280" }, { label: "Flashbacks", value: "281" }, { label: "Fleet Battles", value: "282" }, { label: "Folklore", value: "283" }, { label: "Football", value: "780" }, { label: "Forced into a Relationship", value: "284" }, { label: "Forced Living Arrangements", value: "285" }, { label: "Forced Marriage", value: "286" }, { label: "Forgetful Protagonist", value: "287" }, { label: "Former Hero", value: "288" }, { label: "Fox Spirits", value: "289" }, { label: "Friends Become Enemies", value: "290" }, { label: "Friendship", value: "291" }, { label: "Frieren", value: "816" }, { label: "Fujoshi", value: "292" }, { label: "Futanari", value: "293" }, { label: "Futuristic Setting", value: "294" }, { label: "Galge", value: "295" }, { label: "Gambling", value: "296" }, { label: "Game Creator", value: "784" }, { label: "Game Elements", value: "297" }, { label: "Game of Thrones", value: "813" }, { label: "Game Ranking System", value: "298" }, { label: "Gamers", value: "299" }, { label: "Gangs", value: "300" }, { label: "Gao Wu", value: "781" }, { label: "Gate to Another World", value: "301" }, { label: "Genderless Protagonist", value: "302" }, { label: "Generals", value: "303" }, { label: "Genetic Modifications", value: "304" }, { label: "Genies", value: "305" }, { label: "Genius Protagonist", value: "306" }, { label: "Genshin Impact", value: "815" }, { label: "Ghosts", value: "307" }, { label: "Gladiators", value: "308" }, { label: "Glasses-wearing Love Interests", value: "309" }, { label: "Glasses-wearing Protagonist", value: "310" }, { label: "Goblins", value: "311" }, { label: "God Protagonist", value: "312" }, { label: "God-human Relationship", value: "313" }, { label: "Goddesses", value: "314" }, { label: "Godly Powers", value: "315" }, { label: "Gods", value: "316" }, { label: "Golems", value: "317" }, { label: "Gore", value: "318" }, { label: "Grave Keepers", value: "319" }, { label: "Grinding", value: "320" }, { label: "Guardian Relationship", value: "321" }, { label: "Guilds", value: "322" }, { label: "Gunfighters", value: "323" }, { label: "Hackers", value: "324" }, { label: "Half-human Protagonist", value: "325" }, { label: "Handjob", value: "326" }, { label: "Handsome Male Lead", value: "327" }, { label: "Hard-Working Protagonist", value: "328" }, { label: "Harem-seeking Protagonist", value: "329" }, { label: "Harry Potter", value: "768" }, { label: "Harsh Training", value: "330" }, { label: "Hated Protagonist", value: "331" }, { label: "Healers", value: "332" }, { label: "Heartwarming", value: "333" }, { label: "Heaven", value: "334" }, { label: "Heavenly Defying Comprehension", value: "803" }, { label: "Heavenly Tribulation", value: "335" }, { label: "Hell", value: "336" }, { label: "Helpful Protagonist", value: "337" }, { label: "Herbalist", value: "338" }, { label: "Heroes", value: "339" }, { label: "Heterochromia", value: "340" }, { label: "Hidden Abilities", value: "341" }, { label: "Hiding True Abilities", value: "342" }, { label: "Hiding True Identity", value: "343" }, { label: "Hikikomori", value: "344" }, { label: "Hollywood", value: "779" }, { label: "Homunculus", value: "345" }, { label: "Honest Protagonist", value: "346" }, { label: "Hong Kong", value: "821" }, { label: "Honghuang", value: "801" }, { label: "Honkai", value: "818" }, { label: "Hospital", value: "347" }, { label: "Hot-blooded Protagonist", value: "348" }, { label: "Human Experimentation", value: "349" }, { label: "Human Weapon", value: "350" }, { label: "Human-Nonhuman Relationship", value: "351" }, { label: "Humanoid Protagonist", value: "352" }, { label: "Hunter x Hunter", value: "777" }, { label: "Hunters", value: "353" }, { label: "Hypnotism", value: "354" }, { label: "Identity Crisis", value: "355" }, { label: "Imaginary Friend", value: "356" }, { label: "Immortals", value: "357" }, { label: "Imperial Harem", value: "358" }, { label: "Incest", value: "359" }, { label: "Incubus", value: "360" }, { label: "Indecisive Protagonist", value: "361" }, { label: "Industrialization", value: "362" }, { label: "Inferiority Complex", value: "363" }, { label: "Inheritance", value: "364" }, { label: "Inscriptions", value: "365" }, { label: "Insects", value: "366" }, { label: "Interconnected Storylines", value: "367" }, { label: "Interdimensional Travel", value: "368" }, { label: "Introverted Protagonist", value: "369" }, { label: "Investigations", value: "370" }, { label: "Invisibility", value: "371" }, { label: "Jack of All Trades", value: "372" }, { label: "Jealousy", value: "373" }, { label: "Jiangshi", value: "374" }, { label: "Jobless Class", value: "375" }, { label: "Journey to the West", value: "796" }, { label: "JSDF", value: "376" }, { label: "Jujutsu Kaisen", value: "776" }, { label: "Kidnappings", value: "377" }, { label: "Kimetsu no Yaiba", value: "805" }, { label: "Kind Love Interests", value: "378" }, { label: "Kingdom Building", value: "379" }, { label: "Kingdoms", value: "380" }, { label: "Knights", value: "381" }, { label: "Kuudere", value: "382" }, { label: "Lack of Common Sense", value: "383" }, { label: "Language Barrier", value: "384" }, { label: "Late Romance", value: "385" }, { label: "Lawyers", value: "386" }, { label: "Lazy Protagonist", value: "387" }, { label: "Leadership", value: "388" }, { label: "League of Legends", value: "791" }, { label: "Legends", value: "389" }, { label: "Level System", value: "390" }, { label: "Library", value: "391" }, { label: "Life Script", value: "824" }, { label: "Limited Lifespan", value: "392" }, { label: "Live Streaming", value: "782" }, { label: "Living Abroad", value: "393" }, { label: "Living Alone", value: "394" }, { label: "Loli", value: "395" }, { label: "Loneliness", value: "396" }, { label: "Loner Protagonist", value: "397" }, { label: "Long Separations", value: "398" }, { label: "Long-distance Relationship", value: "399" }, { label: "Lord", value: "823" }, { label: "Lord of the Mysteries", value: "799" }, { label: "Lost Civilizations", value: "400" }, { label: "Lottery", value: "401" }, { label: "Love at First Sight", value: "402" }, { label: "Love Interest Falls in Love First", value: "403" }, { label: "Love Rivals", value: "404" }, { label: "Love Triangles", value: "405" }, { label: "Lovers Reunited", value: "406" }, { label: "Low-key Protagonist", value: "407" }, { label: "Loyal Subordinates", value: "408" }, { label: "Lucky Protagonist", value: "409" }, { label: "Magic", value: "410" }, { label: "Magic Beasts", value: "411" }, { label: "Magic Formations", value: "412" }, { label: "Magical Girls", value: "413" }, { label: "Magical Space", value: "414" }, { label: "Magical Technology", value: "415" }, { label: "Maids", value: "416" }, { label: "Male Protagonist", value: "417" }, { label: "Male to Female", value: "418" }, { label: "Male Yandere", value: "419" }, { label: "Management", value: "420" }, { label: "Mangaka", value: "421" }, { label: "Manipulative Characters", value: "422" }, { label: "Manly Gay Couple", value: "423" }, { label: "Marriage", value: "424" }, { label: "Marriage of Convenience", value: "425" }, { label: "Martial Spirits", value: "426" }, { label: "Marvel", value: "766" }, { label: "Masochistic Characters", value: "427" }, { label: "Master-Disciple Relationship", value: "428" }, { label: "Master-Servant Relationship", value: "429" }, { label: "Masturbation", value: "430" }, { label: "Matriarchy", value: "431" }, { label: "Mature Protagonist", value: "432" }, { label: "Medical Knowledge", value: "433" }, { label: "Medieval", value: "434" }, { label: "Mercenaries", value: "435" }, { label: "Merchants", value: "436" }, { label: "Military", value: "437" }, { label: "Mind Break", value: "438" }, { label: "Mind Control", value: "439" }, { label: "Minecraft", value: "790" }, { label: "Misandry", value: "440" }, { label: "Mismatched Couple", value: "441" }, { label: "Misunderstandings", value: "442" }, { label: "MMORPG", value: "443" }, { label: "Mob Protagonist", value: "444" }, { label: "Models", value: "445" }, { label: "Modern Day", value: "446" }, { label: "Modern Knowledge", value: "447" }, { label: "Money Grubber", value: "448" }, { label: "Monster Girls", value: "449" }, { label: "Monster Society", value: "450" }, { label: "Monster Tamer", value: "451" }, { label: "Monsters", value: "452" }, { label: "More Children More Blessings", value: "825" }, { label: "Mortal Flow", value: "792" }, { label: "Movies", value: "453" }, { label: "Mpreg", value: "454" }, { label: "Multiple Identities", value: "455" }, { label: "Multiple Personalities", value: "456" }, { label: "Multiple POV", value: "457" }, { label: "Multiple Protagonists", value: "458" }, { label: "Multiple Realms", value: "459" }, { label: "Multiple Reincarnated Individuals", value: "460" }, { label: "Multiple Timelines", value: "461" }, { label: "Multiple Transported Individuals", value: "462" }, { label: "Murders", value: "463" }, { label: "Music", value: "464" }, { label: "Mutated Creatures", value: "465" }, { label: "Mutations", value: "466" }, { label: "Mute Character", value: "467" }, { label: "Mysterious Family Background", value: "468" }, { label: "Mysterious Illness", value: "469" }, { label: "Mysterious Past", value: "470" }, { label: "Mystery Solving", value: "471" }, { label: "Mythical Beasts", value: "472" }, { label: "Mythology", value: "473" }, { label: "Naive Protagonist", value: "474" }, { label: "Narcissistic Protagonist", value: "475" }, { label: "Naruto", value: "769" }, { label: "Nationalism", value: "476" }, { label: "Near-Death Experience", value: "477" }, { label: "Necromancer", value: "478" }, { label: "Neet", value: "479" }, { label: "Netorare", value: "480" }, { label: "Netorase", value: "481" }, { label: "Netori", value: "482" }, { label: "Nightmares", value: "483" }, { label: "Ninjas", value: "484" }, { label: "Nobles", value: "485" }, { label: "Non-humanoid Protagonist", value: "486" }, { label: "Non-linear Storytelling", value: "487" }, { label: "Nudity", value: "488" }, { label: "Nurses", value: "489" }, { label: "Obsessive Love", value: "490" }, { label: "Office Romance", value: "491" }, { label: "Older Love Interests", value: "492" }, { label: "Omegaverse", value: "493" }, { label: "One Piece", value: "767" }, { label: "Oneshot", value: "494" }, { label: "Online Romance", value: "495" }, { label: "Onmyouji", value: "496" }, { label: "Orcs", value: "497" }, { label: "Organized Crime", value: "498" }, { label: "Orgy", value: "499" }, { label: "Orphans", value: "500" }, { label: "Otaku", value: "501" }, { label: "Otome Game", value: "502" }, { label: "Outcasts", value: "503" }, { label: "Outdoor Intercourse", value: "504" }, { label: "Outer Space", value: "505" }, { label: "Overlord", value: "826" }, { label: "Overpowered Protagonist", value: "506" }, { label: "Overprotective Siblings", value: "507" }, { label: "Pacifist Protagonist", value: "508" }, { label: "Paizuri", value: "509" }, { label: "Parallel Worlds", value: "510" }, { label: "Parasites", value: "511" }, { label: "Parent Complex", value: "512" }, { label: "Parody", value: "513" }, { label: "Part-Time Job", value: "514" }, { label: "Past Plays a Big Role", value: "515" }, { label: "Past Trauma", value: "516" }, { label: "Persistent Love Interests", value: "517" }, { label: "Personality Changes", value: "518" }, { label: "Perverted Protagonist", value: "519" }, { label: "Pets", value: "520" }, { label: "Pharmacist", value: "521" }, { label: "Philosophical", value: "522" }, { label: "Phobias", value: "523" }, { label: "Phoenixes", value: "524" }, { label: "Photography", value: "525" }, { label: "Pill Based Cultivation", value: "526" }, { label: "Pill Concocting", value: "527" }, { label: "Pilots", value: "528" }, { label: "Pirates", value: "529" }, { label: "Playboys", value: "530" }, { label: "Playful Protagonist", value: "531" }, { label: "Poetry", value: "532" }, { label: "Poisons", value: "533" }, { label: "Pokemon", value: "771" }, { label: "Police", value: "534" }, { label: "Polite Protagonist", value: "535" }, { label: "Politics", value: "536" }, { label: "Polyandry", value: "537" }, { label: "Polygamy", value: "538" }, { label: "Poor Protagonist", value: "539" }, { label: "Poor to Rich", value: "540" }, { label: "Popular Love Interests", value: "541" }, { label: "Possession", value: "542" }, { label: "Possessive Characters", value: "543" }, { label: "Post-apocalyptic", value: "544" }, { label: "Power Couple", value: "545" }, { label: "Power Struggle", value: "546" }, { label: "Pragmatic Protagonist", value: "547" }, { label: "Precognition", value: "548" }, { label: "Pregnancy", value: "549" }, { label: "Pretend Lovers", value: "550" }, { label: "Previous Life Talent", value: "551" }, { label: "Priestesses", value: "552" }, { label: "Priests", value: "553" }, { label: "Prison", value: "554" }, { label: "Proactive Protagonist", value: "555" }, { label: "Proficiency", value: "793" }, { label: "Programmer", value: "556" }, { label: "Prophecies", value: "557" }, { label: "Prostitutes", value: "558" }, { label: "Protagonist Falls in Love First", value: "559" }, { label: "Protagonist Strong from the Start", value: "560" }, { label: "Protagonist with Multiple Bodies", value: "561" }, { label: "Psychic Powers", value: "562" }, { label: "Psychopaths", value: "563" }, { label: "Puppeteers", value: "564" }, { label: "Quiet Characters", value: "565" }, { label: "Quirky Characters", value: "566" }, { label: "R-15", value: "567" }, { label: "R-18", value: "568" }, { label: "Race Change", value: "569" }, { label: "Racism", value: "570" }, { label: "Rape", value: "571" }, { label: "Rape Victim Becomes Lover", value: "572" }, { label: "Reality-Game Fusion", value: "830" }, { label: "Rebellion", value: "573" }, { label: "Reborn", value: "829" }, { label: "Reborn as the Villain", value: "831" }, { label: "Reincarnated as a Monster", value: "574" }, { label: "Reincarnated as an Object", value: "575" }, { label: "Reincarnated in a Game World", value: "576" }, { label: "Reincarnated in Another World", value: "577" }, { label: "Reincarnation", value: "578" }, { label: "Religions", value: "579" }, { label: "Reluctant Protagonist", value: "580" }, { label: "Reporters", value: "581" }, { label: "Restaurant", value: "582" }, { label: "Resurrection", value: "583" }, { label: "Returning from Another World", value: "584" }, { label: "Revenge", value: "585" }, { label: "Reverse Harem", value: "586" }, { label: "Reverse Rape", value: "587" }, { label: "Reversible Couple", value: "588" }, { label: "Rich to Poor", value: "589" }, { label: "Righteous Protagonist", value: "590" }, { label: "Rivalry", value: "591" }, { label: "Romantic Subplot", value: "592" }, { label: "Roommates", value: "593" }, { label: "Royalty", value: "594" }, { label: "Ruthless Protagonist", value: "595" }, { label: "Sadistic Characters", value: "596" }, { label: "Saints", value: "597" }, { label: "Salaryman", value: "598" }, { label: "Samurai", value: "599" }, { label: "Saving the World", value: "600" }, { label: "Schemes And Conspiracies", value: "601" }, { label: "Schizophrenia", value: "602" }, { label: "Scientists", value: "603" }, { label: "Sculptors", value: "604" }, { label: "Sealed Power", value: "605" }, { label: "Second Chance", value: "606" }, { label: "Secret Crush", value: "607" }, { label: "Secret Identity", value: "608" }, { label: "Secret Organizations", value: "609" }, { label: "Secret Relationship", value: "610" }, { label: "Secretive Protagonist", value: "611" }, { label: "Secrets", value: "612" }, { label: "Sect Development", value: "613" }, { label: "Seduction", value: "614" }, { label: "Seeing Things Other Humans Can't", value: "615" }, { label: "Selfish Protagonist", value: "616" }, { label: "Selfless Protagonist", value: "617" }, { label: "Seme Protagonist", value: "618" }, { label: "Senpai-Kouhai Relationship", value: "619" }, { label: "Sentient Objects", value: "620" }, { label: "Sentimental Protagonist", value: "621" }, { label: "Serial Killers", value: "622" }, { label: "Servants", value: "623" }, { label: "Seven Deadly Sins", value: "624" }, { label: "Seven Virtues", value: "625" }, { label: "Sex Friends", value: "626" }, { label: "Sex Slaves", value: "627" }, { label: "Sexual Abuse", value: "628" }, { label: "Sexual Cultivation Technique", value: "629" }, { label: "Shameless Protagonist", value: "630" }, { label: "Shapeshifters", value: "631" }, { label: "Sharing A Body", value: "632" }, { label: "Sharp-tongued Characters", value: "633" }, { label: "Shield User", value: "634" }, { label: "Shikigami", value: "635" }, { label: "Short Story", value: "636" }, { label: "Shota", value: "637" }, { label: "Shoujo-Ai Subplot", value: "638" }, { label: "Shounen-Ai Subplot", value: "639" }, { label: "Showbiz", value: "640" }, { label: "Shy Characters", value: "641" }, { label: "Sibling Rivalry", value: "642" }, { label: "Sibling's Care", value: "643" }, { label: "Siblings", value: "644" }, { label: "Siblings Not Related by Blood", value: "645" }, { label: "Sickly Characters", value: "646" }, { label: "Sign In", value: "811" }, { label: "Sign Language", value: "647" }, { label: "Siheyuan", value: "820" }, { label: "Simulator", value: "786" }, { label: "Singers", value: "648" }, { label: "Single Female Lead", value: "787" }, { label: "Single Parent", value: "649" }, { label: "Sister Complex", value: "650" }, { label: "Skill Assimilation", value: "651" }, { label: "Skill Books", value: "652" }, { label: "Skill Creation", value: "653" }, { label: "Slave Harem", value: "654" }, { label: "Slave Protagonist", value: "655" }, { label: "Slaves", value: "656" }, { label: "Sleeping", value: "657" }, { label: "Slow Growth at Start", value: "658" }, { label: "Slow Romance", value: "659" }, { label: "Smart Couple", value: "660" }, { label: "Social Outcasts", value: "661" }, { label: "Soldiers", value: "662" }, { label: "Soul Power", value: "663" }, { label: "Souls", value: "664" }, { label: "Spatial Manipulation", value: "665" }, { label: "Spear Wielder", value: "666" }, { label: "Special Abilities", value: "667" }, { label: "Spies", value: "668" }, { label: "Spirit Advisor", value: "669" }, { label: "Spirit Users", value: "670" }, { label: "Spirits", value: "671" }, { label: "Spiritual Energy Revival", value: "828" }, { label: "Stalkers", value: "672" }, { label: "Star Wars", value: "817" }, { label: "Stockholm Syndrome", value: "673" }, { label: "Stoic Characters", value: "674" }, { label: "Store Owner", value: "675" }, { label: "Straight Seme", value: "676" }, { label: "Straight Uke", value: "677" }, { label: "Strategic Battles", value: "678" }, { label: "Strategist", value: "679" }, { label: "Strength-based Social Hierarchy", value: "680" }, { label: "Strong Love Interests", value: "681" }, { label: "Strong to Stronger", value: "682" }, { label: "Stubborn Protagonist", value: "683" }, { label: "Student Council", value: "684" }, { label: "Student-Teacher Relationship", value: "685" }, { label: "Succubus", value: "686" }, { label: "Sudden Strength Gain", value: "687" }, { label: "Sudden Wealth", value: "688" }, { label: "Suicides", value: "689" }, { label: "Summoned Hero", value: "690" }, { label: "Summoning Magic", value: "691" }, { label: "Survival", value: "692" }, { label: "Survival Game", value: "693" }, { label: "Swallowed Star", value: "785" }, { label: "Sword And Magic", value: "694" }, { label: "Sword Wielder", value: "695" }, { label: "System", value: "696" }, { label: "Teachers", value: "697" }, { label: "Teamwork", value: "698" }, { label: "Technological Gap", value: "699" }, { label: "Tentacles", value: "700" }, { label: "Terminal Illness", value: "701" }, { label: "Territory Management", value: "802" }, { label: "Terrorists", value: "702" }, { label: "Thieves", value: "703" }, { label: "Three Kingdoms", value: "795" }, { label: "Threesome", value: "704" }, { label: "Thriller", value: "705" }, { label: "Time Loop", value: "706" }, { label: "Time Manipulation", value: "707" }, { label: "Time Paradox", value: "708" }, { label: "Time Skip", value: "709" }, { label: "Time Travel", value: "710" }, { label: "Timid Protagonist", value: "711" }, { label: "Tomboyish Female Lead", value: "712" }, { label: "Torture", value: "713" }, { label: "Toys", value: "714" }, { label: "Tragic Past", value: "715" }, { label: "Transformation Ability", value: "716" }, { label: "Transmigration", value: "717" }, { label: "Transplanted Memories", value: "718" }, { label: "Transported into a Game World", value: "719" }, { label: "Transported Modern Structure", value: "720" }, { label: "Transported to Another World", value: "721" }, { label: "Trap", value: "722" }, { label: "Tribal Society", value: "723" }, { label: "Trickster", value: "724" }, { label: "Tsundere", value: "725" }, { label: "Twins", value: "726" }, { label: "Twisted Personality", value: "727" }, { label: "Ugly Protagonist", value: "728" }, { label: "Ugly to Beautiful", value: "729" }, { label: "Unconditional Love", value: "730" }, { label: "Undead Protagonist", value: "810" }, { label: "Underestimated Protagonist", value: "731" }, { label: "Unique Cultivation Technique", value: "732" }, { label: "Unique Weapon User", value: "733" }, { label: "Unique Weapons", value: "734" }, { label: "Unlimited Flow", value: "735" }, { label: "Unlucky Protagonist", value: "736" }, { label: "Unreliable Narrator", value: "737" }, { label: "Unrequited Love", value: "738" }, { label: "Valkyries", value: "739" }, { label: "Vampires", value: "740" }, { label: "Villainess Noble Girls", value: "741" }, { label: "Virtual Reality", value: "742" }, { label: "Vocaloid", value: "743" }, { label: "Voice Actors", value: "744" }, { label: "Voyeurism", value: "745" }, { label: "Waiters", value: "746" }, { label: "War Records", value: "747" }, { label: "Warhammer", value: "775" }, { label: "Wars", value: "748" }, { label: "Weak Protagonist", value: "749" }, { label: "Weak to Strong", value: "750" }, { label: "Wealthy Characters", value: "751" }, { label: "Werebeasts", value: "752" }, { label: "Western Names", value: "788" }, { label: "Wishes", value: "753" }, { label: "Witcher", value: "819" }, { label: "Witches", value: "754" }, { label: "Wizards", value: "755" }, { label: "World Hopping", value: "756" }, { label: "World Travel", value: "757" }, { label: "World Tree", value: "758" }, { label: "Writers", value: "759" }, { label: "Yandere", value: "760" }, { label: "Youkai", value: "761" }, { label: "Younger Brothers", value: "762" }, { label: "Younger Love Interests", value: "763" }, { label: "Younger Sisters", value: "764" }, { label: "Yu-Gi-Oh!", value: "774" }, { label: "Zombies", value: "765" }] }, folders: { value: "", label: "Library Folders", options: [{ label: "No Filter", value: "" }, { label: "Reading", value: "1" }, { label: "Read Later", value: "2" }, { label: "Completed", value: "3" }, { label: "Trash", value: "5" }], type: n.FilterTypes.Picker }, library_exclude: { value: "", label: "Library Exclude", options: [{ label: "None", value: "" }, { label: "Exclude All", value: "history" }, { label: "Exclude Trash", value: "trash" }, { label: "Exclude Library & Trash", value: "in_library" }], type: n.FilterTypes.Picker } };
     }
-    __name(s2, "s");
-    return Object.defineProperty(s2.prototype, "sessionCookie", { get: /* @__PURE__ */ __name(function() {
+    __name(e2, "e");
+    return Object.defineProperty(e2.prototype, "sessionCookie", { get: /* @__PURE__ */ __name(function() {
       return (u.storage.get("sessionCookie") || "").trim();
-    }, "get"), enumerable: false, configurable: true }), s2.prototype.assertNotChallenged = function(e2) {
-      if ("challenge" === e2.headers.get("cf-mitigated")) throw Object.assign(new Error("Cloudflare protection detected (HTTP ".concat(e2.status, "). Please open the plugin in WebView to solve the challenge, then try again.")), { status: e2.status });
-    }, s2.prototype.fetchSite = function(e2, r2) {
-      return l(this, void 0, void 0, function() {
-        var l2;
-        return a(this, function(a2) {
+    }, "get"), enumerable: false, configurable: true }), e2.prototype.sleep = function(e3) {
+      return new Promise(function(l2) {
+        return setTimeout(l2, e3);
+      });
+    }, e2.prototype.paceChapterFetch = function() {
+      return a(this, void 0, void 0, function() {
+        var e3, l2;
+        return t(this, function(a2) {
           switch (a2.label) {
             case 0:
-              return [4, (0, t.fetchApi)(e2, r2)];
+              return e3 = Math.max(Date.now(), this.nextChapterFetchAt), this.nextChapterFetchAt = e3 + 1e3, (l2 = e3 - Date.now()) > 0 ? [4, this.sleep(l2)] : [3, 2];
             case 1:
-              if (l2 = a2.sent(), this.assertNotChallenged(l2), !l2.ok) throw Object.assign(new Error("Request failed (HTTP ".concat(l2.status, "): ").concat(e2)), { status: l2.status });
-              return [2, l2];
+              a2.sent(), a2.label = 2;
+            case 2:
+              return [2];
           }
         });
       });
-    }, s2.prototype.resolveChapterContent = function(r2, n2) {
-      return l(this, void 0, void 0, function() {
-        var l2, i2, u2, o2, s3, v, b, c, d, h, p, g, m;
-        return a(this, function(a2) {
-          switch (a2.label) {
+    }, e2.prototype.assertNotCoolingDown = function() {
+      if (this.blockedError && Date.now() < this.blockedUntil) throw this.blockedError;
+      this.blockedError = null;
+    }, e2.prototype.block = function(e3, l2) {
+      return this.blockedError = e3, this.blockedUntil = Date.now() + l2, e3;
+    }, e2.prototype.assertNotChallenged = function(e3) {
+      if ("challenge" === e3.headers.get("cf-mitigated")) throw this.block((0, s.createPluginError)(s.PluginError.Cloudflare, { status: e3.status, url: e3.url || void 0, message: "Cloudflare protection detected (HTTP ".concat(e3.status, "). Please open the plugin in WebView to solve the challenge, then try again.") }), 15e3);
+      if (429 === e3.status) {
+        var l2 = function(e4) {
+          var l3 = (e4 || "").trim();
+          if (/^\d+$/.test(l3)) {
+            var a3 = Number(l3);
+            if (a3 > 0) return 1e3 * a3;
+          } else if (l3) {
+            var t2 = Date.parse(l3) - Date.now();
+            if (t2 > 0) return t2;
+          }
+          return 6e4;
+        }(e3.headers.get("retry-after"));
+        throw this.block((0, s.createPluginError)(s.PluginError.RateLimited, { status: 429, url: e3.url || void 0, message: "".concat(s.PluginError.RateLimited, " Wait about ").concat(Math.ceil(l2 / 1e3), "s before retrying.") }), l2);
+      }
+      var a2 = (e3.headers.get("content-type") || "").includes("json");
+      if ((403 === e3.status || 503 === e3.status) && !a2) throw this.block((0, s.httpError)(e3.status, void 0, e3.url || void 0), 15e3);
+    }, e2.prototype.isBlockError = function(e3) {
+      return (0, s.isPluginError)(e3) && (e3.code === s.PluginError.Cloudflare || e3.code === s.PluginError.Captcha || e3.code === s.PluginError.RateLimited);
+    }, e2.prototype.fetchSite = function(e3, l2) {
+      return a(this, void 0, void 0, function() {
+        var a2;
+        return t(this, function(t2) {
+          switch (t2.label) {
             case 0:
-              return (l2 = null === (h = null == r2 ? void 0 : r2.data) || void 0 === h ? void 0 : h.data) && void 0 !== l2.body ? [2, l2] : (i2 = null == r2 ? void 0 : r2.content_url) ? (u2 = /^https?:\/\//i.test(i2) ? i2 : this.site.replace(/\/$/, "") + i2, o2 = /* @__PURE__ */ __name(function(e2) {
-                var l3;
-                return ((null === (l3 = e2.match(/^https?:\/\/([^/?#]+)/i)) || void 0 === l3 ? void 0 : l3[1]) || "").toLowerCase();
-              }, "o"), s3 = o2(this.site), v = o2(u2), b = !!s3 && (v === s3 || v.endsWith("." + s3)), [4, (0, t.fetchApi)(u2, { headers: e({ Accept: "application/json" }, n2 && b ? { Cookie: n2 } : {}) })]) : [2, null];
+              return this.assertNotCoolingDown(), [4, (0, r.fetchApi)(e3, l2)];
             case 1:
-              return c = a2.sent(), this.assertNotChallenged(c), [4, c.text()];
+              if (a2 = t2.sent(), this.assertNotChallenged(a2), !a2.ok) throw Object.assign(new Error("Request failed (HTTP ".concat(a2.status, "): ").concat(e3)), { status: a2.status });
+              return [2, a2];
+          }
+        });
+      });
+    }, e2.prototype.resolveChapterContent = function(e3, n2) {
+      return a(this, void 0, void 0, function() {
+        var a2, i2, o2, u2, s2, v2, b2, c, d, h, p, g, m;
+        return t(this, function(t2) {
+          switch (t2.label) {
+            case 0:
+              return (a2 = null === (h = null == e3 ? void 0 : e3.data) || void 0 === h ? void 0 : h.data) && void 0 !== a2.body ? [2, a2] : (i2 = null == e3 ? void 0 : e3.content_url) ? (o2 = /^https?:\/\//i.test(i2) ? i2 : this.site.replace(/\/$/, "") + i2, u2 = /* @__PURE__ */ __name(function(e4) {
+                var l2;
+                return ((null === (l2 = e4.match(/^https?:\/\/([^/?#]+)/i)) || void 0 === l2 ? void 0 : l2[1]) || "").toLowerCase();
+              }, "u"), s2 = u2(this.site), v2 = u2(o2), b2 = !!s2 && (v2 === s2 || v2.endsWith("." + s2)), this.assertNotCoolingDown(), [4, (0, r.fetchApi)(o2, { headers: l({ Accept: "application/json" }, n2 && b2 ? { Cookie: n2 } : {}) })]) : [2, null];
+            case 1:
+              return c = t2.sent(), this.assertNotChallenged(c), [4, c.text()];
             case 2:
-              d = a2.sent();
+              d = t2.sent();
               try {
                 return [2, null !== (m = null === (g = null === (p = JSON.parse(d)) || void 0 === p ? void 0 : p.data) || void 0 === g ? void 0 : g.data) && void 0 !== m ? m : null];
-              } catch (e2) {
+              } catch (e4) {
                 return [2, null];
               }
               return [2];
           }
         });
       });
-    }, s2.prototype.ensureSignedIn = function() {
-      return l(this, void 0, void 0, function() {
-        var e2, l2, r2, n2, i2, o2, s3;
-        return a(this, function(a2) {
-          switch (a2.label) {
+    }, e2.prototype.ensureSignedIn = function() {
+      return a(this, void 0, void 0, function() {
+        var e3, l2, a2, n2, i2, o2, s2;
+        return t(this, function(t2) {
+          switch (t2.label) {
             case 0:
-              if (!(e2 = (u.storage.get("signInUrl") || "").trim()) || this.signInAttempted) return [2, null];
-              if (this.signInAttempted = true, /^[a-z]+:\/\//i.test(e2) && !/^https:\/\/([a-z0-9-]+\.)*wtr-lab\.com\//i.test(e2)) return [2, "Sign-in link ignored \u2014 it is not an https wtr-lab.com address."];
-              if (l2 = "", (r2 = e2.match(/[?&]token=([^&\s]+)/)) ? l2 = decodeURIComponent(r2[1]) : /^[A-Za-z0-9_.-]{16,}$/.test(e2) && (l2 = e2), !l2) return [2, 'Sign-in link ignored \u2014 no token found. Paste the whole link from the email (it contains "token=").'];
-              n2 = "".concat(this.site, "api/auth/magic-link/verify?token=").concat(encodeURIComponent(l2), "&callbackURL=/"), a2.label = 1;
+              if (!(e3 = (u.storage.get("signInUrl") || "").trim()) || this.signInAttempted) return [2, null];
+              if (this.signInAttempted = true, /^[a-z]+:\/\//i.test(e3) && !/^https:\/\/([a-z0-9-]+\.)*wtr-lab\.com\//i.test(e3)) return [2, "Sign-in link ignored \u2014 it is not an https wtr-lab.com address."];
+              if (l2 = "", (a2 = e3.match(/[?&]token=([^&\s]+)/)) ? l2 = decodeURIComponent(a2[1]) : /^[A-Za-z0-9_.-]{16,}$/.test(e3) && (l2 = e3), !l2) return [2, 'Sign-in link ignored \u2014 no token found. Paste the whole link from the email (it contains "token=").'];
+              n2 = "".concat(this.site, "api/auth/magic-link/verify?token=").concat(encodeURIComponent(l2), "&callbackURL=/"), t2.label = 1;
             case 1:
-              return a2.trys.push([1, 3, , 4]), [4, (0, t.fetchApi)(n2, { headers: { Accept: "application/json,text/html,*/*", Referer: this.site } })];
+              return t2.trys.push([1, 3, , 4]), this.assertNotCoolingDown(), [4, (0, r.fetchApi)(n2, { headers: { Accept: "application/json,text/html,*/*", Referer: this.site } })];
             case 2:
-              return i2 = a2.sent(), this.assertNotChallenged(i2), o2 = (i2.url || "").replace(this.site, "/") || "unknown", [2, "Sign-in: redeem token HTTP ".concat(i2.status, ", ended at ").concat(o2)];
+              return i2 = t2.sent(), this.assertNotChallenged(i2), o2 = (i2.url || "").replace(this.site, "/") || "unknown", [2, "Sign-in: redeem token HTTP ".concat(i2.status, ", ended at ").concat(o2)];
             case 3:
-              return s3 = a2.sent(), [2, "Sign-in failed: ".concat(String(s3))];
+              if (s2 = t2.sent(), this.isBlockError(s2)) throw s2;
+              return [2, "Sign-in failed: ".concat(String(s2))];
             case 4:
               return [2];
           }
         });
       });
-    }, s2.prototype.checkSession = function() {
-      return l(this, void 0, void 0, function() {
-        var l2, r2, n2, i2, u2, o2, s3, v, b, c, d;
-        return a(this, function(a2) {
+    }, e2.prototype.checkSession = function() {
+      return a(this, void 0, void 0, function() {
+        var e3, l2;
+        return t(this, function(a2) {
           switch (a2.label) {
             case 0:
-              return a2.trys.push([0, 3, , 4]), l2 = this.sessionCookie, [4, (0, t.fetchApi)("".concat(this.site, "api/auth/get-session"), { headers: e({ Accept: "application/json" }, l2 ? { Cookie: l2 } : {}) })];
+              return (e3 = this.sessionNote) && Date.now() - e3.at < 3e5 ? [2, e3.note] : [4, this.fetchSessionNote()];
             case 1:
-              return r2 = a2.sent(), this.assertNotChallenged(r2), [4, r2.text()];
+              return (l2 = a2.sent()).startsWith("session check failed") || (this.sessionNote = { note: l2, at: Date.now() }), [2, l2];
+          }
+        });
+      });
+    }, e2.prototype.fetchSessionNote = function() {
+      return a(this, void 0, void 0, function() {
+        var e3, a2, n2, i2, o2, u2, s2, v2, b2, c, d;
+        return t(this, function(t2) {
+          switch (t2.label) {
+            case 0:
+              return t2.trys.push([0, 3, , 4]), this.assertNotCoolingDown(), e3 = this.sessionCookie, [4, (0, r.fetchApi)("".concat(this.site, "api/auth/get-session"), { headers: l({ Accept: "application/json" }, e3 ? { Cookie: e3 } : {}) })];
+            case 1:
+              return a2 = t2.sent(), this.assertNotChallenged(a2), [4, a2.text()];
             case 2:
-              n2 = a2.sent(), i2 = null;
+              n2 = t2.sent(), i2 = null;
               try {
                 i2 = JSON.parse(n2);
-              } catch (e2) {
+              } catch (e4) {
                 i2 = null;
               }
-              return "string" == typeof (u2 = (null == i2 ? void 0 : i2.user) || (null === (v = null == i2 ? void 0 : i2.session) || void 0 === v ? void 0 : v.user) || (null === (b = null == i2 ? void 0 : i2.data) || void 0 === b ? void 0 : b.user) || (null === (d = null === (c = null == i2 ? void 0 : i2.session) || void 0 === c ? void 0 : c.session) || void 0 === d ? void 0 : d.user)) && u2 ? [2, "signed in (".concat(u2, ")")] : u2 && "object" == typeof u2 ? [2, (o2 = u2.user_name || u2.name || u2.username || u2.email || u2.id || "") ? "signed in as ".concat(o2) : "signed in"] : [2, "NOT signed in (get-session HTTP ".concat(r2.status, ": ").concat(n2.slice(0, 60).replace(/<[^>]*>/g, " ").trim() || "empty response", ")")];
+              return "string" == typeof (o2 = (null == i2 ? void 0 : i2.user) || (null === (v2 = null == i2 ? void 0 : i2.session) || void 0 === v2 ? void 0 : v2.user) || (null === (b2 = null == i2 ? void 0 : i2.data) || void 0 === b2 ? void 0 : b2.user) || (null === (d = null === (c = null == i2 ? void 0 : i2.session) || void 0 === c ? void 0 : c.session) || void 0 === d ? void 0 : d.user)) && o2 ? [2, "signed in (".concat(o2, ")")] : o2 && "object" == typeof o2 ? [2, (u2 = o2.user_name || o2.name || o2.username || o2.email || o2.id || "") ? "signed in as ".concat(u2) : "signed in"] : [2, "NOT signed in (get-session HTTP ".concat(a2.status, ": ").concat(n2.slice(0, 60).replace(/<[^>]*>/g, " ").trim() || "empty response", ")")];
             case 3:
-              return s3 = a2.sent(), [2, "session check failed: ".concat(String(s3))];
+              return s2 = t2.sent(), [2, "session check failed: ".concat(String(s2))];
             case 4:
               return [2];
           }
         });
       });
-    }, Object.defineProperty(s2.prototype, "translationModes", { get: /* @__PURE__ */ __name(function() {
-      var e2 = (u.storage.get("preferredMode") || "ai").trim(), l2 = (u.storage.get("customMode") || "").trim(), a2 = u.storage.get("fallbackToWeb"), t2 = [];
-      return "custom" === e2 ? l2 && t2.push(l2) : e2 && t2.push(e2), false === a2 || t2.includes("web") || t2.push("web"), 0 === t2.length && t2.push("web"), t2;
-    }, "get"), enumerable: false, configurable: true }), Object.defineProperty(s2.prototype, "headers", { get: /* @__PURE__ */ __name(function() {
-      var e2 = { baggage: this.baggage, "sentry-trace": this.trace };
-      return this.sessionCookie && (e2.Cookie = this.sessionCookie), e2;
-    }, "get"), enumerable: false, configurable: true }), s2.prototype.popularNovels = function(e2, t2) {
-      return l(this, arguments, void 0, function(e3, l2) {
-        var t3, r2, i2, u2, s3, v, b, c, d, h, p, g, m, y = this, f = l2.showLatestNovels, S = l2.filters;
-        return a(this, function(l3) {
-          switch (l3.label) {
+    }, Object.defineProperty(e2.prototype, "translationModes", { get: /* @__PURE__ */ __name(function() {
+      var e3 = (u.storage.get("preferredMode") || "ai").trim(), l2 = (u.storage.get("customMode") || "").trim(), a2 = u.storage.get("fallbackToWeb"), t2 = [];
+      return "custom" === e3 ? l2 && t2.push(l2) : e3 && t2.push(e3), false === a2 || t2.includes("web") || t2.push("web"), 0 === t2.length && t2.push("web"), t2;
+    }, "get"), enumerable: false, configurable: true }), Object.defineProperty(e2.prototype, "headers", { get: /* @__PURE__ */ __name(function() {
+      var e3 = { baggage: this.baggage, "sentry-trace": this.trace };
+      return this.sessionCookie && (e3.Cookie = this.sessionCookie), e3;
+    }, "get"), enumerable: false, configurable: true }), e2.prototype.popularNovels = function(e3, l2) {
+      return a(this, arguments, void 0, function(e4, l3) {
+        var a2, r2, n2, o2, u2, s2, b2, c, d, h, p, g, m, f = this, y = l3.showLatestNovels, P = l3.filters;
+        return t(this, function(l4) {
+          switch (l4.label) {
             case 0:
-              return t3 = this.site + this.sourceLang + "novel-list?", (r2 = new URLSearchParams()).append("orderBy", S.orderBy.value), r2.append("order", S.order.value), r2.append("status", S.status.value), r2.append("release_status", S.release_status.value), r2.append("addition_age", S.addition_age.value), r2.append("page", e3.toString()), S.search.value && r2.append("text", S.search.value), (null === (h = S.genres.value) || void 0 === h ? void 0 : h.include) && S.genres.value.include.length > 0 && (r2.append("gi", S.genres.value.include.join(",")), r2.append("gc", S.genre_operator.value)), (null === (p = S.genres.value) || void 0 === p ? void 0 : p.exclude) && S.genres.value.exclude.length > 0 && r2.append("ge", S.genres.value.exclude.join(",")), (null === (g = S.tags.value) || void 0 === g ? void 0 : g.include) && S.tags.value.include.length > 0 && (r2.append("ti", S.tags.value.include.join(",")), r2.append("tc", S.tag_operator.value)), (null === (m = S.tags.value) || void 0 === m ? void 0 : m.exclude) && S.tags.value.exclude.length > 0 && r2.append("te", S.tags.value.exclude.join(",")), S.folders.value && r2.append("folders", S.folders.value), S.library_exclude.value && r2.append("le", S.library_exclude.value), S.min_chapters.value && r2.append("count_value", S.min_chapters.value), S.min_rating.value && r2.append("minr", S.min_rating.value), S.min_review_count.value && r2.append("minrc", S.min_review_count.value), f ? [4, this.fetchSite(this.site + "api/home/recent", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ page: e3 }) })] : [3, 3];
+              return a2 = this.site + this.sourceLang + "novel-list?", (r2 = new URLSearchParams()).append("orderBy", P.orderBy.value), r2.append("order", P.order.value), r2.append("status", P.status.value), r2.append("release_status", P.release_status.value), r2.append("addition_age", P.addition_age.value), r2.append("page", e4.toString()), P.search.value && r2.append("text", P.search.value), (null === (h = P.genres.value) || void 0 === h ? void 0 : h.include) && P.genres.value.include.length > 0 && (r2.append("gi", P.genres.value.include.join(",")), r2.append("gc", P.genre_operator.value)), (null === (p = P.genres.value) || void 0 === p ? void 0 : p.exclude) && P.genres.value.exclude.length > 0 && r2.append("ge", P.genres.value.exclude.join(",")), (null === (g = P.tags.value) || void 0 === g ? void 0 : g.include) && P.tags.value.include.length > 0 && (r2.append("ti", P.tags.value.include.join(",")), r2.append("tc", P.tag_operator.value)), (null === (m = P.tags.value) || void 0 === m ? void 0 : m.exclude) && P.tags.value.exclude.length > 0 && r2.append("te", P.tags.value.exclude.join(",")), P.folders.value && r2.append("folders", P.folders.value), P.library_exclude.value && r2.append("le", P.library_exclude.value), P.min_chapters.value && r2.append("count_value", P.min_chapters.value), P.min_rating.value && r2.append("minr", P.min_rating.value), P.min_review_count.value && r2.append("minrc", P.min_review_count.value), y ? [4, this.fetchSite(this.site + "api/home/recent", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ page: e4 }) })] : [3, 3];
             case 1:
             case 5:
-              return [4, l3.sent().json()];
+              return [4, l4.sent().json()];
             case 2:
-              return i2 = l3.sent(), [2, i2.data.map(function(e4) {
-                return { name: o(e4.serie.data.title || e4.serie.slug || ""), cover: e4.serie.data.image, path: y.sourceLang + "serie-" + e4.serie.raw_id + "/" + e4.serie.slug || "" };
+              return n2 = l4.sent(), [2, n2.data.map(function(e5) {
+                return { name: v(e5.serie.data.title || e5.serie.slug || ""), cover: e5.serie.data.image, path: f.sourceLang + "serie-" + e5.serie.raw_id + "/" + e5.serie.slug || "" };
               })];
             case 3:
-              return [4, this.fetchSite(this.site + "en/novel-finder").then(function(e4) {
-                return e4.text();
+              return [4, this.fetchSite(this.site + "en/novel-finder").then(function(e5) {
+                return e5.text();
               })];
             case 4:
-              if (u2 = l3.sent(), s3 = (0, n.load)(u2), !(v = s3("#__NEXT_DATA__").html())) throw new Error("Could not find __NEXT_DATA__ on novel finder page");
-              return b = JSON.parse(v).buildId, t3 = "".concat(this.site, "_next/data/").concat(b, "/en/novel-finder.json?").concat(r2.toString()), [4, this.fetchSite(t3)];
+              if (o2 = l4.sent(), u2 = (0, i.load)(o2), !(s2 = u2("#__NEXT_DATA__").html())) throw new Error("Could not find __NEXT_DATA__ on novel finder page");
+              return b2 = JSON.parse(s2).buildId, a2 = "".concat(this.site, "_next/data/").concat(b2, "/en/novel-finder.json?").concat(r2.toString()), [4, this.fetchSite(a2)];
             case 6:
-              return c = l3.sent(), d = /* @__PURE__ */ new Set(), [2, c.pageProps.series.filter(function(e4) {
-                return !d.has(e4.raw_id) && (d.add(e4.raw_id), true);
-              }).map(function(e4) {
-                return { name: o(e4.data.title), cover: e4.data.image, path: "".concat(y.sourceLang, "serie-").concat(e4.raw_id, "/").concat(e4.slug) };
+              return c = l4.sent(), d = /* @__PURE__ */ new Set(), [2, c.pageProps.series.filter(function(e5) {
+                return !d.has(e5.raw_id) && (d.add(e5.raw_id), true);
+              }).map(function(e5) {
+                return { name: v(e5.data.title), cover: e5.data.image, path: "".concat(f.sourceLang, "serie-").concat(e5.raw_id, "/").concat(e5.slug) };
               })];
           }
         });
       });
-    }, s2.prototype.fetchTokens = function() {
-      return l(this, void 0, void 0, function() {
-        var e2, l2, r2, i2, u2;
-        return a(this, function(a2) {
-          switch (a2.label) {
+    }, e2.prototype.fetchTokens = function() {
+      return a(this, void 0, void 0, function() {
+        var e3, l2, a2, n2, o2;
+        return t(this, function(t2) {
+          switch (t2.label) {
             case 0:
-              return [4, (0, t.fetchApi)(this.site + this.sourceLang)];
+              return [4, (0, r.fetchApi)(this.site + this.sourceLang)];
             case 1:
-              return e2 = a2.sent(), this.assertNotChallenged(e2), [4, e2.text()];
+              return e3 = t2.sent(), this.assertNotChallenged(e3), [4, e3.text()];
             case 2:
-              return l2 = a2.sent(), r2 = (0, n.load)(l2), this.baggage = null !== (i2 = r2('meta[name="baggage"]').attr("content")) && void 0 !== i2 ? i2 : "", this.trace = null !== (u2 = r2('meta[name="sentry-trace"]').attr("content")) && void 0 !== u2 ? u2 : "", [2];
+              return l2 = t2.sent(), a2 = (0, i.load)(l2), this.baggage = null !== (n2 = a2('meta[name="baggage"]').attr("content")) && void 0 !== n2 ? n2 : "", this.trace = null !== (o2 = a2('meta[name="sentry-trace"]').attr("content")) && void 0 !== o2 ? o2 : "", [2];
           }
         });
       });
-    }, s2.prototype.parseNovel = function(e2) {
-      return l(this, void 0, void 0, function() {
-        var l2, t2, r2, i2, u2, s3, v, b, c, d, h, p, g, m, y, f, S, P, C, A, w, T, k, M, F, _, L, x, D, R, B, I, O, N, G, E, H, W, j, U, q, J, V, z, K, X;
-        return a(this, function(a2) {
-          switch (a2.label) {
+    }, e2.prototype.parseNovel = function(e3) {
+      return a(this, void 0, void 0, function() {
+        var l2, a2, r2, n2, o2, u2, s2, b2, c, d, h, p, g, m, f, y, P, S, C, w, A, k, T, M, F, E, D, L, N, R, _, x, B, O, I, G, H, W, j, U, K, q, V, J, z, X;
+        return t(this, function(t2) {
+          switch (t2.label) {
             case 0:
-              return [4, this.fetchSite(this.site + e2).then(function(e3) {
-                return e3.text();
+              return [4, this.fetchSite(this.site + e3).then(function(e4) {
+                return e4.text();
               })];
             case 1:
-              return l2 = a2.sent(), t2 = (0, n.load)(l2), r2 = t2('meta[name="baggage"]').attr("content"), i2 = t2('meta[name="sentry-trace"]').attr("content"), r2 && i2 ? (this.baggage = r2, this.trace = i2, [3, 4]) : [3, 2];
+              return l2 = t2.sent(), a2 = (0, i.load)(l2), r2 = a2('meta[name="baggage"]').attr("content"), n2 = a2('meta[name="sentry-trace"]').attr("content"), r2 && n2 ? (this.baggage = r2, this.trace = n2, [3, 4]) : [3, 2];
             case 2:
               return this.baggage && this.trace ? [3, 4] : [4, this.fetchTokens()];
             case 3:
-              a2.sent(), a2.label = 4;
+              t2.sent(), t2.label = 4;
             case 4:
-              if (u2 = t2("#__NEXT_DATA__"), s3 = u2.html(), v = null, b = null, c = 0, d = { path: e2, name: o(t2("h1.text-uppercase").text()), summary: o(t2(".lead").text().trim()) }, s3) try {
-                if (x = JSON.parse(s3), h = null === (O = null === (I = null === (B = null == x ? void 0 : x.props) || void 0 === B ? void 0 : B.pageProps) || void 0 === I ? void 0 : I.serie) || void 0 === O ? void 0 : O.serie_data) switch (d.name = o((null === (N = h.data) || void 0 === N ? void 0 : N.title) || ""), d.cover = (null === (G = h.data) || void 0 === G ? void 0 : G.image) || "", d.summary = o((null === (E = h.data) || void 0 === E ? void 0 : E.description) || ""), d.author = o((null === (H = h.data) || void 0 === H ? void 0 : H.author) || ""), v = h.raw_id || null, b = h.slug || null, h.status) {
+              if (o2 = a2("#__NEXT_DATA__"), u2 = o2.html(), s2 = null, b2 = null, c = 0, d = { path: e3, name: v(a2("h1.text-uppercase").text()), summary: v(a2(".lead").text().trim()) }, u2) try {
+                if (L = JSON.parse(u2), h = null === (B = null === (x = null === (_ = null == L ? void 0 : L.props) || void 0 === _ ? void 0 : _.pageProps) || void 0 === x ? void 0 : x.serie) || void 0 === B ? void 0 : B.serie_data) switch (d.name = v((null === (O = h.data) || void 0 === O ? void 0 : O.title) || ""), d.cover = (null === (I = h.data) || void 0 === I ? void 0 : I.image) || "", d.summary = v((null === (G = h.data) || void 0 === G ? void 0 : G.description) || ""), d.author = v((null === (H = h.data) || void 0 === H ? void 0 : H.author) || ""), s2 = h.raw_id || null, b2 = h.slug || null, h.status) {
                   case 0:
                     d.status = "Ongoing";
                     break;
@@ -27355,213 +27637,241 @@ var LNReaderPlugin = (() => {
                   default:
                     d.status = "Unknown";
                 }
-              } catch (e3) {
-                console.error("Failed to parse __NEXT_DATA__:", e3);
+              } catch (e4) {
+                console.error("Failed to parse __NEXT_DATA__:", e4);
               }
-              if (d.name || (d.name = o(t2("h1.text-uppercase").text() || t2("h1.long-title").text() || t2(".title-wrap h1").text().trim())), d.cover || (d.cover = t2(".image-wrap img").attr("src") || t2(".img-wrap > img").attr("src")), d.summary || (d.summary = o(t2(".description").text().trim() || t2(".desc-wrap .description").text().trim() || t2(".lead").text().trim())), p = [], s3) try {
-                for (g = JSON.parse(s3), m = null === (W = null == g ? void 0 : g.props) || void 0 === W ? void 0 : W.pageProps, y = (null === (U = null === (j = null == m ? void 0 : m.serie) || void 0 === j ? void 0 : j.serie_data) || void 0 === U ? void 0 : U.genres) || [], f = /* @__PURE__ */ new Map(), t2('a[href*="novel-list?genre="]').each(function(e3, l3) {
-                  var a3 = (t2(l3).attr("href") || "").match(/genre=(\d+)/), r3 = t2(l3).text().trim();
-                  a3 && r3 && f.set(parseInt(a3[1], 10), r3);
-                }), S = 0, P = y; S < P.length; S++) C = P[S], (A = f.get(C)) && p.push(A.charAt(0).toUpperCase() + A.slice(1));
-                if (Array.isArray(null == m ? void 0 : m.tags)) for (w = 0, T = m.tags; w < T.length; w++) k = T[w], (M = (null == k ? void 0 : k.title) && o(String(k.title).trim())) && p.push(M);
-              } catch (e3) {
-                console.error("Failed to read genres/tags from __NEXT_DATA__:", e3);
+              if (d.name || (d.name = v(a2("h1.text-uppercase").text() || a2("h1.long-title").text() || a2(".title-wrap h1").text().trim())), d.cover || (d.cover = a2(".image-wrap img").attr("src") || a2(".img-wrap > img").attr("src")), d.summary || (d.summary = v(a2(".description").text().trim() || a2(".desc-wrap .description").text().trim() || a2(".lead").text().trim())), p = [], u2) try {
+                for (g = JSON.parse(u2), m = null === (W = null == g ? void 0 : g.props) || void 0 === W ? void 0 : W.pageProps, f = (null === (U = null === (j = null == m ? void 0 : m.serie) || void 0 === j ? void 0 : j.serie_data) || void 0 === U ? void 0 : U.genres) || [], y = /* @__PURE__ */ new Map(), a2('a[href*="novel-list?genre="]').each(function(e4, l3) {
+                  var t3 = (a2(l3).attr("href") || "").match(/genre=(\d+)/), r3 = a2(l3).text().trim();
+                  t3 && r3 && y.set(parseInt(t3[1], 10), r3);
+                }), P = 0, S = f; P < S.length; P++) C = S[P], (w = y.get(C)) && p.push(w.charAt(0).toUpperCase() + w.slice(1));
+                if (Array.isArray(null == m ? void 0 : m.tags)) for (A = 0, k = m.tags; A < k.length; A++) T = k[A], (M = (null == T ? void 0 : T.title) && v(String(T.title).trim())) && p.push(M);
+              } catch (e4) {
+                console.error("Failed to read genres/tags from __NEXT_DATA__:", e4);
               }
-              if (p.length > 0 && (d.genres = p.filter(function(e3, l3) {
-                return p.indexOf(e3) === l3;
-              }).join(", ")), d.author || (d.author = t2('td:contains("Author")').next().text().replace(/[\t\n]/g, "").trim() || t2('td:contains("Author") + td').text().replace(/[\t\n]/g, "").trim()), d.status || (d.status = t2('td:contains("Status")').next().text().replace(/[\t\n]/g, "").trim() || t2('td:contains("Status") + td').text().replace(/[\t\n]/g, "").trim() || (null === (q = t2('.detail-line:contains("\u2022")').text().match(/•\s*(\w+)/)) || void 0 === q ? void 0 : q[1]) || ""), (F = e2.match(/(?:serie|novel)-?(\d+)\/([^/]+)/)) && (v = parseInt(F[1]), b = F[2]), _ = t2('.detail-line:contains("Chapters")').text() || t2('div:contains("Chapters")').text(), (L = _.match(/(\d+)\s+Chapters?/i)) && (c = parseInt(L[1])), 0 === c && s3) try {
-                x = JSON.parse(s3), c = null !== (X = null === (K = null === (z = null === (V = null === (J = null == x ? void 0 : x.props) || void 0 === J ? void 0 : J.pageProps) || void 0 === V ? void 0 : V.serie) || void 0 === z ? void 0 : z.serie_data) || void 0 === K ? void 0 : K.chapter_count) && void 0 !== X ? X : 0;
-              } catch (e3) {
-                console.error("Failed to parse chapter_count from __NEXT_DATA__:", e3);
+              if (p.length > 0 && (d.genres = p.filter(function(e4, l3) {
+                return p.indexOf(e4) === l3;
+              }).join(", ")), d.author || (d.author = a2('td:contains("Author")').next().text().replace(/[\t\n]/g, "").trim() || a2('td:contains("Author") + td').text().replace(/[\t\n]/g, "").trim()), d.status || (d.status = a2('td:contains("Status")').next().text().replace(/[\t\n]/g, "").trim() || a2('td:contains("Status") + td').text().replace(/[\t\n]/g, "").trim() || (null === (K = a2('.detail-line:contains("\u2022")').text().match(/•\s*(\w+)/)) || void 0 === K ? void 0 : K[1]) || ""), (F = e3.match(/(?:serie|novel)-?(\d+)\/([^/]+)/)) && (s2 = parseInt(F[1]), b2 = F[2]), E = a2('.detail-line:contains("Chapters")').text() || a2('div:contains("Chapters")').text(), (D = E.match(/(\d+)\s+Chapters?/i)) && (c = parseInt(D[1])), 0 === c && u2) try {
+                L = JSON.parse(u2), c = null !== (X = null === (z = null === (J = null === (V = null === (q = null == L ? void 0 : L.props) || void 0 === q ? void 0 : q.pageProps) || void 0 === V ? void 0 : V.serie) || void 0 === J ? void 0 : J.serie_data) || void 0 === z ? void 0 : z.chapter_count) && void 0 !== X ? X : 0;
+              } catch (e4) {
+                console.error("Failed to parse chapter_count from __NEXT_DATA__:", e4);
               }
-              if (D = [], !v || !b) return [3, 9];
-              a2.label = 5;
+              if (N = [], !s2 || !b2) return [3, 9];
+              t2.label = 5;
             case 5:
-              return a2.trys.push([5, 7, , 8]), [4, this.fetchAllChapters(v, b)];
+              return t2.trys.push([5, 7, , 8]), [4, this.fetchAllChapters(s2, b2)];
             case 6:
-              return D = a2.sent(), [3, 8];
+              return N = t2.sent(), [3, 8];
             case 7:
-              if (R = a2.sent(), String(R).includes("Cloudflare protection")) throw R;
-              return console.error("Failed to fetch chapters via API:", R), D = [], [3, 8];
+              if (R = t2.sent(), this.isBlockError(R)) throw R;
+              return console.error("Failed to fetch chapters via API:", R), N = [], [3, 8];
             case 8:
               return [3, 10];
             case 9:
-              console.warn("Could not extract rawId or slug from page", { rawId: v, slug: b }), a2.label = 10;
+              console.warn("Could not extract rawId or slug from page", { rawId: s2, slug: b2 }), t2.label = 10;
             case 10:
-              return d.chapters = D, [2, d];
+              return d.chapters = N, [2, d];
           }
         });
       });
-    }, s2.prototype.decrypt = function(e2, t2) {
-      return l(this, void 0, void 0, function() {
-        var l2, r2, n2, u2, o2, s3, v, b, c, d, h, p;
-        return a(this, function(a2) {
+    }, e2.prototype.decrypt = function(e3, l2) {
+      return a(this, void 0, void 0, function() {
+        var a2, r2, n2, i2, u2, s2, v2, b2, c, d, h, p;
+        return t(this, function(t2) {
           try {
-            if (l2 = false, r2 = e2, e2.startsWith("arr:") ? (l2 = true, r2 = e2.substring(4)) : e2.startsWith("str:") && (r2 = e2.substring(4)), 3 !== (n2 = r2.split(":")).length) throw Error("Invalid encrypted data format");
-            return u2 = n2.map(function(e3) {
-              return Uint8Array.from(atob(e3), function(e4) {
-                return e4.charCodeAt(0);
+            if (a2 = false, r2 = e3, e3.startsWith("arr:") ? (a2 = true, r2 = e3.substring(4)) : e3.startsWith("str:") && (r2 = e3.substring(4)), 3 !== (n2 = r2.split(":")).length) throw Error("Invalid encrypted data format");
+            return i2 = n2.map(function(e4) {
+              return Uint8Array.from(atob(e4), function(e5) {
+                return e5.charCodeAt(0);
               });
-            }), o2 = u2[0], s3 = u2[1], v = u2[2], (b = new Uint8Array(v.length + s3.length)).set(v), b.set(s3, v.length), c = new TextEncoder().encode(t2.slice(0, 32)), d = (0, i.gcm)(c, o2), h = d.decrypt(b), p = new TextDecoder().decode(h), l2 ? [2, JSON.parse(p)] : [2, p];
-          } catch (e3) {
-            return console.error("Client-side decryption error:", e3), [2, { error: "<p>Client-side decryption error:</p>".concat(e3) }];
+            }), u2 = i2[0], s2 = i2[1], v2 = i2[2], (b2 = new Uint8Array(v2.length + s2.length)).set(v2), b2.set(s2, v2.length), c = new TextEncoder().encode(l2.slice(0, 32)), d = (0, o.gcm)(c, u2), h = d.decrypt(b2), p = new TextDecoder().decode(h), a2 ? [2, JSON.parse(p)] : [2, p];
+          } catch (e4) {
+            return console.error("Client-side decryption error:", e4), [2, { error: "<p>Client-side decryption error:</p>".concat(e4) }];
           }
           return [2];
         });
       });
-    }, s2.prototype.getKey = function(e2) {
-      return l(this, void 0, void 0, function() {
-        var l2, r2, n2, i2, u2, o2, s3, v, b, c, d, h, p;
-        return a(this, function(a2) {
-          switch (a2.label) {
+    }, e2.prototype.loadKey = function(e3, l2) {
+      var r2 = this;
+      return this.encKey ? Promise.resolve(this.encKey) : (this.encKeyPending || (this.encKeyPending = a(r2, void 0, void 0, function() {
+        var a2, r3, n2, o2;
+        return t(this, function(t2) {
+          switch (t2.label) {
             case 0:
-              for (l2 = 'TextEncoder().encode("', r2 = [], i2 = -1, u2 = e2("head").find("script").toArray(), o2 = 0, s3 = u2; o2 < s3.length; o2++) v = s3[o2], (d = e2(v).attr("src")) && (r2.includes(d) || r2.push(d));
-              b = 0, c = r2, a2.label = 1;
+              return null == l2 ? [3, 1] : (r3 = l2, [3, 3]);
             case 1:
-              return b < c.length ? (d = c[b], [4, (0, t.fetchApi)("".concat(this.site).concat(d))]) : [3, 5];
+              return n2 = i.load, [4, this.fetchSite(e3).then(function(e4) {
+                return e4.text();
+              })];
             case 2:
-              return h = a2.sent(), this.assertNotChallenged(h), [4, h.text()];
+              r3 = n2.apply(void 0, [t2.sent()]), t2.label = 3;
             case 3:
-              if (p = a2.sent(), (i2 = p.indexOf(l2)) >= 0) return n2 = p, [3, 5];
-              a2.label = 4;
+              return a2 = r3, [4, this.getKey(a2)];
             case 4:
-              return b++, [3, 1];
+              return o2 = t2.sent(), this.encKey = o2, [2, o2];
+          }
+        });
+      }).finally(function() {
+        r2.encKeyPending = null;
+      })), this.encKeyPending);
+    }, e2.prototype.getKey = function(e3) {
+      return a(this, void 0, void 0, function() {
+        var l2, a2, n2, i2, o2, u2, s2, v2, b2, c, d, h, p;
+        return t(this, function(t2) {
+          switch (t2.label) {
+            case 0:
+              for (l2 = 'TextEncoder().encode("', a2 = [], i2 = -1, o2 = e3("head").find("script").toArray(), u2 = 0, s2 = o2; u2 < s2.length; u2++) v2 = s2[u2], (d = e3(v2).attr("src")) && (a2.includes(d) || a2.push(d));
+              b2 = 0, c = a2, t2.label = 1;
+            case 1:
+              return b2 < c.length ? (d = c[b2], this.assertNotCoolingDown(), [4, (0, r.fetchApi)("".concat(this.site).concat(d))]) : [3, 5];
+            case 2:
+              return h = t2.sent(), this.assertNotChallenged(h), h.ok ? [4, h.text()] : [3, 4];
+            case 3:
+              if (p = t2.sent(), (i2 = p.indexOf(l2)) >= 0) return n2 = p, [3, 5];
+              t2.label = 4;
+            case 4:
+              return b2++, [3, 1];
             case 5:
               if (!n2) throw new Error("Failed to find Encryption Key");
               return [2, n2.substring(i2 + 22, i2 + 54)];
           }
         });
       });
-    }, s2.prototype.translate = function(e2) {
-      return l(this, void 0, void 0, function() {
-        var l2, r2;
-        return a(this, function(a2) {
-          switch (a2.label) {
+    }, e2.prototype.translate = function(e3) {
+      return a(this, void 0, void 0, function() {
+        var l2, a2;
+        return t(this, function(t2) {
+          switch (t2.label) {
             case 0:
-              return l2 = e2.map(function(e3, l3) {
-                return "<a i=".concat(l3, ">").concat(e3, "</a>");
-              }), [4, (0, t.fetchApi)("https://translate-pa.googleapis.com/v1/translateHtml", { credentials: "omit", headers: { "content-type": "application/json+protobuf", "X-Goog-API-Key": "AIzaSyATBXajvzQLTDHEQbcpq0Ihe0vWDHmO520" }, referrer: "https://wtr-lab.com/", body: "[[".concat(JSON.stringify(l2), ',"zh-CN","en"],"te_lib"]'), method: "POST" })];
+              return l2 = e3.map(function(e4, l3) {
+                return "<a i=".concat(l3, ">").concat(e4, "</a>");
+              }), [4, (0, r.fetchApi)("https://translate-pa.googleapis.com/v1/translateHtml", { credentials: "omit", headers: { "content-type": "application/json+protobuf", "X-Goog-API-Key": "AIzaSyATBXajvzQLTDHEQbcpq0Ihe0vWDHmO520" }, referrer: "https://wtr-lab.com/", body: "[[".concat(JSON.stringify(l2), ',"zh-CN","en"],"te_lib"]'), method: "POST" })];
             case 1:
-              return [4, a2.sent().json()];
+              return [4, t2.sent().json()];
             case 2:
-              return r2 = a2.sent(), [2, r2 && r2[0] ? r2[0] : []];
+              return a2 = t2.sent(), [2, a2 && a2[0] ? a2[0] : []];
           }
         });
       });
-    }, s2.prototype.parseChapter = function(r2) {
-      return l(this, void 0, void 0, function() {
-        var l2, i2, s3, v, b, c, d, h, p, g, m, y, f, S, P, C, A, w, T, k, M, F, _, L, x, D, R, B, I, O, N, G, E, H, W, j, U, q, J, V, z, K, X, Y, $2, Z, Q, ee, le = this;
-        return a(this, function(a2) {
-          switch (a2.label) {
+    }, e2.prototype.parseChapter = function(e3) {
+      return a(this, void 0, void 0, function() {
+        var a2, n2, o2, b2, c, d, h, p, g, m, f, y, P, S, C, w, A, k, T, M, F, E, D, L, N, R, _, x, B, O, I, G, H, W, j, U, K, q, V, J, z, X, Y, $2, Z, Q, ee, le, ae, te, re, ne, ie, oe, ue, se = this;
+        return t(this, function(t2) {
+          switch (t2.label) {
             case 0:
-              return l2 = this.site + r2, i2 = null, s3 = null, v = null, (b = r2.match(/(?:serie|novel)-?(\d+)\/[^/]+\/chapter-(\d+)/)) && (i2 = parseInt(b[1], 10), s3 = parseInt(b[2], 10)), i2 && s3 ? [3, 2] : [4, this.fetchSite(l2).then(function(e2) {
-                return e2.text();
+              return this.assertNotCoolingDown(), [4, this.paceChapterFetch()];
+            case 1:
+              return t2.sent(), this.assertNotCoolingDown(), a2 = this.site + e3, n2 = null, o2 = null, b2 = null, (c = e3.match(/(?:serie|novel)-?(\d+)\/[^/]+\/chapter-(\d+)/)) && (n2 = parseInt(c[1], 10), o2 = parseInt(c[2], 10)), n2 && o2 ? [3, 3] : [4, this.fetchSite(a2).then(function(e4) {
+                return e4.text();
               })];
-            case 1:
-              O = a2.sent(), v = (0, n.load)(O), c = v("#__NEXT_DATA__").html() + "", d = JSON.parse(c), i2 = d.props.pageProps.serie.chapter.raw_id, s3 = d.props.pageProps.serie.chapter.order, a2.label = 2;
             case 2:
-              if (!i2 || !s3) throw L = "Missing required parameters for API call from URL '".concat(r2, "' - rawId: ").concat(i2, ", chapterNo: ").concat(s3, ". Please check the URL format."), console.error(L), new Error(L);
-              return h = this.translationModes, p = this.sessionCookie, g = [], y = null, f = null, [4, this.ensureSignedIn()];
+              d = t2.sent(), b2 = (0, i.load)(d), h = b2("#__NEXT_DATA__").html() + "", p = JSON.parse(h), n2 = p.props.pageProps.serie.chapter.raw_id, o2 = p.props.pageProps.serie.chapter.order, t2.label = 3;
             case 3:
-              (S = a2.sent()) && g.push(S), P = 0, C = h, a2.label = 4;
+              if (!n2 || !o2) throw N = "Missing required parameters for API call from URL '".concat(e3, "' - rawId: ").concat(n2, ", chapterNo: ").concat(o2, ". Please check the URL format."), console.error(N), new Error(N);
+              return g = this.translationModes, m = this.sessionCookie, f = [], P = null, S = null, [4, this.ensureSignedIn()];
             case 4:
-              return P < C.length ? (A = C[P], [4, (0, t.fetchApi)("".concat(this.site, "api/reader/get"), { method: "POST", headers: e({ "Content-Type": "application/json", Accept: "application/json" }, p ? { Cookie: p } : {}), referrer: l2, body: JSON.stringify({ translate: A, language: this.sourceLang.replace("/", ""), raw_id: i2, chapter_no: s3, retry: false, force_retry: false }) })]) : [3, 9];
+              (C = t2.sent()) && f.push(C), w = 0, A = g, t2.label = 5;
             case 5:
-              return w = a2.sent(), this.assertNotChallenged(w), [4, w.text()];
+              return w < A.length ? (k = A[w], this.assertNotCoolingDown(), [4, (0, r.fetchApi)("".concat(this.site, "api/reader/get"), { method: "POST", headers: l({ "Content-Type": "application/json", Accept: "application/json" }, m ? { Cookie: m } : {}), referrer: a2, body: JSON.stringify({ translate: k, language: this.sourceLang.replace("/", ""), raw_id: n2, chapter_no: o2, retry: false, force_retry: false }) })]) : [3, 10];
             case 6:
-              T = a2.sent(), k = null;
-              try {
-                k = JSON.parse(T);
-              } catch (e2) {
-                k = null;
-              }
-              return k ? (m = k, w.ok ? k.error ? (g.push('"'.concat(A, '": ').concat(k.error)), [3, 8]) : false === k.success ? (g.push('"'.concat(A, '": ').concat(k.message || "request was not successful")), [3, 8]) : [4, this.resolveChapterContent(k, p)] : (g.push('"'.concat(A, '": HTTP ').concat(w.status).concat(k.error ? " \u2014 " + k.error : "").concat(k.message ? " \u2014 " + k.message : "")), [3, 8])) : (g.push('"'.concat(A, '": HTTP ').concat(w.status, " \u2014 response was not JSON: ").concat(T.slice(0, 150).replace(/<[^>]*>/g, " ").trim())), [3, 8]);
+              return T = t2.sent(), this.assertNotChallenged(T), [4, T.text()];
             case 7:
-              return (M = a2.sent()) && void 0 !== M.body ? (y = M, f = A, [3, 9]) : (g.push('"'.concat(A, '": request succeeded but no chapter content was returned')), [3, 8]);
+              M = t2.sent(), F = null;
+              try {
+                F = JSON.parse(M);
+              } catch (e4) {
+                F = null;
+              }
+              return F ? (y = F, T.ok ? F.error ? (f.push('"'.concat(k, '": ').concat(F.error)), [3, 9]) : false === F.success ? (f.push('"'.concat(k, '": ').concat(F.message || "request was not successful")), [3, 9]) : [4, this.resolveChapterContent(F, m)] : (f.push('"'.concat(k, '": HTTP ').concat(T.status).concat(F.error ? " \u2014 " + F.error : "").concat(F.message ? " \u2014 " + F.message : "")), [3, 9])) : (f.push('"'.concat(k, '": HTTP ').concat(T.status, " \u2014 response was not JSON: ").concat(M.slice(0, 150).replace(/<[^>]*>/g, " ").trim())), [3, 9]);
             case 8:
-              return P++, [3, 4];
+              return (E = t2.sent()) && void 0 !== E.body ? (P = E, S = k, [3, 10]) : (f.push('"'.concat(k, '": request succeeded but no chapter content was returned')), [3, 9]);
             case 9:
-              return false !== u.storage.get("showModeNotice") ? [4, this.checkSession()] : [3, 11];
+              return w++, [3, 5];
             case 10:
-              return _ = a2.sent(), [3, 12];
+              return false !== u.storage.get("showModeNotice") ? [4, this.checkSession()] : [3, 12];
             case 11:
-              _ = p ? "session cookie sent (".concat(p.length, " chars)") : "no session cookie set", a2.label = 12;
+              return L = t2.sent(), [3, 13];
             case 12:
-              if (F = _, !f || !y || void 0 === y.body) throw L = "None of the requested translations could be loaded [".concat(F, "]. ") + (g.length ? g.join(" | ") : f ? "The server accepted the request but returned no chapter content." : "The server returned no usable response."), console.error(L), new Error(L);
-              return x = y.body, D = y.glossary_data, R = (null === (Q = null == D ? void 0 : D.terms) || void 0 === Q ? void 0 : Q.map(function(e2) {
-                return e2[0];
-              })) || [], (B = (null === (ee = null == m ? void 0 : m.chapter) || void 0 === ee ? void 0 : ee.title) || y.title) && (B = o(B, true), R.length > 0 && (B = B.replaceAll(/(?:wtr-lab\s+)?※([0-9]+)[⛬〓]/g, function(e2, l3) {
-                return R[parseInt(l3)] || e2;
-              }))), I = "", B && (I += "<h3>".concat(B, "</h3>")), x.toString().startsWith("arr:") || x.toString().startsWith("str:") ? v ? [3, 14] : [4, this.fetchSite(l2).then(function(e2) {
-                return e2.text();
-              })] : [3, 18];
+              L = m ? "session cookie sent (".concat(m.length, " chars)") : "no session cookie set", t2.label = 13;
             case 13:
-              O = a2.sent(), v = (0, n.load)(O), a2.label = 14;
+              if (D = L, !S || !P || void 0 === P.body) throw N = "None of the requested translations could be loaded [".concat(D, "]. ") + (f.length ? f.join(" | ") : S ? "The server accepted the request but returned no chapter content." : "The server returned no usable response."), console.error(N), new Error(N);
+              return R = P.body, _ = P.glossary_data, x = (null === (oe = null == _ ? void 0 : _.terms) || void 0 === oe ? void 0 : oe.map(function(e4) {
+                return e4[0];
+              })) || [], (B = (null === (ue = null == y ? void 0 : y.chapter) || void 0 === ue ? void 0 : ue.title) || P.title) && (B = v(B, true), x.length > 0 && (B = B.replaceAll(/(?:wtr-lab\s+)?※([0-9]+)[⛬〓]/g, function(e4, l2) {
+                return x[parseInt(l2)] || e4;
+              }))), O = "", B && (O += "<h3>".concat(B, "</h3>")), R.toString().startsWith("arr:") || R.toString().startsWith("str:") ? (I = R, G = null !== this.encKey, H = this.decrypt, W = [I], [4, this.loadKey(a2, b2)]) : [3, 20];
             case 14:
-              return [4, this.getKey(v)];
+              return [4, H.apply(this, W.concat([t2.sent()]))];
             case 15:
-              return N = a2.sent(), [4, this.decrypt(x, N)];
+              return R = t2.sent(), (j = /* @__PURE__ */ __name(function(e4) {
+                return Object.prototype.hasOwnProperty.call(e4, "error");
+              }, "j"))(R) && G ? (this.encKey = null, U = this.decrypt, K = [I], [4, this.loadKey(a2, null)]) : [3, 18];
             case 16:
-              return x = a2.sent(), Object.prototype.hasOwnProperty.call(x, "error") ? [2, I += "<p>".concat(x.error.toString(), "</p>")] : [4, this.translate(x)];
+              return [4, U.apply(this, K.concat([t2.sent()]))];
             case 17:
-              x = a2.sent(), f = "".concat(f, " + Google Translate (on-device)"), a2.label = 18;
+              R = t2.sent(), t2.label = 18;
             case 18:
-              for (false !== u.storage.get("showModeNotice") && f && (I += "<p><small>Translation: ".concat(f, " \u2014 ").concat(F, "</small></p>")), g.length && (I += '<p style="color:darkred;"><small>Skipped: '.concat(g.join(" | "), "</small></p>")), G = Array.isArray(y.images) ? y.images : Array.isArray(null == m ? void 0 : m.images) ? m.images : [], E = 0, H = /* @__PURE__ */ __name(function(e2) {
-                return e2 ? /^https?:\/\//i.test(e2) ? e2 : e2.startsWith("//") ? "https:" + e2 : le.site.replace(/\/$/, "") + "/" + e2.replace(/^\//, "") : "";
-              }, "H"), W = /* @__PURE__ */ __name(function(e2) {
-                return e2.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-              }, "W"), j = Array.isArray(x) ? x : "string" == typeof x ? x.split("\n") : [], U = 0, q = j; U < q.length; U++) if ("string" == typeof (J = q[U])) if (J = o(J, true), R.length > 0 && (J = J.replaceAll(/(?:wtr-lab\s+)?※([0-9]+)[⛬〓]/g, function(e2, l3) {
-                return R[parseInt(l3)] || e2;
-              })), /\[\s*image\s*\]/i.test(J)) {
-                for (V = J.split(/(\[\s*image\s*\])/gi), z = "", K = 0, X = V; K < X.length; K++) Y = X[K], /^\[\s*image\s*\]$/i.test(Y.trim()) ? ($2 = G[E++], z += $2 ? '<img src="'.concat(W(H($2)), '" />') : "[image]") : Y && (z += Y);
-                z.trim() && (I += "<p>".concat(z, "</p>"));
-              } else I += "<p>".concat(J, "</p>");
-              for (; E < G.length; ) (Z = G[E++]) && (I += '<p><img src="'.concat(W(H(Z)), '" /></p>'));
-              return [2, I];
+              return j(R) ? [2, O += "<p>".concat(R.error.toString(), "</p>")] : [4, this.translate(R)];
+            case 19:
+              R = t2.sent(), S = "".concat(S, " + Google Translate (on-device)"), t2.label = 20;
+            case 20:
+              for (false !== u.storage.get("showModeNotice") && S && (O += "<p><small>Translation: ".concat(S, " \u2014 ").concat(D, "</small></p>")), f.length && (O += '<p style="color:darkred;"><small>Skipped: '.concat(f.join(" | "), "</small></p>")), q = Array.isArray(P.images) ? P.images : Array.isArray(null == y ? void 0 : y.images) ? y.images : [], V = 0, J = /* @__PURE__ */ __name(function(e4) {
+                return e4 ? /^https?:\/\//i.test(e4) ? e4 : e4.startsWith("//") ? "https:" + e4 : se.site.replace(/\/$/, "") + "/" + e4.replace(/^\//, "") : "";
+              }, "J"), z = /* @__PURE__ */ __name(function(e4) {
+                return e4.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+              }, "z"), X = Array.isArray(R) ? R : "string" == typeof R ? R.split("\n") : [], Y = false, $2 = 0, Z = X; $2 < Z.length; $2++) if ("string" == typeof (Q = Z[$2])) if (Q = v(Q, true), x.length > 0 && (Q = Q.replaceAll(/(?:wtr-lab\s+)?※([0-9]+)[⛬〓]/g, function(e4, l2) {
+                return x[parseInt(l2)] || e4;
+              })), /\[\s*image\s*\]/i.test(Q)) {
+                for (ee = Q.split(/(\[\s*image\s*\])/gi), le = "", ae = 0, te = ee; ae < te.length; ae++) re = te[ae], /^\[\s*image\s*\]$/i.test(re.trim()) ? (ne = q[V++]) ? (le += '<img src="'.concat(z(J(ne)), '" />'), Y = true) : (le += "[image]", Y = true) : re && (le += re, re.replace(/<[^>]*>/g, "").trim() && (Y = true));
+                le.trim() && (O += "<p>".concat(le, "</p>"));
+              } else O += "<p>".concat(Q, "</p>"), Q.replace(/<[^>]*>/g, "").trim() && (Y = true);
+              for (; V < q.length; ) (ie = q[V++]) && (O += '<p><img src="'.concat(z(J(ie)), '" /></p>'), Y = true);
+              if (!Y) throw (0, s.createPluginError)(s.PluginError.EmptyContent, { url: a2, message: "".concat(s.PluginError.EmptyContent, " Try again later or open the chapter in WebView.") });
+              return [2, O];
           }
         });
       });
-    }, s2.prototype.fetchAllChapters = function(t2, r2) {
-      return l(this, void 0, void 0, function() {
-        var l2, n2, i2, u2, s3, v, b, c, d, h, p, g, m = this;
-        return a(this, function(a2) {
-          switch (a2.label) {
+    }, e2.prototype.fetchAllChapters = function(e3, r2) {
+      return a(this, void 0, void 0, function() {
+        var a2, n2, i2, o2, u2, s2, b2, c, d, h, p, g, m = this;
+        return t(this, function(t2) {
+          switch (t2.label) {
             case 0:
-              l2 = [], n2 = 500, i2 = 1, u2 = true, a2.label = 1;
+              a2 = [], n2 = 500, i2 = 1, o2 = true, t2.label = 1;
             case 1:
-              if (!u2) return [3, 7];
-              s3 = i2 + n2 - 1, a2.label = 2;
+              if (!o2) return [3, 7];
+              u2 = i2 + n2 - 1, t2.label = 2;
             case 2:
-              return a2.trys.push([2, 5, , 6]), [4, this.fetchSite("".concat(this.site, "api/chapters/").concat(t2, "?start=").concat(i2, "&end=").concat(s3), { headers: e({}, this.headers) })];
+              return t2.trys.push([2, 5, , 6]), [4, this.fetchSite("".concat(this.site, "api/chapters/").concat(e3, "?start=").concat(i2, "&end=").concat(u2), { headers: l({}, this.headers) })];
             case 3:
-              return [4, a2.sent().json()];
+              return [4, t2.sent().json()];
             case 4:
-              return v = a2.sent(), b = null !== (g = null !== (h = v.chapters) && void 0 !== h ? h : null === (p = v.data) || void 0 === p ? void 0 : p.chapters) && void 0 !== g ? g : [], Array.isArray(b) && 0 !== b.length ? (c = b.map(function(e2) {
-                var l3;
-                return { name: o(e2.title || e2.name || "Chapter ".concat(e2.order)), path: "".concat(m.sourceLang, "serie-").concat(t2, "/").concat(r2, "/chapter-").concat(e2.order), releaseTime: null === (l3 = e2.updated_at) || void 0 === l3 ? void 0 : l3.substring(0, 10), chapterNumber: e2.order };
-              }), l2.push.apply(l2, c), b.length < n2 ? (u2 = false, [3, 7]) : (i2 += n2, [3, 6])) : (u2 = false, [3, 7]);
+              return s2 = t2.sent(), b2 = null !== (g = null !== (h = s2.chapters) && void 0 !== h ? h : null === (p = s2.data) || void 0 === p ? void 0 : p.chapters) && void 0 !== g ? g : [], Array.isArray(b2) && 0 !== b2.length ? (c = b2.map(function(l2) {
+                var a3;
+                return { name: v(l2.title || l2.name || "Chapter ".concat(l2.order)), path: "".concat(m.sourceLang, "serie-").concat(e3, "/").concat(r2, "/chapter-").concat(l2.order), releaseTime: null === (a3 = l2.updated_at) || void 0 === a3 ? void 0 : a3.substring(0, 10), chapterNumber: l2.order };
+              }), a2.push.apply(a2, c), b2.length < n2 ? (o2 = false, [3, 7]) : (i2 += n2, [3, 6])) : (o2 = false, [3, 7]);
             case 5:
-              if (d = a2.sent(), String(d).includes("Cloudflare protection")) throw d;
-              return console.error("Failed to fetch chapters ".concat(i2, "-").concat(s3, ":"), d), u2 = false, [3, 7];
+              if (d = t2.sent(), this.isBlockError(d)) throw d;
+              return console.error("Failed to fetch chapters ".concat(i2, "-").concat(u2, ":"), d), o2 = false, [3, 7];
             case 6:
               return [3, 1];
             case 7:
-              return [2, l2.sort(function(e2, l3) {
-                return (e2.chapterNumber || 0) - (l3.chapterNumber || 0);
+              return [2, a2.sort(function(e4, l2) {
+                return (e4.chapterNumber || 0) - (l2.chapterNumber || 0);
               })];
           }
         });
       });
-    }, s2.prototype.searchNovels = function(t2, r2) {
-      return l(this, void 0, void 0, function() {
-        var l2;
-        return a(this, function(a2) {
-          return l2 = e(e({}, this.filters), { search: e(e({}, this.filters.search), { value: t2 }) }), [2, this.popularNovels(r2, { showLatestNovels: false, filters: l2 })];
+    }, e2.prototype.searchNovels = function(e3, r2) {
+      return a(this, void 0, void 0, function() {
+        var a2;
+        return t(this, function(t2) {
+          return a2 = l(l({}, this.filters), { search: l(l({}, this.filters.search), { value: e3 }) }), [2, this.popularNovels(r2, { showLatestNovels: false, filters: a2 })];
         });
       });
-    }, s2;
+    }, e2;
   }();
-  exports.default = new s();
+  exports.default = new b();
 })();
 
 if (typeof module !== "undefined" && module.exports) { module.exports = this; }
